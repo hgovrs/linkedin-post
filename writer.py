@@ -75,7 +75,7 @@ def plain(s):
 
 
 EMOJI = re.compile("[\U0001F000-\U0001FAFF\u2600-\u26FF\u2700-\u27BF\uFE0F]")
-BANNED = re.compile(r"(?i)comment (yes|below)|like if|here'?s what i found|game.?changer|revolutionary|mind.?blowing|"
+BANNED = re.compile(r"(?i)comment (yes|below)|like if|tag a friend|here'?s what i found|game.?changer|revolutionary|mind.?blowing|"
                     r"\binsane\b|\bsupercharge|\bunlock(s|ed)?\b|\bi (tested|measured|benchmarked)\b")
 
 
@@ -119,6 +119,8 @@ def validate(reply, candidates, covered, docs):
             p.append("hook.lines: the shout needs 2 or 3 lines")
         for i, l in enumerate(shout):
             lim(f"hook.lines[{i}]", l, 12)
+        if shout and not plain(shout[-1]).rstrip().endswith("?"):
+            p.append('hook.lines: the shout is a provocative question, so its last line ends with "?"')
         lim("hook.tease", hk.get("tease"), 56)
         if re.search(r"(…|\.{2,})\s*$", plain(hk.get("tease", ""))):
             p.append("hook.tease: no trailing dots, the template animates them")
@@ -190,6 +192,12 @@ def validate(reply, candidates, covered, docs):
     words = len(caption.split())
     if not 90 <= words <= 240:
         p.append(f"caption has {words} words (120-220 expected)")
+    paras = [x.strip() for x in re.split(r"\n\s*\n", caption)
+             if x.strip() and not all(w.startswith("#") for w in x.split())]
+    if paras and "?" not in paras[0].splitlines()[0]:
+        p.append("caption: the first line asks the shout's question in full")
+    if paras and "?" not in paras[-1]:
+        p.append("caption: end with a question that makes readers pick a side and say why in the comments")
     if BANNED.search(caption) or BANNED.search(json.dumps(s, ensure_ascii=False)):
         p.append(f"banned phrasing: {BANNED.search(caption + json.dumps(s, ensure_ascii=False)).group(0)!r}")
     if EMOJI.search(json.dumps(s, ensure_ascii=False)):

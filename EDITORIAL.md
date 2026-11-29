@@ -24,21 +24,24 @@ leave the reader with **one experiment they can try** and **one reason the resul
 - Never say Claude Code can't or doesn't do something unless its docs say so; say what its docs
   describe instead. Compare like with like and name preview/beta/plan requirements for both sides.
 - When Claude Code does something just as well, show it as an equal row.
-- Playful rivalry, never insults or mockery.
+- Provocative rivalry: take the Copilot app's side and dare readers to disagree; never insults or mockery.
 
 ## Voice
 
 - Informal and first person, like a developer who's genuinely excited about the Copilot app:
   contractions, short punchy sentences. Not corporate, not salesy, no hype words.
-- The first scene is a teaser that makes people stay: a huge shout in capitals that plays on the
-  switch and the rivalry, in the spirit of the author's lines (“Claude Code or Copilot? Now Copilot
-  has this:”, “Done with Claude Code? It's Copilot's turn.”, “Is Claude Code really all that?”,
-  “The Copilot app is on fire now: your team actually works together.”), plus a tease that ties it
-  to the post's change without the payoff. A fresh one every day.
+- The first scene is a teaser that makes people stop and argue: a huge shout in capitals, always a
+  provocative question that takes the Copilot app's side against Claude (“Is Copilot already better
+  than Claude?”, “Is Claude really all that?”, “Still on Claude Code?”, “Did Copilot just beat Claude
+  Code?”), plus a tease that ties it to the post's change without the payoff. A fresh one every day.
+  A question is an opinion, but it never hints that Claude Code lacks something its docs say it has.
 - The author really switched from Claude to Copilot; first-person lines about it are fine, invented
   specifics (time saved, numbers) are not. Nobody ran the edition's test: never “Here's what I found”.
 - Signature: **“Wait, but…”**, here “Wait, but how does Claude Code do it?”, with the yellow marker.
-- No emojis in the GIF, at most one in the caption. No engagement bait (“comment YES”, “like if”).
+- No emojis in the GIF, at most one in the caption. Every edition starts a debate in the comments:
+  the caption opens with the shout's question and ends with a pick-a-side question (“Copilot or Claude
+  Code for your PRs? Tell me why in the comments.”). No mechanical bait (“comment YES”, “like if”,
+  “tag a friend”), which LinkedIn treats as engagement bait.
 
 ## Format
 
@@ -66,10 +69,11 @@ leave the reader with **one experiment they can try** and **one reason the resul
 
 ## Caption
 
-English, first person, informal, 120–220 words: the hook as the first line → what changed in the
-Copilot app and who can use it → “Wait, but how does Claude Code do it?” and what its docs say →
-where the Copilot app comes out ahead → what I'd try first → one line saying the GIF walks through
-it → both sources (added automatically). 0–3 hashtags.
+English, first person, informal, 120–220 words: the shout's question in full as the first line → what
+changed in the Copilot app and who can use it → “Wait, but how does Claude Code do it?” and what its
+docs say → where the Copilot app comes out ahead → what I'd try first → one line saying the GIF walks
+through it → a closing question that makes readers pick a side and say why in the comments → both
+sources (added automatically). 0–3 hashtags.
 
 ## Accuracy checklist (the run checks all of it before scheduling)
 

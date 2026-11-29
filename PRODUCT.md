@@ -18,8 +18,9 @@ their phones and looking for useful AI changes they can try in their work.
 
 A daily English-language LinkedIn series about useful AI advances for
 developers. Each edition gives the reader one experiment to try and one reason
-the result matters. Success requires useful, source-supported content and
-legible media, not engagement bait.
+the result matters. Success requires useful, source-supported content,
+legible media and real debate in the comments, started by provocative
+questions, never by mechanical engagement bait.
 
 ## Positioning
 
@@ -50,8 +51,9 @@ is not a permanent limit on the series.
 - The current five-scene format is teaser, what's new, setup, a prompt to try
   and a side-by-side comparison. Both sources remain available in the media
   and at the end of the caption.
-- English only. Captions are 120-220 words, with at most one emoji and
-  zero to three hashtags; GIFs have no emojis.
+- English only. Captions are 120-220 words, open with the teaser's question
+  and close with a pick-a-side question, with at most one emoji and zero to
+  three hashtags; GIFs have no emojis.
 - Claims require primary-source support. Name relevant plans, preview/beta
   status and defaults. Do not infer a competitor's missing capability from
   silence in its documentation.
@@ -69,11 +71,14 @@ is not a permanent limit on the series.
   `EDITORIAL.md` and the shared templates; do not vary it between editions.
 - Informal, first-person developer voice: contractions and short sentences,
   with genuine enthusiasm, not corporate copy, sales language or hype.
-- Preserve the "Wait, but..." signature question. Rivalry is playful, never
+- Preserve the "Wait, but..." signature question. Rivalry is provocative:
+  hooks take the Copilot app's side and dare readers to disagree, never
   insulting or mocking.
 - Schematic UI must not masquerade as a real screenshot. No official logos,
   robots or glowing brains.
-- No engagement bait.
+- Provocative, pick-a-side questions that start a real debate, yes;
+  mechanical engagement bait (comment a keyword, react to vote, tag a
+  friend), no.
 
 ## Evidence on Hand
 

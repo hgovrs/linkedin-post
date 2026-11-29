@@ -12,6 +12,8 @@ What I'd try first: on a test repo, ask Copilot to list the open review comments
 
 The GIF walks you through it.
 
+Copilot or Claude Code for your Azure DevOps PRs? Tell me why in the comments.
+
 #GitHubCopilot #AzureDevOps #DevTools
 
 Sources:

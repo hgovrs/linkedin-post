@@ -161,6 +161,27 @@ class IsolatedReviewTests(unittest.TestCase):
             self.run_review(['{"ok": false}', '{"ok": false, "problems": []}'])
 
 
+class HookQuestionTests(unittest.TestCase):
+    def problems(self, lines, caption):
+        cand = {"id": 1, "url": "https://github.blog/changelog/x", "sections": [], "text": "article"}
+        reply = {"status": "ok", "candidate": 1, "caption": caption,
+                 "spec": {"hook": {"lines": lines, "tease": "Now the Copilot app ==does this=="}}}
+        return " | ".join(writer.validate(reply, [cand], set(), {"https://code.claude.com/docs/en/x": "doc"}))
+
+    def test_shout_and_caption_must_ask_and_end_with_a_question(self):
+        found = self.problems(["Copilot app", "got *serious*"],
+                              "Copilot app got serious.\n\nBody text.\n\nThe GIF walks you through it.\n\n#GitHubCopilot")
+        self.assertIn("hook.lines: the shout is a provocative question", found)
+        self.assertIn("caption: the first line asks", found)
+        self.assertIn("caption: end with a question", found)
+
+    def test_provocative_questions_pass_and_hashtags_are_not_the_closing_line(self):
+        found = self.problems(["Is Claude", "*really* all", "that?"],
+                              "Is Claude really all that? Not for this one.\n\nBody text.\n\n"
+                              "Copilot or Claude Code for your PRs? Tell me why in the comments.\n\n#GitHubCopilot #DevTools")
+        self.assertNotIn("question", found)
+
+
 if __name__ == "__main__":
     unittest.main()
 import asyncio
