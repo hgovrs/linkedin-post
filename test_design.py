@@ -1,0 +1,166 @@
+import json
+import pathlib
+import tempfile
+import unittest
+from unittest.mock import AsyncMock, MagicMock, Mock, patch
+
+import daily
+import design_context
+import writer
+
+
+class DesignContextTests(unittest.TestCase):
+    def test_prompts_load_confirmed_context_and_impeccable(self):
+        for prompt in (writer.system_prompt(), writer.reviewer_prompt()):
+            self.assertIn("<!-- impeccable:product-schema 1 -->", prompt)
+            self.assertIn("## Required Agent Field Notes design context", prompt)
+            self.assertIn("# Craft floor", prompt)
+            self.assertIn("# Critique rubric", prompt)
+        self.assertNotIn("{EXAMPLE_SPEC}", writer.system_prompt())
+
+    def test_context_is_required_and_read_fresh(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            with patch.object(design_context, "HERE", root), patch.object(design_context, "REQUIRED", ("PRODUCT.md",)):
+                with self.assertRaises(FileNotFoundError):
+                    design_context.load()
+                path = root / "PRODUCT.md"
+                path.write_text("confirmed audience")
+                self.assertIn("confirmed audience", design_context.load())
+                path.write_text("updated audience")
+                self.assertIn("updated audience", design_context.load())
+                path.write_text("")
+                with self.assertRaisesRegex(ValueError, "empty"):
+                    design_context.load()
+
+    def test_invalid_or_empty_rejection_is_not_approval(self):
+        for verdict in (
+            {"ok": False}, {"ok": False, "problems": [{}]},
+            {"ok": True, "problems": [{"kind": "design"}]}, {"ok": "true"},
+        ):
+            with self.subTest(verdict=verdict), self.assertRaises(ValueError):
+                writer.review_verdict(json.dumps(verdict))
+        problem = {"kind": "design", "where": "teaser", "text": "title",
+                   "issue": "overlaps the arrow", "fix": "shorten the title"}
+        self.assertFalse(writer.review_verdict(json.dumps({"ok": False, "problems": [problem]}))["ok"])
+
+
+class DesignGateTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = pathlib.Path(self.tmp.name).resolve()
+        (self.root / "template").mkdir()
+        (self.root / "fonts").mkdir()
+        self.rel = "issues/001-example"
+        self.issue = self.root / self.rel
+        (self.issue / "dist").mkdir(parents=True)
+        for name in ("gif.py", "design_context.py", "writer.py", "prompts/writer.md",
+                     "prompts/reviewer.md", "prompts/design-reviewer.md", *design_context.REQUIRED):
+            path = self.root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("context")
+        (self.issue / "spec.json").write_text("{}")
+        (self.issue / "caption.txt").write_text("caption")
+        (self.issue / "meta.json").write_text('{"issue": 1, "format": "gif"}')
+        self.gif = self.issue / "dist/agent-field-notes-001.gif"
+        self.gif.write_bytes(b"rendered GIF")
+        for n in range(5):
+            (self.issue / f"dist/scene-{n}.png").write_bytes(b"rendered scene")
+        for obj in (daily, design_context):
+            patcher = patch.object(obj, "HERE", self.root)
+            patcher.start()
+            self.addCleanup(patcher.stop)
+
+    def approved_plan(self):
+        return {"action": "schedule", "issue_dir": self.rel, "refresh": [],
+                "design_approved": {self.rel: daily.design_hash(self.issue)}}
+
+    def test_approval_is_invalidated_by_context_or_media_change(self):
+        for changed in (self.root / "PRODUCT.md", self.gif):
+            plan = self.approved_plan()
+            daily.require_design_approval(plan, self.rel)
+            changed.write_bytes(changed.read_bytes() + b" changed")
+            with self.assertRaisesRegex(RuntimeError, "stale"):
+                daily.require_design_approval(plan, self.rel)
+
+    def test_unapproved_post_never_reaches_zernio(self):
+        zernio = Mock()
+        with self.assertRaisesRegex(RuntimeError, "missing"):
+            daily.schedule_new(zernio, {"issue_dir": self.rel}, {}, daily.now(), False)
+        zernio.create_post.assert_not_called()
+
+    def test_failed_refresh_review_clears_approval_and_blocks_upload(self):
+        plan = self.approved_plan()
+        plan["action"] = "none"
+        plan["refresh"] = [self.rel]
+        with patch.object(daily, "work", return_value=plan), patch.object(daily, "render", return_value=({}, [])), \
+                patch.object(writer, "review_design", new=AsyncMock(return_value=({"ok": False}, ["bad layout"]))):
+            daily.ensure_rendered()
+        self.assertNotIn(self.rel, plan["design_approved"])
+        self.assertEqual(plan["render_failed"][self.rel], ["bad layout"])
+        zernio = Mock()
+        self.assertTrue(daily.refresh(zernio, plan, {}, daily.now(), False))
+        zernio.update_post.assert_not_called()
+
+    def test_valid_review_approves_refresh_and_current_new_edition_is_not_repeated(self):
+        plan = self.approved_plan()
+        with patch.object(daily, "work", return_value=plan), patch.object(daily, "render") as render, \
+                patch.object(writer, "review_design", new=AsyncMock()) as review:
+            daily.ensure_rendered()
+            render.assert_not_called()
+            review.assert_not_called()
+        plan["refresh"] = [self.rel]
+        with patch.object(daily, "work", return_value=plan), patch.object(daily, "render", return_value=({}, [])), \
+                patch.object(writer, "review_design", new=AsyncMock(return_value=({"ok": True}, []))) as review:
+            daily.ensure_rendered()
+            review.assert_awaited_once()
+        daily.require_design_approval(plan, self.rel)
+
+    def test_missing_media_is_regenerated_instead_of_reusing_approval(self):
+        plan = self.approved_plan()
+        self.gif.unlink()
+
+        def render(_):
+            self.gif.write_bytes(b"new rendered GIF")
+            return {}, []
+
+        with patch.object(daily, "work", return_value=plan), patch.object(daily, "render", side_effect=render), \
+                patch.object(writer, "review_design", new=AsyncMock(return_value=({"ok": True}, []))):
+            daily.ensure_rendered()
+        daily.require_design_approval(plan, self.rel)
+
+
+class IsolatedReviewTests(unittest.TestCase):
+    def run_review(self, replies):
+        with tempfile.TemporaryDirectory() as tmp:
+            issue = pathlib.Path(tmp)
+            (issue / "spec.json").write_text("{}")
+            (issue / "caption.txt").write_text("caption")
+            session = MagicMock()
+            session.__aenter__.return_value = session
+            session.ask = AsyncMock(side_effect=replies)
+            session.config = "checked model"
+            with patch.object(writer, "contact_sheet", return_value=(b"scene evidence", ["scene"] * 5)), \
+                    patch.object(writer, "Session", return_value=session) as factory:
+                result = asyncio.run(writer.review_design(issue))
+            self.assertIn("# Craft floor", factory.call_args.kwargs["system"])
+            self.assertIn("<!-- impeccable:product-schema 1 -->", factory.call_args.kwargs["system"])
+            self.assertEqual(session.ask.call_args.kwargs["attachments"][0]["displayName"], "scenes.jpg")
+            return result
+
+    def test_concrete_design_rejection_is_retained(self):
+        problem = {"kind": "design", "where": "teaser", "text": "arrow",
+                   "issue": "covers the title", "fix": "move the arrow"}
+        report, problems = self.run_review([json.dumps({"ok": False, "problems": [problem]})])
+        self.assertFalse(report["ok"])
+        self.assertIn("covers the title", problems[0])
+
+    def test_malformed_rejections_never_become_approval(self):
+        with self.assertRaisesRegex(RuntimeError, "valid verdict"):
+            self.run_review(['{"ok": false}', '{"ok": false, "problems": []}'])
+
+
+if __name__ == "__main__":
+    unittest.main()
+import asyncio

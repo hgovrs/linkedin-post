@@ -14,6 +14,7 @@ import tempfile
 import unicodedata
 
 import claude_docs
+import design_context
 from copilot import CopilotClient, JsonRpcError, RuntimeConnection
 from copilot.rpc import PermissionDecisionReject
 from copilot.session_events import AssistantMessageData, AssistantUsageData
@@ -44,7 +45,8 @@ def system_prompt():
     for k in ("issue", "source", "check"):
         example.pop(k, None)
     example["hook"] = {"lines": ["Two items.", "One *refresh.*"], "tease": "Now the Copilot app can ==test your web app== in Chrome"}
-    return (HERE / "prompts/writer.md").read_text().replace("{EXAMPLE_SPEC}", json.dumps(example, ensure_ascii=False, indent=1))
+    prompt = (HERE / "prompts/writer.md").read_text().replace("{EXAMPLE_SPEC}", json.dumps(example, ensure_ascii=False, indent=1))
+    return prompt + "\n\n" + design_context.load()
 
 
 def parse(text):
@@ -212,7 +214,25 @@ def validate(reply, candidates, covered, docs):
 
 
 def reviewer_prompt():
-    return (HERE / "prompts/reviewer.md").read_text()
+    return (HERE / "prompts/reviewer.md").read_text() + "\n\n" + design_context.load()
+
+
+def review_verdict(raw):
+    report = parse(raw)
+    if not isinstance(report, dict) or not isinstance(report.get("ok"), bool):
+        raise ValueError("reviewer must return a boolean ok")
+    problems = report.get("problems", [])
+    if not isinstance(problems, list) or (report["ok"] and problems) or (not report["ok"] and not problems):
+        raise ValueError("reviewer verdict and problems disagree")
+    if len(problems) > 6:
+        raise ValueError("reviewer returned more than six problems")
+    for problem in problems:
+        if not isinstance(problem, dict) or problem.get("kind") not in {
+            "fact", "fairness", "honesty", "safety", "layout", "design"
+        } or any(not isinstance(problem.get(key), str) or not problem[key].strip()
+                 for key in ("where", "text", "issue", "fix")):
+            raise ValueError("reviewer returned an incomplete problem")
+    return report
 
 
 class Session:
@@ -286,6 +306,8 @@ def contact_sheet(issue_dir):
     from PIL import Image
 
     stills = sorted(pathlib.Path(issue_dir, "dist").glob("scene-*.png"))
+    if len(stills) != 5:
+        raise RuntimeError(f"design review requires five rendered scenes, found {len(stills)}")
     w, h, gap = 540, 675, 12
     sheet = Image.new("RGB", (3 * w + 2 * gap, 2 * h + gap), (11, 7, 18))
     for i, path in enumerate(stills[:6]):
@@ -312,12 +334,10 @@ async def review(cand, reply, issue_dir, docs):
         async with Session(system=reviewer_prompt()) as s:
             raw = await s.ask(json.dumps(payload, ensure_ascii=False), attachments=attachments)
         try:
-            report = parse(raw)
+            report = review_verdict(raw)
         except ValueError:
             continue
-        if isinstance(report.get("ok"), bool):
-            break
-        report = None
+        break
     if report is None:
         raise RuntimeError("the reviewer did not return a verdict")
     seen = edition_text(reply)
@@ -326,13 +346,39 @@ async def review(cand, reply, issue_dir, docs):
         if not isinstance(pr, dict):
             continue
         quoted = norm(plain(pr.get("text", "")))
-        if pr.get("kind") != "layout" and (not quoted or quoted not in seen):
+        if pr.get("kind") not in ("layout", "design") and (not quoted or quoted not in seen):
             dropped.append(pr)
             continue
         problems.append(f"[{pr.get('kind')}] {pr.get('where')}: \"{pr.get('text')}\": {pr.get('issue')} Fix: {pr.get('fix')}")
     report["dropped"] = dropped
     report["model"] = s.config
     return report, problems
+
+
+async def review_design(issue_dir):
+    """Review every regenerated edition without granting tools or Zernio access."""
+    issue_dir = pathlib.Path(issue_dir)
+    sheet, names = contact_sheet(issue_dir)
+    attachments = [{"type": "blob", "data": base64.b64encode(sheet).decode(),
+                    "mimeType": "image/jpeg", "displayName": "scenes.jpg"}]
+    payload = {"spec": json.loads((issue_dir / "spec.json").read_text()),
+               "caption": (issue_dir / "caption.txt").read_text(),
+               "screenshot": "Scenes left to right, then the second row: " + ", ".join(names)}
+    prompt = (HERE / "prompts/design-reviewer.md").read_text() + "\n\n" + design_context.load()
+    for _ in range(2):
+        async with Session(system=prompt) as s:
+            raw = await s.ask(json.dumps(payload, ensure_ascii=False), attachments=attachments)
+        try:
+            report = review_verdict(raw)
+            if any(p["kind"] not in ("layout", "design") for p in report.get("problems", [])):
+                raise ValueError("design reviewer returned an out-of-scope problem")
+        except ValueError:
+            continue
+        report["model"] = s.config
+        problems = [f"[{p['kind']}] {p['where']}: {p['issue']} Fix: {p['fix']}"
+                    for p in report.get("problems", [])]
+        return report, problems
+    raise RuntimeError("the design reviewer did not return a valid verdict")
 
 
 async def ping():
