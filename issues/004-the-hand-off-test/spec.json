@@ -21,7 +21,7 @@
       "from": {
         "icon": "i-desktop",
         "name": "GitHub Copilot app",
-        "sub": "sidebar, Fix, agent merge"
+        "sub": "tracks, fixes, completes PRs"
       },
       "via": "Microsoft account for Azure DevOps",
       "to": {
@@ -69,7 +69,7 @@
       {
         "icon": "i-shield",
         "name": "Merge",
-        "copilot": "Agent merge",
+        "copilot": "Agent",
         "claude": "Yourself",
         "edge": true
       }

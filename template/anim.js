@@ -98,8 +98,9 @@
     const ids = cmp ? [...SCENES.slice(0, 4), "compare"] : SCENES;
     const stepLabels = cmp ? [...STEP_LABELS.slice(0, 4), vs.length <= 15 ? vs : "How it compares"] : STEP_LABELS;
     const tlNames = cmp ? [...TL_NAMES.slice(0, 4), "Compare"] : TL_NAMES;
-    const sources = cmp && src2 ? `Sources · ${esc(spec.source.name)} · ${esc(spec.source.date)} · ${esc(src2.name)}`
-      : `Source · ${esc(spec.source.name)} · ${esc(spec.source.date)}`;
+    const sources = cmp && src2
+      ? `<span class="k">Sources</span><span>${esc(spec.source.name)} · ${esc(spec.source.date)}</span><span>${esc(src2.name)}</span>`
+      : `<span class="k">Source</span><span>${esc(spec.source.name)} · ${esc(spec.source.date)}</span>`;
     const cnt = ids.map((_, i) => `<span>${pad(i + 1)}</span>`).join("");
     root.innerHTML = `
       <header class="g-top"><div class="g-tag"><span class="g-no">No. ${n}</span><span>Agent Field Notes</span></div>
@@ -160,7 +161,7 @@
     const title = root.querySelector(".g-title h1");
     for (let px = 56; title.scrollWidth > title.parentElement.clientWidth + 1 && px > 40; px -= 2) title.style.fontSize = px + "px";
     const foot = root.querySelector(".g-foot"), src = foot.querySelector(".src");
-    for (let px = 18; foot.scrollWidth > foot.clientWidth + 1 && px > 13; px--) src.style.fontSize = px + "px";
+    for (let px = 22; foot.scrollWidth > foot.clientWidth + 1 && px > 16; px--) src.style.fontSize = px + "px";
 
     // Receipts: equal row heights, symbols column, paper edges.
     const mid = stage.querySelector(".s-check .mid");
