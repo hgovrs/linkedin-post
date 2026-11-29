@@ -1,6 +1,6 @@
 Is Claude still your only pick? It doesn't have to be.
 
-The GitHub Copilot app's model picker now has MAI Code 2 and MAI Code 2 Flash, Microsoft AI's new coding models. MAI Code 2 is for complex tasks; Flash is the lightweight, cost-efficient one for everyday work.
+Since Nov 17, the GitHub Copilot app's model picker has MAI Code 2 and MAI Code 2 Flash, Microsoft AI's new coding models. MAI Code 2 is for complex tasks; Flash is the lightweight, cost-efficient one for everyday work.
 
 Who gets them: Flash is on Copilot Free and up, MAI Code 2 on Pro and up, only for eligible subscribers on annual plans, with usage-based billing. On Business and Enterprise, they're on by default unless an admin turned them off.
 
@@ -8,7 +8,7 @@ Wait, but how does Claude Code do it? Its docs: in Desktop, you pick from a mode
 
 The picker's a tie. What's in it isn't: in the Copilot app, a second opinion can come from outside Anthropic. Honestly? That's the choice I want.
 
-What I'd try first, on a test repo: have Flash, then MAI Code 2, explain one input-handling function and list inputs that break it, with line numbers. Read-only. Then see which answer holds up.
+What I'd try first, on a test repo with Flash and then MAI Code 2: "Find the code that validates user input. List 3 inputs that break it, with line numbers. Don't change anything." Then compare the answers.
 
 The GIF walks through it.
 

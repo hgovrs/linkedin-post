@@ -41,10 +41,7 @@ def github_token():
 
 
 def system_prompt():
-    example = json.loads((HERE / "issues/001-the-refresh-test/spec.json").read_text())
-    for k in ("issue", "source", "check"):
-        example.pop(k, None)
-    example["hook"] = {"lines": ["Still on", "Claude", "*Code?*"], "tease": "Now the Copilot app can ==test your web app== in Chrome"}
+    example = json.loads((HERE / "prompts/example-spec.json").read_text())
     prompt = (HERE / "prompts/writer.md").read_text().replace("{EXAMPLE_SPEC}", json.dumps(example, ensure_ascii=False, indent=1))
     return prompt + "\n\n" + design_context.load()
 
@@ -75,6 +72,32 @@ def plain(s):
 
 
 EMOJI = re.compile("[\U0001F000-\U0001FAFF\u2600-\u26FF\u2700-\u27BF\uFE0F]")
+# Glance rule: the GIF is read in seconds on a phone; dates, links and full product names belong in the caption.
+DATE = re.compile(r"(?i)\b(jan(uary)?|feb(ruary)?|mar(ch)?|apr(il)?|may|june?|july?|aug(ust)?|sept?(ember)?|oct(ober)?"
+                  r"|nov(ember)?|dec(ember)?)\.?\s+\d{1,2}(st|nd|rd|th)?\b|\b20[0-3]\d\b")
+LINK = re.compile(r"(?i)https?://|\bwww\.|\b[\w-]+\.(com|dev|io|org|net)\b")
+
+
+def gif_text(spec):
+    """Every on-screen string of a spec, with its path (icons and flags aren't text)."""
+    out = []
+
+    def walk(path, v):
+        if isinstance(v, str):
+            out.append((path, v))
+        elif isinstance(v, dict):
+            for k, x in v.items():
+                if k not in ("icon", "with_icon"):
+                    walk(f"{path}.{k}", x)
+        elif isinstance(v, list):
+            for i, x in enumerate(v):
+                walk(f"{path}[{i}]", x)
+    for key in ("title", "topic", "hook", "new", "setup", "try", "compare"):
+        if key in spec:
+            walk(key, spec[key])
+    return out
+
+
 BANNED = re.compile(r"(?i)comment (yes|below)|like if|tag a friend|here'?s what i found|game.?changer|revolutionary|mind.?blowing|"
                     r"\binsane\b|\bsupercharge|\bunlock(s|ed)?\b|\bi (tested|measured|benchmarked)\b")
 
@@ -112,7 +135,7 @@ def validate(reply, candidates, covered, docs):
 
     try:
         lim("title", s.get("title"), 24)
-        lim("topic", s.get("topic"), 40)
+        lim("topic", s.get("topic"), 28)
         hk = s["hook"]
         shout = hk.get("lines") if isinstance(hk.get("lines"), list) else []
         if not 2 <= len(shout) <= 3:
@@ -121,50 +144,53 @@ def validate(reply, candidates, covered, docs):
             lim(f"hook.lines[{i}]", l, 12)
         if shout and not plain(shout[-1]).rstrip().endswith("?"):
             p.append('hook.lines: the shout is a provocative question, so its last line ends with "?"')
-        lim("hook.tease", hk.get("tease"), 56)
+        lim("hook.tease", hk.get("tease"), 40)
         if re.search(r"(…|\.{2,})\s*$", plain(hk.get("tease", ""))):
             p.append("hook.tease: no trailing dots, the template draws a progress bar after it")
         nw = s["new"]
-        lim("new.headline", nw.get("headline"), 32); lim("new.summary", nw.get("summary"), 100)
+        lim("new.headline", nw.get("headline"), 30)
         chips = nw.get("chips") or []
-        if not 2 <= len(chips) <= 3:
-            p.append("new.chips: 2 or 3 chips")
+        if not 1 <= len(chips) <= 2:
+            p.append("new.chips: 1 or 2 chips")
         for i, c in enumerate(chips):
-            lim(f"new.chips[{i}]", c, 24)
-        if nw.get("flow"):
-            f = nw["flow"]
+            lim(f"new.chips[{i}]", c, 20)
+        f = nw.get("flow")
+        if not isinstance(f, dict):
+            p.append("new.flow is required: it's the scene's picture, two icons joined by an arrow")
+        else:
             for side in ("from", "to"):
-                lim(f"new.flow.{side}.name", (f.get(side) or {}).get("name"), 22)
-                if len(plain((f.get(side) or {}).get("sub", ""))) > 28:
-                    p.append(f"new.flow.{side}.sub max 28 chars")
-            lim("new.flow.via", f.get("via"), 36)
+                node = f.get(side) or {}
+                lim(f"new.flow.{side}.name", node.get("name"), 16)
+                if node.get("icon") not in ICONS:
+                    p.append(f"new.flow.{side}.icon must be one of the listed icons")
+            if f.get("via"):
+                lim("new.flow.via", f["via"], 20)
         su = s["setup"]
-        lim("setup.headline", su.get("headline"), 24)
+        lim("setup.headline", su.get("headline"), 22)
         steps = su.get("steps") or []
         if not 2 <= len(steps) <= 3:
             p.append("setup.steps: 2 or 3 steps")
         for i, st in enumerate(steps):
-            lim(f"setup.steps[{i}]", st, 95)
-        if su.get("note"):
-            lim("setup.note", su["note"], 56)
+            lim(f"setup.steps[{i}]", st, 40)
         tr = s["try"]
-        lim("try.headline", tr.get("headline"), 24)
-        lim("try.prompt", tr.get("prompt"), 280)
-        if len([x for x in str(tr.get("prompt", "")).split("\n\n") if x.strip()]) > 3:
-            p.append("try.prompt: at most 3 paragraphs")
+        lim("try.headline", tr.get("headline"), 22)
+        lim("try.prompt", tr.get("prompt"), 120)
+        if len([x for x in str(tr.get("prompt", "")).split("\n\n") if x.strip()]) > 2:
+            p.append("try.prompt: at most 2 short paragraphs")
         if len(tr.get("chips") or []) > 1:
             p.append("try.chips: at most 1 chip")
+        for i, c in enumerate(tr.get("chips") or []):
+            lim(f"try.chips[{i}]", c, 14)
         ck = s["compare"]
-        lim("compare.question", ck.get("question"), 60)
+        lim("compare.question", ck.get("question"), 40)
         if not plain(ck.get("question", "")).startswith("Wait, but"):
             p.append('compare.question must start with "Wait, but"')
-        lim("compare.with", ck.get("with"), 18)
+        lim("compare.with", ck.get("with"), 14)
         if "claude" not in plain(ck.get("with", "")).lower():
             p.append("compare.with must name the Claude product, e.g. Claude Code")
         if ck.get("with_icon") and ck["with_icon"] not in ICONS:
             p.append("compare.with_icon must be one of the listed icons")
-        lim("compare.headline", ck.get("headline"), 30)
-        lim("compare.takeaway", ck.get("takeaway"), 140)
+        lim("compare.headline", ck.get("headline"), 26)
         rows = ck.get("rows") or []
         if not 2 <= len(rows) <= 3:
             p.append("compare.rows: 2 or 3 rows")
@@ -176,7 +202,7 @@ def validate(reply, candidates, covered, docs):
                 p.append(f"compare.rows[{i}].icon must be one of the listed icons")
             name = len(plain(r.get("name")))
             ours, theirs = name + len(plain(r.get("copilot"))), name + len(plain(r.get("claude")))
-            most = 17 if r.get("edge") else 19  # measured: what fits on one line of a receipt
+            most = 17 if r.get("edge") else 19  # measured: what fits on one line of a list window
             if ours > most or theirs > 19:
                 p.append(f"compare.rows[{i}]: name + value must fit in {most} chars on the Copilot side and 19 on the "
                          f"Claude side (now {ours} and {theirs}); shorten the name or the values")
@@ -186,6 +212,12 @@ def validate(reply, candidates, covered, docs):
             t = ck["total"]
             lim("compare.total.name", t.get("name"), 10); lim("compare.total.copilot", t.get("copilot"), 6)
             lim("compare.total.claude", t.get("claude"), 6)
+        removed = [("new.summary", nw.get("summary")), ("setup.note", su.get("note")), ("compare.takeaway", ck.get("takeaway"))]
+        if isinstance(f, dict):
+            removed += [(f"new.flow.{side}.sub", (f.get(side) or {}).get("sub")) for side in ("from", "to")]
+        for path, value in removed:
+            if value:
+                p.append(f"{path}: remove it. The GIF is read at a glance; that explanation goes in the caption")
     except (KeyError, TypeError, AttributeError) as exc:
         p.append(f"spec is incomplete: {exc}")
     caption = str(reply.get("caption", ""))
@@ -200,6 +232,17 @@ def validate(reply, candidates, covered, docs):
         p.append("caption: end with a question that makes readers pick a side and say why in the comments")
     if BANNED.search(caption) or BANNED.search(json.dumps(s, ensure_ascii=False)):
         p.append(f"banned phrasing: {BANNED.search(caption + json.dumps(s, ensure_ascii=False)).group(0)!r}")
+    for path, text in gif_text(s):
+        shown = plain(text)
+        if DATE.search(shown):
+            p.append(f"{path}: no dates in the GIF ({DATE.search(shown).group(0)!r}); dates go in the caption")
+        if LINK.search(shown):
+            p.append(f"{path}: no links in the GIF; the sources are appended to the caption")
+        if re.search(r"(?i)\bgithub copilot\b", shown):
+            p.append(f'{path}: on screen, say "Copilot app"; the full product name goes in the caption')
+    prompt = s.get("try", {}).get("prompt") if isinstance(s.get("try"), dict) else None
+    if isinstance(prompt, str) and prompt.strip() and norm(plain(prompt)) not in norm(plain(caption)):
+        p.append("caption: quote try.prompt word for word (people copy it from the caption, not from the GIF)")
     if EMOJI.search(json.dumps(s, ensure_ascii=False)):
         p.append("no emojis in the GIF")
     if len(EMOJI.findall(caption)) > 1:

@@ -4,7 +4,11 @@ context appended to this prompt. Preserve the committed series identity.
 
 You receive the edition's spec and caption and one image containing all five settled
 scenes in order. Check phone readability, hierarchy, cognitive load, grouping, copy,
-clipping, overlaps and consistency with the confirmed identity. Report material,
+clipping, overlaps and consistency with the confirmed identity, and apply the series'
+glance rule: each scene must read in about three seconds on a phone (one headline, one
+picture, a few short labels). Sentences of explanation, dates, links, full product names
+or fine print on screen are edition problems: they belong in the caption, which you also
+receive, and the sources are appended to it. Report material,
 visible defects only, not personal preferences or demands to redesign the template.
 Do not infer motion quality, measured contrast ratios or experimental results from
 these stills. This pass does not revalidate source claims.

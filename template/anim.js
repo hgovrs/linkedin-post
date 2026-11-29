@@ -72,11 +72,11 @@
     const head = side.icon && ROW_ICONS.has(side.icon) ? side.icon : cls === "ok" ? "i-check" : "i-alert";
     return `<div class="rcpt ${cls} ${extra}"><div class="r-head">${icon(head)}${esc(side.label)}</div>${rows}${total}</div>`;
   }
-  // Comparison editions: the last scene puts the GitHub Copilot app next to a Claude product, row by row.
+  // Comparison editions: the last scene puts the Copilot app next to a Claude product, row by row.
   function fromCompare(c) {
     const rows = c.rows || [], total = c.total;
-    return {question: c.question, headline: c.headline, takeaway: c.takeaway,
-      expected: {label: "GitHub Copilot app", icon: "i-desktop", total: total ? [total.name, total.copilot] : null,
+    return {question: c.question, headline: c.headline,
+      expected: {label: "Copilot app", icon: "i-desktop", total: total ? [total.name, total.copilot] : null,
         rows: rows.map(r => ({icon: r.icon, name: r.name, value: r.copilot, mark: r.edge ? "edge" : undefined}))},
       possible: {label: c.with, icon: c.with_icon || "i-term", total: total ? [total.name, total.claude] : null,
         rows: rows.map(r => ({icon: r.icon, name: r.name, value: r.claude}))}};
@@ -91,41 +91,39 @@
     const cmp = spec.compare, src2 = spec.compare_source;
     const ids = cmp ? [...SCENES.slice(0, 4), "compare"] : SCENES;
     const tabNames = cmp ? [...TABS.slice(0, 3), "Compare"] : TABS;
-    const srcMain = `${esc(spec.source.name)} · ${esc(spec.source.date)}`;
     root.innerHTML = `
       <div class="desk">${STARS.map(([x, y]) => `<i class="star" style="left:${x}px;top:${y}px"></i>`).join("")}
         <svg class="hill" viewBox="0 0 1080 440" preserveAspectRatio="none"><defs><linearGradient id="afn-hill" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stop-color="#A6F6DA"/><stop offset=".32" stop-color="#4ED3A6"/><stop offset=".78" stop-color="#1B7A5C"/><stop offset="1" stop-color="#11463A"/></linearGradient></defs>
           <path d="M0 196C190 132 400 120 590 176S920 262 1080 196V440H0Z" fill="#3B2272"/><path d="M0 300C210 214 470 176 726 236S1004 328 1080 300V440H0Z" fill="url(#afn-hill)"/></svg></div>
       <section class="wnd"><div class="frame"><header class="tbar"><span class="tb-ic">${icon("i-receipt")}</span><b class="tb-t">${inline(spec.title)}</b>${TITLE_BUTTONS}</header>
-        <div class="client"><nav class="tabs">${tabNames.map(t => `<span class="tab">${esc(t)}</span>`).join("")}</nav><div class="page"></div></div>
-        <footer class="sbar"><span class="cell"><span class="k">${cmp && src2 ? "Sources" : "Source"}</span><span>${srcMain}</span></span>${cmp && src2 ? `<span class="cell">${esc(src2.name)}</span>` : ""}</footer></div></section>
+        <div class="client"><nav class="tabs">${tabNames.map(t => `<span class="tab">${esc(t)}</span>`).join("")}</nav><div class="page"></div></div></div></section>
       <section class="g-stage" id="stage"></section><i class="zoomrect"></i>
       <footer class="taskbar"><span class="start">${icon("i-receipt")}start</span><span class="task">${icon("i-receipt")}Agent Field Notes</span><span class="tray">${icon("i-clock")}No. ${n}</span></footer>`;
     const stage = root.querySelector("#stage");
     const hk = spec.hook, nw = spec.new, su = spec.setup, tr = spec.try, ck = cmp ? fromCompare(cmp) : spec.check;
     const tease = String(hk.tease ?? hk.question ?? "").replace(/\s*(…|\.{3})\s*$/, "");  // the progress bar is drawn and animated
-    const illus = cmp ? `Per both products’ docs${src2 && src2.checked ? ` · ${esc(src2.checked)}` : ""}` : "Illustration / not an observed result.";
-    const sourcesLine = cmp && src2 ? `<b>Sources</b> ${srcMain}<br>${esc(src2.name)}` : `<b>Source</b> ${srcMain}`;
-    const flowNode = f => `<div class="node"><span class="n-ic">${rowIcon(f.icon) || icon("i-desktop")}</span><div><b>${esc(f.name)}</b><small>${esc(f.sub || "")}</small></div></div>`;
+    // Glance rule: no sources, dates or fine print on screen; the caption carries them. Only the legacy check scene
+    // (issues 001–003) keeps its honesty label.
+    const illus = cmp ? "" : "Illustration / not an observed result.";
+    const flowNode = f => `<div class="node"><span class="n-ic">${rowIcon(f.icon) || icon("i-desktop")}</span><b>${esc(f.name)}</b></div>`;
     stage.innerHTML = `
       <div class="scene s-hook"><div class="frame dlg"><header class="tbar"><span class="tb-ic">${icon("i-receipt")}</span><b class="tb-t">${esc(spec.topic)}</b>${TITLE_BUTTONS}</header>
         <div class="dlg-body">${QUESTION_ICON}<h2 class="shout">${shoutLines(hk.lines)}</h2>
           <div class="hk-row"><p class="hk-tease">${inline(tease)}<span class="dots3"><i></i><i></i><i></i></span></p></div>
-          <div class="dlg-foot"><p class="dlg-src">${sourcesLine}</p><div class="btns"><span class="btn def">Yes</span><span class="btn">No</span></div></div></div></div></div>
-      <div class="scene s-new"><h2 class="h">${inline(nw.headline)}</h2><p class="lead">${inline(nw.summary)}</p>
+          <div class="dlg-foot"><div class="btns"><span class="btn def">Yes</span><span class="btn">No</span></div></div></div></div></div>
+      <div class="scene s-new"><h2 class="h">${inline(nw.headline)}</h2>
         <div class="chips">${nw.chips.map((c, i) => `<span class="chip ${i === 0 ? "mint" : ""}">${i === 0 ? '<span class="dot"></span>' : ""}${esc(c)}</span>`).join("")}</div>
-        ${nw.flow ? `<div class="flow">${flowNode(nw.flow.from)}<div class="link"><i class="wire"></i><span>${esc(nw.flow.via)}</span></div>${flowNode(nw.flow.to)}</div>` : ""}</div>
+        ${nw.flow ? `<div class="flow">${flowNode(nw.flow.from)}<div class="link">${nw.flow.via ? `<span class="via">${esc(nw.flow.via)}</span>` : ""}<i class="wire"></i></div>${flowNode(nw.flow.to)}</div>` : ""}</div>
       <div class="scene s-setup"><h2 class="h">${inline(su.headline)}</h2>
-        <div class="steps">${su.steps.map((s, i) => `<div class="step">${tick()}<div class="step-body"><p><b class="sn">${i + 1}.</b> ${inline(s)}</p></div></div>`).join("")}</div>
-        ${su.note ? `<div class="note">${INFO_ICON}<span>${inline(su.note)}</span></div>` : ""}</div>
+        <div class="steps">${su.steps.map(s => `<div class="step">${tick()}<div class="step-body"><p>${inline(s)}</p></div></div>`).join("")}</div></div>
       <div class="scene s-try"><h2 class="h">${inline(tr.headline)}</h2>
         <div class="prompt-wrap"><div class="p-top"><span class="tb-ic">${icon("i-doc")}</span><span class="p-name">prompt.txt</span>${(tr.chips || []).map(c => `<span class="chip">${esc(c)}</span>`).join("")}${TITLE_BUTTONS}</div>
           <div class="prompt-card"><div class="menu"><span>File</span><span>Edit</span><span>Format</span><span>View</span><span>Help</span></div>
             <div class="prompt">${tr.prompt.split(/\n\s*\n/).map(p => `<p>${[...p.trim()].map(ch => `<span class="ch">${esc(ch)}</span>`).join("")}</p>`).join("")}</div></div></div></div>
-      <div class="scene s-check${cmp ? " s-compare" : ""}"><div class="ask"><div class="bh">${INFO_ICON}<b class="q">${inline(ck.question.replace(/==/g, ""))}</b><i class="bx"></i></div><span class="illus">${illus}</span></div>
+      <div class="scene s-check${cmp ? " s-compare" : ""}"><div class="ask"><div class="bh">${INFO_ICON}<b class="q">${inline(ck.question.replace(/==/g, ""))}</b><i class="bx"></i></div>${illus ? `<span class="illus">${illus}</span>` : ""}</div>
         <div class="compare">${receipt(ck.expected, "ok")}<div class="mid"></div>${receipt(ck.possible, cmp ? "alt" : "bad")}</div>
-        <h2 class="h pay">${inline(ck.headline)}</h2><p class="take">${inline(ck.takeaway)}</p></div>`;
+        <h2 class="h pay">${inline(ck.headline)}</h2></div>`;
 
     await Promise.all(['400 30px "Instrument Sans"', '500 30px "Instrument Sans"', '600 30px "Instrument Sans"', '700 30px "Instrument Sans"',
       'italic 700 30px "Instrument Sans"', '400 30px "DM Mono"', '500 30px "DM Mono"'].map(f => document.fonts.load(f)));
@@ -143,12 +141,6 @@
       const base = names.length ? parseFloat(getComputedStyle(names[0]).fontSize) : 0;
       for (let px = base - 1; names.length && over() && px >= base * .76; px--) names.forEach(nm => { nm.style.fontSize = px + "px"; });
     }
-
-    // Sources stay at 20 px or more: a long pair wraps onto a second status-bar row and the page gives up the room.
-    const cells = [...root.querySelectorAll(".sbar .cell")], sbar = root.querySelector(".sbar");
-    const sbarOver = () => cells.some(c => c.scrollWidth > c.clientWidth + 1);
-    for (let px = 21; sbarOver() && px >= 20; px--) sbar.style.fontSize = px + "px";
-    if (sbarOver()) { sbar.classList.add("tall"); stage.style.height = `${stage.offsetHeight - 44}px`; }
 
     // Shrink a scene uniformly (CSS zoom) if its content would not fit its box (the window page; the desktop for the dialog).
     const sceneEls = [...stage.querySelectorAll(".scene")];
@@ -180,7 +172,7 @@
     // sentences, LABEL of that weight for chips, cards and receipts), and at least HOLD after its last element
     // appears. Holds cost nothing in the GIF: identical frames merge into one long frame.
     const READ_CPS = 22, LABEL = .35, LEAD = 1000, HOLD = 3000, MAX_SCENE = 12500;
-    const BODY = ".shout, .hk-tease, .h, .lead, .steps, .note, .prompt, .ask, .take", LABELS = ".chips, .flow, .illus, .compare";
+    const BODY = ".shout, .hk-tease, .h, .steps, .prompt, .ask", LABELS = ".chips, .flow, .compare";
     const textLen = (sc, sel) => qa(sc, sel).reduce((n, el) => n + el.textContent.replace(/\s+/g, " ").trim().length, 0);
     const readEnd = (sc, start, shown) => Math.round(Math.max(shown + HOLD, Math.min(start + MAX_SCENE,
       start + LEAD + (textLen(sc, BODY) + LABEL * textLen(sc, LABELS)) / READ_CPS * 1000)));
@@ -222,10 +214,10 @@
     chips.forEach((c, i) => pop(c, t + 860 + i * 260));
     let shownNew = t + 860 + chips.length * 260 + 120;
     if (nw.flow) {
-      const [na, nb] = qa(sNew, ".node"), wire = q(sNew, ".wire"), via = q(sNew, ".link span");
+      const [na, nb] = qa(sNew, ".node"), wire = q(sNew, ".wire"), via = q(sNew, ".link .via");
       const t0 = t + 860 + chips.length * 260 + 200;
       set(na, 0, {o: 0, x: -50}); tw(na, t0, 420, {o: [0, 1], x: [-50, 0]});
-      set(wire, 0, {sy: 0}); tw(wire, t0 + 380, 420, {sy: [0, 1]}, "inout");
+      set(wire, 0, {sx: 0}); tw(wire, t0 + 380, 420, {sx: [0, 1]}, "inout");
       rise(via, t0 + 560, 320, 10);
       set(nb, 0, {o: 0, x: 50}); tw(nb, t0 + 760, 420, {o: [0, 1], x: [50, 0]});
       shownNew = t0 + 760 + 420;
@@ -238,14 +230,11 @@
     steps.forEach((s, i) => {
       const t0 = t + 560 + i * 640;
       rise(s, t0, 400, 30);
-      const c = s.querySelector(".tick circle"), p = s.querySelector(".tick path"), tk = s.querySelector(".tick");
+      const p = s.querySelector(".tick path"), tk = s.querySelector(".tick");
       set(tk, 0, {s: 0}); tw(tk, t0 + 330, 300, {s: [0, 1]}, "back");
       set(p, 0, {dash: 1}); tw(p, t0 + 420, 320, {dash: [1, 0]}, "inout");
     });
-    let tn = t + 560 + steps.length * 640 + 200;
-    const note = q(sSetup, ".note");
-    if (note) { rise(note, tn, 420, 18); tn += 420; }
-    t = readEnd(sSetup, t, tn); leave(sSetup, t - OUT);
+    t = readEnd(sSetup, t, t + 560 + steps.length * 640 + 200); leave(sSetup, t - OUT);
 
     // 4 · try it (typed prompt)
     starts.push(t); enter(sTry, t);
@@ -276,12 +265,11 @@
     rb.querySelectorAll(".strike").forEach(s => { set(s, 0, {sx: 0}); tw(s, tFx + 200, 380, {sx: [0, 1]}, "inout"); });
     rb.querySelectorAll(".miss").forEach(m => pop(m, tFx + 520, 380));
     rise(q(sCheck, ".pay"), tFx + 1100, 460, 30);
-    rise(q(sCheck, ".take"), tFx + 1500, 420, 18);
-    t = readEnd(sCheck, t, tFx + 1500 + 420); set(sCheck, t, {o: 0});
+    t = readEnd(sCheck, t, tFx + 1100 + 460); set(sCheck, t, {o: 0});
 
     // loop: rebuild the teaser so the last frame flows into frame 0
     const L = t;
-    set(sHook, L, {o: 1, y: 0, s: 1});  // the dialog is back at once: its sources never leave the screen
+    set(sHook, L, {o: 1, y: 0, s: 1});  // the dialog is back at once
     const hide = (node, props) => node && set(node, L, props);
     hookEls.lines.forEach((l, i) => { hide(l, {o: 0, s: 1.32}); tw(l, L + 140 + i * 160, 320, {o: [0, 1], s: [1.32, 1]}); });
     const tRow = L + 140 + hookEls.lines.length * 160 + 40;

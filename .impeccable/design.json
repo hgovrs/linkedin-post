@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-29T05:30:17Z",
+  "generatedAt": "2026-11-29T14:25:15+00:00",
   "title": "Design System: Agent Field Notes",
   "extensions": {
     "colorMeta": {
@@ -289,36 +289,6 @@
           "#FFEFB1"
         ]
       },
-      "tip-paper": {
-        "role": "tertiary",
-        "displayName": "Tip Paper",
-        "canonical": "#FFF7D1",
-        "tonalRamp": [
-          "#0F0B00",
-          "#2C2500",
-          "#4E4200",
-          "#706119",
-          "#918341",
-          "#B3A66B",
-          "#D4CA9B",
-          "#F4EFD6"
-        ]
-      },
-      "tip-edge": {
-        "role": "tertiary",
-        "displayName": "Tip Edge",
-        "canonical": "#D7B53A",
-        "tonalRamp": [
-          "#100B00",
-          "#2E2400",
-          "#504000",
-          "#755F00",
-          "#9C7F00",
-          "#C5A100",
-          "#E5C764",
-          "#FDEEBD"
-        ]
-      },
       "balloon-paper": {
         "role": "tertiary",
         "displayName": "Balloon Paper",
@@ -386,25 +356,13 @@
         "displayName": "Balloon question",
         "purpose": "The \"Wait, but…\" question in the yellow balloon."
       },
-      "lead": {
-        "displayName": "Lead",
-        "purpose": "The what's-new summary, in Plum Ink."
-      },
       "step": {
         "displayName": "Step",
-        "purpose": "Checklist steps in Aubergine Ink, each opening with a bold Selection Violet number."
-      },
-      "note": {
-        "displayName": "Tip",
-        "purpose": "The yellow setup tip."
-      },
-      "takeaway": {
-        "displayName": "Takeaway",
-        "purpose": "The compare tab's closing line in Plum Ink; its first sentence is bold."
+        "purpose": "One-line checklist steps in Aubergine Ink, no numbers."
       },
       "prompt": {
         "displayName": "Prompt",
-        "purpose": "DM Mono, only on the prompt.txt sheet, typed out in full; fallback ui-monospace, monospace."
+        "purpose": "DM Mono, only on the prompt.txt sheet, typed out (120 characters at most; the caption quotes it for copying); fallback ui-monospace, monospace."
       },
       "title-bar": {
         "displayName": "Title bar",
@@ -432,11 +390,23 @@
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Tabs and chips."
+        "purpose": "The window's tabs."
       },
-      "status": {
-        "displayName": "Status",
-        "purpose": "Status-bar sources, never under 20 px (a long pair wraps to two rows); the dialog footnote and the prompt.txt menu bar also sit at 22 px."
+      "chip": {
+        "displayName": "Chip",
+        "purpose": "Scene 2's one or two chips: the status, then the condition that matters most. No dates."
+      },
+      "flow-name": {
+        "displayName": "Flow name",
+        "purpose": "The names centred under the two flow tiles."
+      },
+      "via": {
+        "displayName": "Via label",
+        "purpose": "The optional label over the flow arrow."
+      },
+      "menu": {
+        "displayName": "Menu bar",
+        "purpose": "The prompt.txt menu bar (File, Edit, Format, View, Help)."
       }
     },
     "shadows": [
@@ -540,7 +510,7 @@
       {
         "name": "ease-inout",
         "value": "cubic in-out, about cubic-bezier(.65, 0, .35, 1)",
-        "purpose": "Highlighter sweeps, check strokes, the flow wire, strike lines, the Yes pulse."
+        "purpose": "Highlighter sweeps, check strokes, the flow arrow, strike lines, the Yes pulse."
       },
       {
         "name": "ease-in",
@@ -590,7 +560,7 @@
       {
         "name": "rise",
         "value": "300-460ms, 10-30px",
-        "purpose": "Steps (30px, 400ms, 640ms apart), list rows (10px, 300ms, 220ms apart), the tip, the payoff headline and the takeaway."
+        "purpose": "Steps (30px, 400ms, 640ms apart), list rows (10px, 300ms, 220ms apart) and the payoff headline."
       },
       {
         "name": "slide",
@@ -716,17 +686,17 @@
       "name": "Window",
       "kind": "custom",
       "refersTo": "title-bar",
-      "description": "Scenes 2-5: one window titled with the edition; the tabs are the steps and the status bar carries both sources. Shown at half scale.",
-      "html": "<div class='ds-w'><div class='ds-w-bar'><span class='ds-w-ic'><svg viewBox='0 0 24 24'><path d='M5 2.5h14v19l-2.33-1.6-2.34 1.6L12 19.9l-2.33 1.6-2.34-1.6L5 21.5z' fill='none' stroke='currentColor' stroke-width='2' stroke-linejoin='round'/><path d='M8.5 8h7M8.5 12h7M8.5 16h4' stroke='currentColor' stroke-width='2' stroke-linecap='round'/></svg></span><b class='ds-w-title'>The Second Opinion Test</b><span class='ds-w-cap'><i class='ds-w-min'></i><i class='ds-w-max'></i><i class='ds-w-close'></i></span></div><div class='ds-w-client'><div class='ds-w-tabs'><span class='ds-w-tab ds-w-on'>What’s new</span><span class='ds-w-tab'>Set up</span><span class='ds-w-tab'>Try it</span><span class='ds-w-tab'>Compare</span></div><div class='ds-w-page'><h2 class='ds-w-h'>Two new picks from <em>Microsoft.</em></h2></div></div><div class='ds-w-sbar'><span class='ds-w-cell'><span class='ds-w-k'>Sources</span>GitHub Changelog · Nov 17, 2026</span><span class='ds-w-cell'>Claude Code docs</span></div></div>",
-      "css": ".ds-w{zoom:.5;box-sizing:border-box;width:1032px;display:flex;flex-direction:column;padding:0 6px 6px;border-radius:18px 18px 8px 8px;background:var(--xp-frame,linear-gradient(180deg,#7C4BEE,#5B2CCB 120px,#4E22B5));box-shadow:0 28px 70px rgba(6,2,14,.62),inset 0 0 0 1px rgba(30,8,72,.55);font-family:'Instrument Sans',system-ui,sans-serif;color:var(--xp-ink,#1C1229)} .ds-w-bar{height:72px;display:flex;align-items:center;gap:14px;margin:0 -6px;padding:0 12px 0 16px;border-radius:18px 18px 0 0;background:var(--xp-title,linear-gradient(180deg,#C2A2FF 0%,#8C5DF6 7%,#7140E6 22%,#6433D8 52%,#5A2BCB 86%,#6A3BDA 100%));box-shadow:inset 0 2px 0 rgba(255,255,255,.42)} .ds-w-ic{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:10px;background:var(--xp-mint,linear-gradient(180deg,#C8FBE8 0%,#7DF0C6 36%,#52D9AF 100%));color:#06281C;box-shadow:inset 0 0 0 1.5px rgba(6,40,28,.35),0 1px 2px rgba(30,8,72,.5)} .ds-w-ic svg{width:28px;height:28px} .ds-w-title{flex:1;font-size:32px;font-weight:700;letter-spacing:-.01em;color:#fff;text-shadow:1px 2px 0 rgba(30,8,72,.7);white-space:nowrap} .ds-w-cap{display:flex;gap:6px} .ds-w-cap i{position:relative;box-sizing:border-box;width:50px;height:50px;border-radius:9px;border:2.5px solid #fff;background:linear-gradient(180deg,#B794FF,#7B4AEB 55%,#6233D6);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 1px 2px rgba(30,8,72,.45)} .ds-w-cap i::before,.ds-w-cap i::after{content:'';position:absolute;box-sizing:border-box;background:#fff;border-radius:1px} .ds-w-min::before{left:11px;bottom:10px;width:17px;height:6px} .ds-w-max::before{left:10px;top:9px;width:25px;height:24px;background:none!important;border:3px solid #fff;border-top-width:7px} .ds-w-cap .ds-w-close{background:linear-gradient(180deg,#FFC4DC,#FF7EB3 45%,#E3508B)} .ds-w-close::before,.ds-w-close::after{left:50%;top:50%;width:28px;height:6px;margin:-3px 0 0 -14px;transform:rotate(45deg)} .ds-w-close::after{transform:rotate(-45deg)} .ds-w-client{display:flex;flex-direction:column;padding:16px 18px 14px;background:var(--xp-face,#E9E1F4)} .ds-w-tabs{height:58px;display:flex;align-items:flex-end;gap:5px;padding-left:2px;position:relative;z-index:1} .ds-w-tab{box-sizing:border-box;height:50px;padding:0 26px;display:flex;align-items:center;border:2px solid var(--xp-edge,#C4B4DC);border-bottom:none;border-radius:10px 10px 0 0;background:linear-gradient(180deg,#FFFFFF,#ECE5F5);font-size:25px;font-weight:600;color:var(--xp-ink-3,#5F5079);white-space:nowrap} .ds-w-tab.ds-w-on{height:60px;margin-bottom:-2px;background:var(--xp-paper,#FBF8FF);color:var(--xp-ink,#1C1229);border-color:var(--xp-edge-2,#8F7BB5)} .ds-w-page{padding:72px 34px;background:var(--xp-paper,#FBF8FF);border:2px solid var(--xp-edge-2,#8F7BB5);border-radius:0 10px 10px 10px} .ds-w-h{margin:0;font-size:80px;font-weight:700;line-height:1.1;letter-spacing:-.035em;text-wrap:balance} .ds-w-h em{font-style:normal;color:#fff;padding:0 .07em;background:linear-gradient(var(--xp-sel,#5B2CCB),var(--xp-sel,#5B2CCB)) 0 83%/100% 82% no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone} .ds-w-sbar{box-sizing:border-box;height:52px;display:flex;gap:6px;padding:6px 8px;background:var(--xp-face,#E9E1F4);border-top:2px solid #fff;font-size:22px;font-weight:500;color:var(--xp-ink-2,#3B2D52)} .ds-w-cell{display:flex;align-items:center;gap:10px;padding:0 16px;border:1.5px solid #CDBFE1;border-radius:5px;background:#F2ECF9;white-space:nowrap} .ds-w-cell:first-child{flex:1} .ds-w-k{color:var(--xp-ink-3,#5F5079)}"
+      "description": "Scenes 2-5: one window titled with the edition; the tabs are the steps. No status bar: sources and dates live in the post's caption. Shown at half scale.",
+      "html": "<div class='ds-w'><div class='ds-w-bar'><span class='ds-w-ic'><svg viewBox='0 0 24 24'><path d='M5 2.5h14v19l-2.33-1.6-2.34 1.6L12 19.9l-2.33 1.6-2.34-1.6L5 21.5z' fill='none' stroke='currentColor' stroke-width='2' stroke-linejoin='round'/><path d='M8.5 8h7M8.5 12h7M8.5 16h4' stroke='currentColor' stroke-width='2' stroke-linecap='round'/></svg></span><b class='ds-w-title'>The Second Opinion Test</b><span class='ds-w-cap'><i class='ds-w-min'></i><i class='ds-w-max'></i><i class='ds-w-close'></i></span></div><div class='ds-w-client'><div class='ds-w-tabs'><span class='ds-w-tab ds-w-on'>What’s new</span><span class='ds-w-tab'>Set up</span><span class='ds-w-tab'>Try it</span><span class='ds-w-tab'>Compare</span></div><div class='ds-w-page'><h2 class='ds-w-h'>Two new picks from <em>Microsoft.</em></h2></div></div></div>",
+      "css": ".ds-w{zoom:.5;box-sizing:border-box;width:1032px;display:flex;flex-direction:column;padding:0 6px 6px;border-radius:18px 18px 8px 8px;background:var(--xp-frame,linear-gradient(180deg,#7C4BEE,#5B2CCB 120px,#4E22B5));box-shadow:0 28px 70px rgba(6,2,14,.62),inset 0 0 0 1px rgba(30,8,72,.55);font-family:'Instrument Sans',system-ui,sans-serif;color:var(--xp-ink,#1C1229)} .ds-w-bar{height:72px;display:flex;align-items:center;gap:14px;margin:0 -6px;padding:0 12px 0 16px;border-radius:18px 18px 0 0;background:var(--xp-title,linear-gradient(180deg,#C2A2FF 0%,#8C5DF6 7%,#7140E6 22%,#6433D8 52%,#5A2BCB 86%,#6A3BDA 100%));box-shadow:inset 0 2px 0 rgba(255,255,255,.42)} .ds-w-ic{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:10px;background:var(--xp-mint,linear-gradient(180deg,#C8FBE8 0%,#7DF0C6 36%,#52D9AF 100%));color:#06281C;box-shadow:inset 0 0 0 1.5px rgba(6,40,28,.35),0 1px 2px rgba(30,8,72,.5)} .ds-w-ic svg{width:28px;height:28px} .ds-w-title{flex:1;font-size:32px;font-weight:700;letter-spacing:-.01em;color:#fff;text-shadow:1px 2px 0 rgba(30,8,72,.7);white-space:nowrap} .ds-w-cap{display:flex;gap:6px} .ds-w-cap i{position:relative;box-sizing:border-box;width:50px;height:50px;border-radius:9px;border:2.5px solid #fff;background:linear-gradient(180deg,#B794FF,#7B4AEB 55%,#6233D6);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 1px 2px rgba(30,8,72,.45)} .ds-w-cap i::before,.ds-w-cap i::after{content:'';position:absolute;box-sizing:border-box;background:#fff;border-radius:1px} .ds-w-min::before{left:11px;bottom:10px;width:17px;height:6px} .ds-w-max::before{left:10px;top:9px;width:25px;height:24px;background:none!important;border:3px solid #fff;border-top-width:7px} .ds-w-cap .ds-w-close{background:linear-gradient(180deg,#FFC4DC,#FF7EB3 45%,#E3508B)} .ds-w-close::before,.ds-w-close::after{left:50%;top:50%;width:28px;height:6px;margin:-3px 0 0 -14px;transform:rotate(45deg)} .ds-w-close::after{transform:rotate(-45deg)} .ds-w-client{display:flex;flex-direction:column;padding:16px 18px 14px;background:var(--xp-face,#E9E1F4)} .ds-w-tabs{height:58px;display:flex;align-items:flex-end;gap:5px;padding-left:2px;position:relative;z-index:1} .ds-w-tab{box-sizing:border-box;height:50px;padding:0 26px;display:flex;align-items:center;border:2px solid var(--xp-edge,#C4B4DC);border-bottom:none;border-radius:10px 10px 0 0;background:linear-gradient(180deg,#FFFFFF,#ECE5F5);font-size:25px;font-weight:600;color:var(--xp-ink-3,#5F5079);white-space:nowrap} .ds-w-tab.ds-w-on{height:60px;margin-bottom:-2px;background:var(--xp-paper,#FBF8FF);color:var(--xp-ink,#1C1229);border-color:var(--xp-edge-2,#8F7BB5)} .ds-w-page{padding:72px 34px;background:var(--xp-paper,#FBF8FF);border:2px solid var(--xp-edge-2,#8F7BB5);border-radius:0 10px 10px 10px} .ds-w-h{margin:0;font-size:88px;font-weight:700;line-height:1.1;letter-spacing:-.035em;text-wrap:balance} .ds-w-h em{font-style:normal;color:#fff;padding:0 .07em;background:linear-gradient(var(--xp-sel,#5B2CCB),var(--xp-sel,#5B2CCB)) 0 83%/100% 82% no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone}"
     },
     {
       "name": "Question dialog",
       "kind": "custom",
       "refersTo": "dialog",
-      "description": "Scene 1 and frame 0: the topic in the title bar, the shout with one selected word, the tease with its highlighter and the filling progress bar, sources bottom left, Yes and No bottom right. The shout is fitted per edition (140 px here). Shown at half scale.",
-      "html": "<div class='ds-d'><div class='ds-d-bar'><span class='ds-d-ic'><svg viewBox='0 0 24 24'><path d='M5 2.5h14v19l-2.33-1.6-2.34 1.6L12 19.9l-2.33 1.6-2.34-1.6L5 21.5z' fill='none' stroke='currentColor' stroke-width='2' stroke-linejoin='round'/><path d='M8.5 8h7M8.5 12h7M8.5 16h4' stroke='currentColor' stroke-width='2' stroke-linecap='round'/></svg></span><b class='ds-d-title'>GitHub Copilot app · model picker</b><span class='ds-d-cap'><i class='ds-d-min'></i><i class='ds-d-max'></i><i class='ds-d-close'></i></span></div><div class='ds-d-body'><svg class='ds-d-q' viewBox='0 0 96 96'><defs><linearGradient id='ds-d-qg' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#CDB4FF'/><stop offset='.55' stop-color='#7A4AEB'/><stop offset='1' stop-color='#5326C0'/></linearGradient></defs><circle cx='48' cy='48' r='44' fill='url(#ds-d-qg)' stroke='#fff' stroke-width='4'/><ellipse cx='48' cy='27' rx='27' ry='13' fill='#fff' opacity='.22'/><path d='M35 38c0-8 6-13.5 13.5-13.5S62 29.5 62 37c0 6-4 8.6-8 11.2-3 2-4.5 3.6-4.5 7.6V59' fill='none' stroke='#fff' stroke-width='8.5' stroke-linecap='round' stroke-linejoin='round'/><circle cx='49.5' cy='72' r='5.8' fill='#fff'/></svg><h2 class='ds-d-shout'><span>Is Claude</span><span>still your</span><span><em>only</em> pick?</span></h2><p class='ds-d-tease'>The Copilot app just got <mark>Microsoft’s MAI Code 2</mark><span class='ds-d-prog'><i></i><i></i><i></i></span></p><div class='ds-d-foot'><p class='ds-d-src'><b>Sources</b> GitHub Changelog · Nov 17, 2026<br>Claude Code docs</p><div class='ds-d-btns'><span class='ds-d-btn ds-d-def'>Yes</span><span class='ds-d-btn'>No</span></div></div></div></div>",
-      "css": ".ds-d{zoom:.5;box-sizing:border-box;width:1000px;display:flex;flex-direction:column;padding:0 6px 6px;border-radius:18px 18px 8px 8px;background:var(--xp-frame,linear-gradient(180deg,#7C4BEE,#5B2CCB 120px,#4E22B5));box-shadow:0 28px 70px rgba(6,2,14,.62),inset 0 0 0 1px rgba(30,8,72,.55);font-family:'Instrument Sans',system-ui,sans-serif;color:var(--xp-ink,#1C1229)} .ds-d-bar{height:72px;display:flex;align-items:center;gap:14px;margin:0 -6px;padding:0 12px 0 16px;border-radius:18px 18px 0 0;background:var(--xp-title,linear-gradient(180deg,#C2A2FF 0%,#8C5DF6 7%,#7140E6 22%,#6433D8 52%,#5A2BCB 86%,#6A3BDA 100%));box-shadow:inset 0 2px 0 rgba(255,255,255,.42)} .ds-d-ic{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:10px;background:var(--xp-mint,linear-gradient(180deg,#C8FBE8 0%,#7DF0C6 36%,#52D9AF 100%));color:#06281C;box-shadow:inset 0 0 0 1.5px rgba(6,40,28,.35),0 1px 2px rgba(30,8,72,.5)} .ds-d-ic svg{width:28px;height:28px} .ds-d-title{flex:1;font-size:28px;font-weight:700;letter-spacing:-.01em;color:#fff;text-shadow:1px 2px 0 rgba(30,8,72,.7);white-space:nowrap} .ds-d-cap{display:flex;gap:6px} .ds-d-cap i{position:relative;box-sizing:border-box;width:50px;height:50px;border-radius:9px;border:2.5px solid #fff;background:linear-gradient(180deg,#B794FF,#7B4AEB 55%,#6233D6);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 1px 2px rgba(30,8,72,.45)} .ds-d-cap i::before,.ds-d-cap i::after{content:'';position:absolute;box-sizing:border-box;background:#fff;border-radius:1px} .ds-d-min::before{left:11px;bottom:10px;width:17px;height:6px} .ds-d-max::before{left:10px;top:9px;width:25px;height:24px;background:none!important;border:3px solid #fff;border-top-width:7px} .ds-d-cap .ds-d-close{background:linear-gradient(180deg,#FFC4DC,#FF7EB3 45%,#E3508B)} .ds-d-close::before,.ds-d-close::after{left:50%;top:50%;width:28px;height:6px;margin:-3px 0 0 -14px;transform:rotate(45deg)} .ds-d-close::after{transform:rotate(-45deg)} .ds-d-body{display:grid;grid-template-columns:96px minmax(0,1fr);column-gap:30px;padding:40px 40px 32px;background:var(--xp-face,#E9E1F4)} .ds-d-q{width:96px;height:96px;margin-top:12px} .ds-d-shout{margin:0;font-size:140px;font-weight:700;line-height:.94;letter-spacing:-.04em;text-transform:uppercase} .ds-d-shout span{display:block;white-space:nowrap} .ds-d-shout em{font-style:normal;color:#fff;padding:0 .07em;background:linear-gradient(var(--xp-sel,#5B2CCB),var(--xp-sel,#5B2CCB)) 0 56%/100% 73% no-repeat} .ds-d-tease{grid-column:2;margin:42px 0 0;font-size:54px;font-weight:600;line-height:1.16;letter-spacing:-.025em;color:var(--xp-ink-2,#3B2D52);text-wrap:balance} .ds-d-tease mark{color:inherit;padding:0 .05em;background:linear-gradient(180deg,transparent 54%,rgba(255,224,102,.95) 54%,rgba(255,224,102,.95) 94%,transparent 94%) no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone} .ds-d-prog{box-sizing:border-box;display:inline-flex;align-items:center;gap:5px;height:36px;margin-left:16px;padding:5px;vertical-align:.06em;border:2px solid var(--xp-edge-2,#8F7BB5);border-radius:8px;background:#fff;box-shadow:inset 1px 2px 2px rgba(28,18,41,.22)} .ds-d-prog i{width:34px;height:22px;border-radius:3px;background:linear-gradient(180deg,#C8FBE8,#4ED3A6 50%,#1FA373)} .ds-d-prog i:nth-child(2){animation:ds-d-b2 1.08s step-end 2 forwards} .ds-d-prog i:nth-child(3){animation:ds-d-b3 1.08s step-end 2 forwards} @keyframes ds-d-b2{0%{opacity:.2}33.3%{opacity:1}100%{opacity:1}} @keyframes ds-d-b3{0%{opacity:.2}66.6%{opacity:1}100%{opacity:1}} .ds-d-foot{grid-column:1/-1;display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-top:44px} .ds-d-src{margin:0;font-size:22px;line-height:1.4;color:var(--xp-ink-3,#5F5079)} .ds-d-src b{color:var(--xp-ink-2,#3B2D52);font-weight:600} .ds-d-btns{display:flex;gap:18px;flex:none} .ds-d-btn{box-sizing:border-box;width:176px;height:68px;display:grid;place-items:center;border-radius:10px;border:2px solid #2B1752;background:var(--xp-button,linear-gradient(180deg,#FFFFFF 0%,#F5F0FB 62%,#E3D9F0 100%));font-size:30px;font-weight:600;color:var(--xp-ink,#1C1229)} .ds-d-def{box-shadow:inset 0 0 0 3px #B794FF}"
+      "description": "Scene 1 and frame 0: the topic in the title bar, the shout with one selected word, the tease with its highlighter and the filling progress bar, Yes and No bottom right; no sources on screen. The shout is fitted per edition (140 px here). Shown at half scale.",
+      "html": "<div class='ds-d'><div class='ds-d-bar'><span class='ds-d-ic'><svg viewBox='0 0 24 24'><path d='M5 2.5h14v19l-2.33-1.6-2.34 1.6L12 19.9l-2.33 1.6-2.34-1.6L5 21.5z' fill='none' stroke='currentColor' stroke-width='2' stroke-linejoin='round'/><path d='M8.5 8h7M8.5 12h7M8.5 16h4' stroke='currentColor' stroke-width='2' stroke-linecap='round'/></svg></span><b class='ds-d-title'>Copilot app · model picker</b><span class='ds-d-cap'><i class='ds-d-min'></i><i class='ds-d-max'></i><i class='ds-d-close'></i></span></div><div class='ds-d-body'><svg class='ds-d-q' viewBox='0 0 96 96'><defs><linearGradient id='ds-d-qg' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#CDB4FF'/><stop offset='.55' stop-color='#7A4AEB'/><stop offset='1' stop-color='#5326C0'/></linearGradient></defs><circle cx='48' cy='48' r='44' fill='url(#ds-d-qg)' stroke='#fff' stroke-width='4'/><ellipse cx='48' cy='27' rx='27' ry='13' fill='#fff' opacity='.22'/><path d='M35 38c0-8 6-13.5 13.5-13.5S62 29.5 62 37c0 6-4 8.6-8 11.2-3 2-4.5 3.6-4.5 7.6V59' fill='none' stroke='#fff' stroke-width='8.5' stroke-linecap='round' stroke-linejoin='round'/><circle cx='49.5' cy='72' r='5.8' fill='#fff'/></svg><h2 class='ds-d-shout'><span>Is Claude</span><span>still your</span><span><em>only</em> pick?</span></h2><p class='ds-d-tease'>The Copilot app just got <mark>MAI Code 2</mark><span class='ds-d-prog'><i></i><i></i><i></i></span></p><div class='ds-d-foot'><div class='ds-d-btns'><span class='ds-d-btn ds-d-def'>Yes</span><span class='ds-d-btn'>No</span></div></div></div></div>",
+      "css": ".ds-d{zoom:.5;box-sizing:border-box;width:1000px;display:flex;flex-direction:column;padding:0 6px 6px;border-radius:18px 18px 8px 8px;background:var(--xp-frame,linear-gradient(180deg,#7C4BEE,#5B2CCB 120px,#4E22B5));box-shadow:0 28px 70px rgba(6,2,14,.62),inset 0 0 0 1px rgba(30,8,72,.55);font-family:'Instrument Sans',system-ui,sans-serif;color:var(--xp-ink,#1C1229)} .ds-d-bar{height:72px;display:flex;align-items:center;gap:14px;margin:0 -6px;padding:0 12px 0 16px;border-radius:18px 18px 0 0;background:var(--xp-title,linear-gradient(180deg,#C2A2FF 0%,#8C5DF6 7%,#7140E6 22%,#6433D8 52%,#5A2BCB 86%,#6A3BDA 100%));box-shadow:inset 0 2px 0 rgba(255,255,255,.42)} .ds-d-ic{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:10px;background:var(--xp-mint,linear-gradient(180deg,#C8FBE8 0%,#7DF0C6 36%,#52D9AF 100%));color:#06281C;box-shadow:inset 0 0 0 1.5px rgba(6,40,28,.35),0 1px 2px rgba(30,8,72,.5)} .ds-d-ic svg{width:28px;height:28px} .ds-d-title{flex:1;font-size:28px;font-weight:700;letter-spacing:-.01em;color:#fff;text-shadow:1px 2px 0 rgba(30,8,72,.7);white-space:nowrap} .ds-d-cap{display:flex;gap:6px} .ds-d-cap i{position:relative;box-sizing:border-box;width:50px;height:50px;border-radius:9px;border:2.5px solid #fff;background:linear-gradient(180deg,#B794FF,#7B4AEB 55%,#6233D6);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 1px 2px rgba(30,8,72,.45)} .ds-d-cap i::before,.ds-d-cap i::after{content:'';position:absolute;box-sizing:border-box;background:#fff;border-radius:1px} .ds-d-min::before{left:11px;bottom:10px;width:17px;height:6px} .ds-d-max::before{left:10px;top:9px;width:25px;height:24px;background:none!important;border:3px solid #fff;border-top-width:7px} .ds-d-cap .ds-d-close{background:linear-gradient(180deg,#FFC4DC,#FF7EB3 45%,#E3508B)} .ds-d-close::before,.ds-d-close::after{left:50%;top:50%;width:28px;height:6px;margin:-3px 0 0 -14px;transform:rotate(45deg)} .ds-d-close::after{transform:rotate(-45deg)} .ds-d-body{display:grid;grid-template-columns:96px minmax(0,1fr);column-gap:30px;padding:40px 40px 32px;background:var(--xp-face,#E9E1F4)} .ds-d-q{width:96px;height:96px;margin-top:12px} .ds-d-shout{margin:0;font-size:140px;font-weight:700;line-height:.94;letter-spacing:-.04em;text-transform:uppercase} .ds-d-shout span{display:block;white-space:nowrap} .ds-d-shout em{font-style:normal;color:#fff;padding:0 .07em;background:linear-gradient(var(--xp-sel,#5B2CCB),var(--xp-sel,#5B2CCB)) 0 56%/100% 73% no-repeat} .ds-d-tease{grid-column:2;margin:42px 0 0;font-size:54px;font-weight:600;line-height:1.16;letter-spacing:-.025em;color:var(--xp-ink-2,#3B2D52);text-wrap:balance} .ds-d-tease mark{color:inherit;padding:0 .05em;background:linear-gradient(180deg,transparent 54%,rgba(255,224,102,.95) 54%,rgba(255,224,102,.95) 94%,transparent 94%) no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone} .ds-d-prog{box-sizing:border-box;display:inline-flex;align-items:center;gap:5px;height:36px;margin-left:16px;padding:5px;vertical-align:.06em;border:2px solid var(--xp-edge-2,#8F7BB5);border-radius:8px;background:#fff;box-shadow:inset 1px 2px 2px rgba(28,18,41,.22)} .ds-d-prog i{width:34px;height:22px;border-radius:3px;background:linear-gradient(180deg,#C8FBE8,#4ED3A6 50%,#1FA373)} .ds-d-prog i:nth-child(2){animation:ds-d-b2 1.08s step-end 2 forwards} .ds-d-prog i:nth-child(3){animation:ds-d-b3 1.08s step-end 2 forwards} @keyframes ds-d-b2{0%{opacity:.2}33.3%{opacity:1}100%{opacity:1}} @keyframes ds-d-b3{0%{opacity:.2}66.6%{opacity:1}100%{opacity:1}} .ds-d-foot{grid-column:1/-1;display:flex;justify-content:flex-end;margin-top:44px} .ds-d-btns{display:flex;gap:18px;flex:none} .ds-d-btn{box-sizing:border-box;width:188px;height:72px;display:grid;place-items:center;border-radius:10px;border:2px solid #2B1752;background:var(--xp-button,linear-gradient(180deg,#FFFFFF 0%,#F5F0FB 62%,#E3D9F0 100%));font-size:32px;font-weight:600;color:var(--xp-ink,#1C1229)} .ds-d-def{box-shadow:inset 0 0 0 3px #B794FF}"
     },
     {
       "name": "Push buttons",
@@ -734,7 +704,7 @@
       "refersTo": "button",
       "description": "Yes (default, with the inner ring) and No. A GIF has no pointer, so there are no hover or focus states. Shown at half scale.",
       "html": "<div class='ds-btns'><span class='ds-btn ds-btn-def'>Yes</span><span class='ds-btn'>No</span></div>",
-      "css": ".ds-btns{zoom:.5;display:inline-flex;gap:18px;padding:24px;background:var(--xp-face,#E9E1F4);font-family:'Instrument Sans',system-ui,sans-serif} .ds-btn{box-sizing:border-box;width:176px;height:68px;display:grid;place-items:center;border-radius:10px;border:2px solid #2B1752;background:var(--xp-button,linear-gradient(180deg,#FFFFFF 0%,#F5F0FB 62%,#E3D9F0 100%));font-size:30px;font-weight:600;color:var(--xp-ink,#1C1229)} .ds-btn-def{box-shadow:inset 0 0 0 3px #B794FF}"
+      "css": ".ds-btns{zoom:.5;display:inline-flex;gap:18px;padding:24px;background:var(--xp-face,#E9E1F4);font-family:'Instrument Sans',system-ui,sans-serif} .ds-btn{box-sizing:border-box;width:188px;height:72px;display:grid;place-items:center;border-radius:10px;border:2px solid #2B1752;background:var(--xp-button,linear-gradient(180deg,#FFFFFF 0%,#F5F0FB 62%,#E3D9F0 100%));font-size:32px;font-weight:600;color:var(--xp-ink,#1C1229)} .ds-btn-def{box-shadow:inset 0 0 0 3px #B794FF}"
     },
     {
       "name": "Taskbar",
@@ -748,17 +718,25 @@
       "name": "Chips",
       "kind": "chip",
       "refersTo": "chip",
-      "description": "Scene 2: the first chip is the mint status chip, then the date and who can use it. They pop in one by one. Shown at half scale.",
-      "html": "<div class='ds-chips'><span class='ds-chip ds-chip-mint'><span class='ds-chip-dot'></span>In the model picker</span><span class='ds-chip'>Nov 17, 2026</span><span class='ds-chip'>Annual plans only</span></div>",
-      "css": ".ds-chips{zoom:.5;display:inline-flex;flex-wrap:wrap;gap:14px;padding:24px;background:var(--xp-paper,#FBF8FF);font-family:'Instrument Sans',system-ui,sans-serif} .ds-chip{box-sizing:border-box;display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 20px;border-radius:6px;border:2px solid var(--xp-edge,#C4B4DC);background:#fff;font-size:25px;font-weight:600;color:var(--xp-ink,#1C1229);white-space:nowrap;animation:ds-chip-pop .38s cubic-bezier(.34,1.56,.64,1) both} .ds-chip:nth-child(2){animation-delay:.26s} .ds-chip:nth-child(3){animation-delay:.52s} .ds-chip-mint{background:var(--xp-mint,linear-gradient(180deg,#C8FBE8 0%,#7DF0C6 36%,#52D9AF 100%));border-color:#1E9E6E;color:#06281C} .ds-chip-dot{width:14px;height:14px;border-radius:50%;background:#0F6E4B} @keyframes ds-chip-pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}"
+      "description": "Scene 2: one or two chips; the first is the mint status chip, then the condition that matters most (never a date). They pop in one by one. Shown at half scale.",
+      "html": "<div class='ds-chips'><span class='ds-chip ds-chip-mint'><span class='ds-chip-dot'></span>In the picker</span><span class='ds-chip'>Annual plans</span></div>",
+      "css": ".ds-chips{zoom:.5;display:inline-flex;flex-wrap:wrap;gap:16px;padding:24px;background:var(--xp-paper,#FBF8FF);font-family:'Instrument Sans',system-ui,sans-serif} .ds-chip{box-sizing:border-box;display:inline-flex;align-items:center;gap:10px;height:60px;padding:0 22px;border-radius:6px;border:2px solid var(--xp-edge,#C4B4DC);background:#fff;font-size:28px;font-weight:600;color:var(--xp-ink,#1C1229);white-space:nowrap;animation:ds-chip-pop .38s cubic-bezier(.34,1.56,.64,1) both} .ds-chip:nth-child(2){animation-delay:.26s} .ds-chip-mint{background:var(--xp-mint,linear-gradient(180deg,#C8FBE8 0%,#7DF0C6 36%,#52D9AF 100%));border-color:#1E9E6E;color:#06281C} .ds-chip-dot{width:14px;height:14px;border-radius:50%;background:#0F6E4B} @keyframes ds-chip-pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}"
     },
     {
-      "name": "Checklist and tip",
+      "name": "Flow",
+      "kind": "chip",
+      "refersTo": "flow-tile",
+      "description": "Scene 2's picture: two violet-gloss tiles with their names underneath, joined left to right by a dotted Selection Violet arrow under an optional label. Shown at half scale.",
+      "html": "<div class='ds-fl'><div class='ds-fl-node'><span class='ds-fl-tile'><svg viewBox='0 0 24 24'><rect x='3' y='4' width='18' height='12' rx='2' fill='none' stroke='currentColor' stroke-width='2'/><path d='M3 8h18M9 20h6M12 16v4' stroke='currentColor' stroke-width='2' stroke-linecap='round'/></svg></span><b>Copilot app</b></div><div class='ds-fl-link'><span>model picker</span><i></i></div><div class='ds-fl-node'><span class='ds-fl-tile'><svg viewBox='0 0 24 24'><path d='M12 3l2.2 6.3L20.5 11l-6.3 2.2L12 19.5l-2.2-6.3L3.5 11l6.3-1.7z' fill='currentColor'/></svg></span><b>MAI Code 2</b></div></div>",
+      "css": ".ds-fl{zoom:.5;box-sizing:border-box;width:912px;display:grid;grid-template-columns:280px minmax(0,1fr) 280px;align-items:start;padding:24px 0;background:var(--xp-paper,#FBF8FF);font-family:'Instrument Sans',system-ui,sans-serif;color:var(--xp-ink,#1C1229)} .ds-fl-node{display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center} .ds-fl-tile{width:150px;height:150px;display:grid;place-items:center;border-radius:30px;background:var(--xp-title,linear-gradient(180deg,#C2A2FF 0%,#8C5DF6 7%,#7140E6 22%,#6433D8 52%,#5A2BCB 86%,#6A3BDA 100%));color:#fff;box-shadow:inset 0 3px 0 rgba(255,255,255,.42),inset 0 0 0 2px rgba(30,8,72,.35),0 8px 18px rgba(43,23,82,.26)} .ds-fl-tile svg{width:80px;height:80px} .ds-fl-node b{font-size:34px;font-weight:700;line-height:1.15} .ds-fl-link{display:grid;grid-template-rows:1fr auto 1fr;height:150px;padding:0 18px} .ds-fl-link span{align-self:end;justify-self:center;margin-bottom:16px;font-size:28px;font-weight:600;color:var(--xp-ink-2,#3B2D52);white-space:nowrap} .ds-fl-link i{grid-row:2;position:relative;height:0;border-top:5px dotted var(--xp-sel,#5B2CCB);transform-origin:left;animation:ds-fl-draw .42s .38s cubic-bezier(.65,0,.35,1) both} .ds-fl-link i::after{content:'';position:absolute;right:-8px;top:-14.5px;border-style:solid;border-width:12px 0 12px 18px;border-color:transparent transparent transparent var(--xp-sel,#5B2CCB)} @keyframes ds-fl-draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}"
+    },
+    {
+      "name": "Checklist",
       "kind": "custom",
-      "refersTo": "tip",
-      "description": "Scene 3: checkboxes tick as each step lands; the yellow tip with the drawn info icon comes last. Shown at half scale.",
-      "html": "<div class='ds-ck'><div class='ds-ck-step'><svg class='ds-ck-tick' viewBox='0 0 48 48'><rect x='3' y='3' width='42' height='42' rx='7'/><path pathLength='1' d='M13 24.5l7 7L35 16.5'/></svg><p><b>1.</b> Pick MAI Code 2 Flash in the model picker and run the prompt.</p></div><div class='ds-ck-step'><svg class='ds-ck-tick' viewBox='0 0 48 48'><rect x='3' y='3' width='42' height='42' rx='7'/><path pathLength='1' d='M13 24.5l7 7L35 16.5'/></svg><p><b>2.</b> Rerun it on MAI Code 2.</p></div><div class='ds-ck-tip'><svg viewBox='0 0 44 44'><circle cx='22' cy='22' r='20' fill='#5B2CCB' stroke='#fff' stroke-width='2.5'/><rect x='19' y='18.5' width='6' height='15' rx='2' fill='#fff'/><circle cx='22' cy='12.5' r='3.4' fill='#fff'/></svg><span>Use a test repo. The prompt only reads code.</span></div></div>",
-      "css": ".ds-ck{zoom:.5;width:912px;padding:24px 36px;background:var(--xp-paper,#FBF8FF);font-family:'Instrument Sans',system-ui,sans-serif;color:var(--xp-ink,#1C1229)} .ds-ck-step{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:24px;align-items:start;padding:24px 4px} .ds-ck-step+.ds-ck-step{border-top:3px groove #F3EEF9} .ds-ck-step p{margin:0;font-size:32px;font-weight:500;line-height:1.32} .ds-ck-step b{font-weight:700;color:var(--xp-sel,#5B2CCB)} .ds-ck-tick{width:48px;height:48px;margin-top:-2px} .ds-ck-tick rect{fill:#fff;stroke:var(--xp-edge-2,#8F7BB5);stroke-width:2.5} .ds-ck-tick path{fill:none;stroke:#13925F;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:ds-ck-draw .32s .42s cubic-bezier(.65,0,.35,1) forwards} .ds-ck-step:nth-child(2) .ds-ck-tick path{animation-delay:1.06s} .ds-ck-tip{display:flex;align-items:center;gap:18px;margin-top:28px;padding:18px 24px;border:2px solid #D7B53A;border-radius:12px;background:#FFF7D1;font-size:30px;font-weight:500;line-height:1.3} .ds-ck-tip svg{width:44px;height:44px;flex:none} @keyframes ds-ck-draw{to{stroke-dashoffset:0}}"
+      "refersTo": "checkbox-step",
+      "description": "Scene 3: two or three one-line steps; each checkbox ticks as its step lands. No numbers, no tip. Shown at half scale.",
+      "html": "<div class='ds-ck'><div class='ds-ck-step'><svg class='ds-ck-tick' viewBox='0 0 48 48'><rect x='3' y='3' width='42' height='42' rx='7'/><path pathLength='1' d='M13 24.5l7 7L35 16.5'/></svg><p>Open the model picker</p></div><div class='ds-ck-step'><svg class='ds-ck-tick' viewBox='0 0 48 48'><rect x='3' y='3' width='42' height='42' rx='7'/><path pathLength='1' d='M13 24.5l7 7L35 16.5'/></svg><p>Run the prompt on MAI Code 2 Flash</p></div><div class='ds-ck-step'><svg class='ds-ck-tick' viewBox='0 0 48 48'><rect x='3' y='3' width='42' height='42' rx='7'/><path pathLength='1' d='M13 24.5l7 7L35 16.5'/></svg><p>Run it again on MAI Code 2</p></div></div>",
+      "css": ".ds-ck{zoom:.5;width:912px;padding:24px 36px;background:var(--xp-paper,#FBF8FF);font-family:'Instrument Sans',system-ui,sans-serif;color:var(--xp-ink,#1C1229)} .ds-ck-step{display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:26px;align-items:center;padding:26px 4px} .ds-ck-step+.ds-ck-step{border-top:3px groove #F3EEF9} .ds-ck-step p{margin:0;font-size:36px;font-weight:500;line-height:1.28} .ds-ck-tick{width:52px;height:52px} .ds-ck-tick rect{fill:#fff;stroke:var(--xp-edge-2,#8F7BB5);stroke-width:2.5} .ds-ck-tick path{fill:none;stroke:#13925F;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:ds-ck-draw .32s .42s cubic-bezier(.65,0,.35,1) forwards} .ds-ck-step:nth-child(2) .ds-ck-tick path{animation-delay:1.06s} .ds-ck-step:nth-child(3) .ds-ck-tick path{animation-delay:1.7s} @keyframes ds-ck-draw{to{stroke-dashoffset:0}}"
     },
     {
       "name": "prompt.txt",
@@ -773,15 +751,15 @@
       "kind": "custom",
       "refersTo": "balloon",
       "description": "Scene 5: the author's \"Wait, but…\" question in a yellow balloon that pops from its tail. Shown at half scale.",
-      "html": "<div class='ds-bl'><div class='ds-bl-head'><svg viewBox='0 0 44 44'><circle cx='22' cy='22' r='20' fill='#5B2CCB' stroke='#fff' stroke-width='2.5'/><rect x='19' y='18.5' width='6' height='15' rx='2' fill='#fff'/><circle cx='22' cy='12.5' r='3.4' fill='#fff'/></svg><b>Wait, but how does Claude Code do it?</b><i class='ds-bl-x'></i></div><span class='ds-bl-note'>Per both products’ docs · Nov 29, 2026</span></div>",
-      "css": ".ds-bl{zoom:.5;position:relative;box-sizing:border-box;width:912px;margin-bottom:30px;padding:20px 22px 24px 24px;border:2px solid #C9A62A;border-radius:18px;background:#FFF8D6;box-shadow:0 10px 24px rgba(43,23,82,.2);transform-origin:118px 100%;font-family:'Instrument Sans',system-ui,sans-serif;color:var(--xp-ink,#1C1229);animation:ds-bl-pop .42s cubic-bezier(.34,1.56,.64,1) both} .ds-bl::before,.ds-bl::after{content:'';position:absolute;left:96px;width:44px;height:30px;clip-path:polygon(0 0,100% 0,8% 100%)} .ds-bl::before{bottom:-30px;background:#C9A62A} .ds-bl::after{bottom:-26px;left:99px;width:38px;height:27px;background:#FFF8D6} .ds-bl-head{display:flex;align-items:flex-start;gap:16px} .ds-bl-head svg{width:44px;height:44px;flex:none;margin-top:4px} .ds-bl-head b{flex:1;font-size:46px;font-weight:700;line-height:1.12;letter-spacing:-.02em;text-wrap:balance} .ds-bl-x{position:relative;box-sizing:border-box;width:34px;height:34px;flex:none;margin:2px 0 0 10px;border:2px solid #B8A256;border-radius:6px} .ds-bl-x::before,.ds-bl-x::after{content:'';position:absolute;left:50%;top:50%;width:18px;height:3px;margin:-1.5px 0 0 -9px;background:var(--xp-ink-3,#5F5079);transform:rotate(45deg)} .ds-bl-x::after{transform:rotate(-45deg)} .ds-bl-note{display:block;margin:8px 0 0 60px;font-size:25px;font-weight:500;color:var(--xp-ink-2,#3B2D52)} @keyframes ds-bl-pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}"
+      "html": "<div class='ds-bl'><div class='ds-bl-head'><svg viewBox='0 0 44 44'><circle cx='22' cy='22' r='20' fill='#5B2CCB' stroke='#fff' stroke-width='2.5'/><rect x='19' y='18.5' width='6' height='15' rx='2' fill='#fff'/><circle cx='22' cy='12.5' r='3.4' fill='#fff'/></svg><b>Wait, but how does Claude Code do it?</b><i class='ds-bl-x'></i></div></div>",
+      "css": ".ds-bl{zoom:.5;position:relative;box-sizing:border-box;width:912px;margin-bottom:30px;padding:20px 22px 24px 24px;border:2px solid #C9A62A;border-radius:18px;background:#FFF8D6;box-shadow:0 10px 24px rgba(43,23,82,.2);transform-origin:118px 100%;font-family:'Instrument Sans',system-ui,sans-serif;color:var(--xp-ink,#1C1229);animation:ds-bl-pop .42s cubic-bezier(.34,1.56,.64,1) both} .ds-bl::before,.ds-bl::after{content:'';position:absolute;left:96px;width:44px;height:30px;clip-path:polygon(0 0,100% 0,8% 100%)} .ds-bl::before{bottom:-30px;background:#C9A62A} .ds-bl::after{bottom:-26px;left:99px;width:38px;height:27px;background:#FFF8D6} .ds-bl-head{display:flex;align-items:flex-start;gap:16px} .ds-bl-head svg{width:44px;height:44px;flex:none;margin-top:4px} .ds-bl-head b{flex:1;font-size:50px;font-weight:700;line-height:1.12;letter-spacing:-.02em;text-wrap:balance} .ds-bl-x{position:relative;box-sizing:border-box;width:34px;height:34px;flex:none;margin:2px 0 0 10px;border:2px solid #B8A256;border-radius:6px} .ds-bl-x::before,.ds-bl-x::after{content:'';position:absolute;left:50%;top:50%;width:18px;height:3px;margin:-1.5px 0 0 -9px;background:var(--xp-ink-3,#5F5079);transform:rotate(45deg)} .ds-bl-x::after{transform:rotate(-45deg)} @keyframes ds-bl-pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}"
     },
     {
       "name": "List windows",
       "kind": "card",
       "refersTo": "list-row",
-      "description": "Scene 5: the GitHub Copilot app under a mint head and the Claude product under a lilac head, row by row, with = or ≠ between them and the Copilot edge in a mint pill. Shown at half scale.",
-      "html": "<div class='ds-l'><div class='ds-l-win ds-l-ok'><div class='ds-l-head'><svg viewBox='0 0 24 24'><g fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='3' width='20' height='14' rx='2.5'/><path d='M8 21h8M12 17v4M2 7.5h20'/></g></svg>GitHub Copilot app</div><div class='ds-l-row'><svg viewBox='0 0 24 24'><g fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'/><line x1='2' y1='12' x2='22' y2='12'/><path d='M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z'/></g></svg><span class='ds-l-nm'>Makers</span><span class='ds-l-q ds-l-edge'>+Microsoft</span></div><div class='ds-l-row'><svg viewBox='0 0 24 24'><g fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='3' width='20' height='14' rx='2.5'/><path d='M8 21h8M12 17v4M2 7.5h20'/></g></svg><span class='ds-l-nm'>Picker</span><span class='ds-l-q'>Built in</span></div></div><div class='ds-l-mid'><span></span><span>≠</span><span>=</span></div><div class='ds-l-win ds-l-alt'><div class='ds-l-head'><svg viewBox='0 0 24 24'><g fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><polyline points='4 17 10 11 4 5'/><line x1='12' y1='19' x2='20' y2='19'/></g></svg>Claude Code</div><div class='ds-l-row'><svg viewBox='0 0 24 24'><g fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'/><line x1='2' y1='12' x2='22' y2='12'/><path d='M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z'/></g></svg><span class='ds-l-nm'>Makers</span><span class='ds-l-q'>Anthropic</span></div><div class='ds-l-row'><svg viewBox='0 0 24 24'><g fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='3' width='20' height='14' rx='2.5'/><path d='M8 21h8M12 17v4M2 7.5h20'/></g></svg><span class='ds-l-nm'>Picker</span><span class='ds-l-q'>Built in</span></div></div></div>",
+      "description": "Scene 5: the Copilot app under a mint head and the Claude product under a lilac head, row by row, with = or ≠ between them and the Copilot edge in a mint pill. Shown at half scale.",
+      "html": "<div class='ds-l'><div class='ds-l-win ds-l-ok'><div class='ds-l-head'><svg viewBox='0 0 24 24'><g fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='3' width='20' height='14' rx='2.5'/><path d='M8 21h8M12 17v4M2 7.5h20'/></g></svg>Copilot app</div><div class='ds-l-row'><svg viewBox='0 0 24 24'><g fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'/><line x1='2' y1='12' x2='22' y2='12'/><path d='M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z'/></g></svg><span class='ds-l-nm'>Makers</span><span class='ds-l-q ds-l-edge'>+Microsoft</span></div><div class='ds-l-row'><svg viewBox='0 0 24 24'><g fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='3' width='20' height='14' rx='2.5'/><path d='M8 21h8M12 17v4M2 7.5h20'/></g></svg><span class='ds-l-nm'>Picker</span><span class='ds-l-q'>Built in</span></div></div><div class='ds-l-mid'><span></span><span>≠</span><span>=</span></div><div class='ds-l-win ds-l-alt'><div class='ds-l-head'><svg viewBox='0 0 24 24'><g fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><polyline points='4 17 10 11 4 5'/><line x1='12' y1='19' x2='20' y2='19'/></g></svg>Claude Code</div><div class='ds-l-row'><svg viewBox='0 0 24 24'><g fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'/><line x1='2' y1='12' x2='22' y2='12'/><path d='M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z'/></g></svg><span class='ds-l-nm'>Makers</span><span class='ds-l-q'>Anthropic</span></div><div class='ds-l-row'><svg viewBox='0 0 24 24'><g fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='3' width='20' height='14' rx='2.5'/><path d='M8 21h8M12 17v4M2 7.5h20'/></g></svg><span class='ds-l-nm'>Picker</span><span class='ds-l-q'>Built in</span></div></div></div>",
       "css": ".ds-l{zoom:.5;width:912px;display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);align-items:start;padding:24px 0;font-family:'Instrument Sans',system-ui,sans-serif;color:var(--xp-ink,#1C1229)} .ds-l-win{padding-bottom:4px;background:#fff;border:2px solid var(--xp-edge-2,#8F7BB5);border-radius:14px 14px 8px 8px;overflow:hidden;box-shadow:0 8px 18px rgba(43,23,82,.16);animation:ds-l-in-a .46s cubic-bezier(.33,1,.68,1) both} .ds-l-alt{animation-name:ds-l-in-b;animation-delay:.25s} .ds-l-head{height:64px;display:flex;align-items:center;gap:12px;padding:0 20px;font-size:26px;font-weight:700} .ds-l-head svg{width:28px;height:28px;flex:none} .ds-l-ok .ds-l-head{background:var(--xp-mint,linear-gradient(180deg,#C8FBE8 0%,#7DF0C6 36%,#52D9AF 100%));color:#06281C} .ds-l-alt .ds-l-head{background:var(--xp-lilac,linear-gradient(180deg,#ECE0FF 0%,#C3A2FF 36%,#AB88F3 100%));color:#1B0B33} .ds-l-row{height:72px;margin:0 18px;display:flex;align-items:center;gap:14px;border-bottom:1.5px solid #E6DDF2;font-size:29px} .ds-l-row:last-child{border-bottom:none} .ds-l-row svg{width:40px;height:40px;flex:none;color:var(--xp-ink-3,#5F5079)} .ds-l-nm{flex:1;min-width:0;white-space:nowrap} .ds-l-q{flex:none;font-weight:700;white-space:nowrap} .ds-l-edge{padding:2px 12px;border-radius:8px;border:2px solid #1E9E6E;background:var(--xp-mint,linear-gradient(180deg,#C8FBE8 0%,#7DF0C6 36%,#52D9AF 100%));color:#06281C} .ds-l-mid{display:grid;grid-template-rows:64px repeat(2,72px);justify-items:center;align-items:center;font-size:52px;font-weight:700;line-height:1;color:var(--xp-sel,#5B2CCB)} @keyframes ds-l-in-a{from{opacity:0;transform:translateX(-60px)}to{opacity:1;transform:none}} @keyframes ds-l-in-b{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:none}}"
     },
     {
@@ -789,81 +767,77 @@
       "kind": "custom",
       "refersTo": "selection",
       "description": "*x* in a headline is violet text selection; ==x== is the yellow highlighter, sweeping left to right; **x** is Aubergine Ink at 700. Shown at half scale.",
-      "html": "<div class='ds-em'><h2 class='ds-em-h'>Same picker. <em>Another lab.</em></h2><p class='ds-em-p'><strong>Both give you a model picker.</strong> The Copilot app just got <mark>Microsoft’s MAI Code 2</mark>.</p></div>",
-      "css": ".ds-em{zoom:.5;width:912px;padding:24px 36px;background:var(--xp-paper,#FBF8FF);font-family:'Instrument Sans',system-ui,sans-serif;color:var(--xp-ink,#1C1229)} .ds-em-h{margin:0;font-size:80px;font-weight:700;line-height:1.1;letter-spacing:-.035em;text-wrap:balance} .ds-em-h em{font-style:normal;color:#fff;padding:0 .07em;background:linear-gradient(var(--xp-sel,#5B2CCB),var(--xp-sel,#5B2CCB)) 0 83%/100% 82% no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone} .ds-em-p{margin:22px 0 0;font-size:34px;line-height:1.36;color:var(--xp-ink-2,#3B2D52)} .ds-em-p strong{font-weight:700;color:var(--xp-ink,#1C1229)} .ds-em-p mark{color:inherit;padding:0 .05em;background-color:transparent;background-image:linear-gradient(180deg,transparent 54%,rgba(255,224,102,.95) 54%,rgba(255,224,102,.95) 94%,transparent 94%);background-repeat:no-repeat;background-size:100% 100%;-webkit-box-decoration-break:clone;box-decoration-break:clone;animation:ds-em-sweep .7s .3s cubic-bezier(.65,0,.35,1) both} @keyframes ds-em-sweep{from{background-size:0% 100%}to{background-size:100% 100%}}"
+      "html": "<div class='ds-em'><h2 class='ds-em-h'>Same picker. <em>Another lab.</em></h2><p class='ds-em-p'>The Copilot app just got <mark>MAI Code 2</mark></p></div>",
+      "css": ".ds-em{zoom:.5;width:912px;padding:24px 36px;background:var(--xp-paper,#FBF8FF);font-family:'Instrument Sans',system-ui,sans-serif;color:var(--xp-ink,#1C1229)} .ds-em-h{margin:0;font-size:88px;font-weight:700;line-height:1.1;letter-spacing:-.035em;text-wrap:balance} .ds-em-h em{font-style:normal;color:#fff;padding:0 .07em;background:linear-gradient(var(--xp-sel,#5B2CCB),var(--xp-sel,#5B2CCB)) 0 83%/100% 82% no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone} .ds-em-p{margin:22px 0 0;font-size:34px;line-height:1.36;color:var(--xp-ink-2,#3B2D52)} .ds-em-p strong{font-weight:700;color:var(--xp-ink,#1C1229)} .ds-em-p mark{color:inherit;padding:0 .05em;background-color:transparent;background-image:linear-gradient(180deg,transparent 54%,rgba(255,224,102,.95) 54%,rgba(255,224,102,.95) 94%,transparent 94%);background-repeat:no-repeat;background-size:100% 100%;-webkit-box-decoration-break:clone;box-decoration-break:clone;animation:ds-em-sweep .7s .3s cubic-bezier(.65,0,.35,1) both} @keyframes ds-em-sweep{from{background-size:0% 100%}to{background-size:100% 100%}}"
     }
   ],
   "narrative": {
     "northStar": "The Aubergine Luna Desktop",
-    "overview": "Every edition is one session on a Windows XP Luna-style desktop recoloured in Aubergine & Mint (the world is called Field Notes XP): a question dialog over the night wallpaper, then one tabbed window whose tabs are the steps. The GIF is 1080 × 1350 and is read on a phone at about a third of that size, so familiar chrome carries the structure (title bar, tabs, status bar, taskbar) and all reading happens on light lilac and white faces in aubergine ink.\n\nThe material is glossy and bevelled, lit from above: vertical gloss gradients, white bevel lines, sunken trays and soft aubergine-tinted shadows, all drawn in CSS and SVG. It stays schematic, never a screenshot, carries no Windows or Microsoft marks, and replaces the earlier dark editorial-card look for good.\n\nMotion is XP behaviour. Tab pages swap in one frame; the dialog closes into the window through a zoom outline; inside a page, things arrive the way XP things do: chips and the balloon pop, rows rise, boxes tick, the prompt types itself. Frames are captured at 12.5 fps and identical frames merge, so holds are free and motion costs frames. The loop ends by rebuilding the dialog, so frame 0 is the finished teaser and doubles as the thumbnail.",
+    "overview": "Every edition is one session on a Windows XP Luna-style desktop recoloured in Aubergine & Mint (the world is called Field Notes XP): a question dialog over the night wallpaper, then one tabbed window whose tabs are the steps. The GIF is 1080 × 1350 and is read on a phone at about a third of that size, so familiar chrome carries the structure (title bar, tabs, taskbar), all reading happens on light lilac and white faces in aubergine ink, and every scene is read at a glance: one headline, one picture, a few short labels. Sources, dates, full product names and fine print live in the post's caption, never on screen.\n\nThe material is glossy and bevelled, lit from above: vertical gloss gradients, white bevel lines, sunken trays and soft aubergine-tinted shadows, all drawn in CSS and SVG. It stays schematic, never a screenshot, carries no Windows or Microsoft marks, and replaces the earlier dark editorial-card look for good.\n\nMotion is XP behaviour. Tab pages swap in one frame; the dialog closes into the window through a zoom outline; inside a page, things arrive the way XP things do: chips and the balloon pop, rows rise, boxes tick, the prompt types itself. Frames are captured at 12.5 fps and identical frames merge, so holds are free and motion costs frames. The loop ends by rebuilding the dialog, so frame 0 is the finished teaser and doubles as the thumbnail.",
     "keyCharacteristics": [
       "A question dialog, then one window whose tabs are the steps.",
       "Light faces and aubergine ink; the night sky and the mint hill are wallpaper.",
       "Violet Luna gloss, a mint start button, mint progress blocks, a pink close button.",
       "Instrument Sans throughout; DM Mono only for the prompt.",
       "Emphasis is text selection; the author's voice is yellow.",
-      "Taskbar and both sources on every frame."
+      "Taskbar on every frame; sources, dates and fine print only in the caption.",
+      "Every scene reads in about three seconds."
     ],
     "rules": [
       {
         "name": "The Colour-Meaning Rule",
-        "body": "In content, hue is meaning: mint is the GitHub Copilot app and where it's ahead, lilac the Claude product, yellow the author's question (highlighter, balloon, tip), pink the close button and problems; violet is chrome and selection. In chrome, mint also plays XP's green.",
-        "section": "colors"
+        "body": "In content, hue is meaning: mint is the GitHub Copilot app and where it's ahead, lilac the Claude product, yellow the author's question (highlighter, balloon), pink the close button and problems; violet is chrome and selection. In chrome, mint also plays XP's green."
       },
       {
         "name": "The Light Window Rule",
-        "body": "The night is only wallpaper. Everything the reader reads sits on Lilac Face, Page Paper or Window White in aubergine ink; white lettering belongs to violet and mint chrome and to the selection band.",
-        "section": "colors"
+        "body": "The night is only wallpaper. Everything the reader reads sits on Lilac Face, Page Paper or Window White in aubergine ink; white lettering belongs to violet and mint chrome and to the selection band."
       },
       {
         "name": "The Shared Palette Rule",
-        "body": "One GIF palette of at most 256 colours serves every frame, so the world keeps to violet, mint, lilac, yellow and pink over aubergine neutrals; a new hue or a photograph competes with the gloss gradients for the same slots.",
-        "section": "colors"
+        "body": "One GIF palette of at most 256 colours serves every frame, so the world keeps to violet, mint, lilac, yellow and pink over aubergine neutrals; a new hue or a photograph competes with the gloss gradients for the same slots."
       },
       {
         "name": "The One Grotesque Rule",
-        "body": "Instrument Sans sets everything from the shout to the status bar; DM Mono appears only in prompt.txt, the text the reader copies. No serif, and no system stand-in (Tahoma, Trebuchet) for XP's lettering.",
-        "section": "typography"
+        "body": "Instrument Sans sets everything from the shout to the taskbar; DM Mono appears only in prompt.txt, the text the reader copies. No serif, and no system stand-in (Tahoma, Trebuchet) for XP's lettering."
       },
       {
         "name": "The Selection Rule",
-        "body": "`*x*` in the shout or a headline is drawn as text selection: same face, weight and size, white on a Selection Violet band, at most one per headline. `==x==` is the yellow highlighter, a band across the lower part of the line that sweeps in when the dialog rebuilds and on the last tab; `**x**` is Aubergine Ink at 700.",
-        "section": "typography"
+        "body": "`*x*` in the shout or a headline is drawn as text selection: same face, weight and size, white on a Selection Violet band, at most one per headline. `==x==` is the yellow highlighter, a band across the lower part of the line that sweeps in when the dialog rebuilds and on the last tab; `**x**` is Aubergine Ink at 700."
       },
       {
         "name": "The One Window Rule",
-        "body": "Scene 1 is a dialog on the bare desktop; scenes 2–5 are the tabs of one window. The tab strip is the only scene indicator: no step counter, folio number or timeline.",
-        "section": "layout"
+        "body": "Scene 1 is a dialog on the bare desktop; scenes 2–5 are the tabs of one window. The tab strip is the only scene indicator: no step counter, folio number or timeline."
       },
       {
         "name": "The Furniture Rule",
-        "body": "The taskbar (start, Agent Field Notes, No. NNN) and both sources (the dialog's footnote, then the status bar) belong on every frame. Sources never drop below 20 px: a long pair wraps into a 96 px status bar and the page gives up the room, then scenes shrink uniformly (to 0.78 at most) to fit.",
-        "section": "layout"
+        "body": "The taskbar (start, Agent Field Notes, No. NNN) belongs on every frame. Sources, dates, links and fine print never appear in the GIF: the post's caption carries them. A scene whose content doesn't fit shrinks uniformly (to 0.78 at most)."
+      },
+      {
+        "name": "The Glance Rule",
+        "body": "Every scene reads in about three seconds on a phone: one headline, one picture (the dialog, the flow, the checklist, prompt.txt, the two list windows) and a few short labels, never a paragraph. `writer.py` enforces the character limits; whatever needs more words goes in the caption."
       },
       {
         "name": "The Luna Gloss Rule",
-        "body": "Violet and mint chrome is a vertical gloss gradient with a white bevel line along its top; reading surfaces stay flat. Drop shadows always have an offset, a blur and an aubergine tint; crisp, blur-free lines are reserved for bevels and rims, the default-button ring, the caret and the embossed chrome lettering.",
-        "section": "elevation"
+        "body": "Violet and mint chrome is a vertical gloss gradient with a white bevel line along its top; reading surfaces stay flat. Drop shadows always have an offset, a blur and an aubergine tint; crisp, blur-free lines are reserved for bevels and rims, the default-button ring, the caret and the embossed chrome lettering."
       },
       {
         "name": "The XP Corner Rule",
-        "body": "Windows round their top corners and stay nearly square at the base (18 over 8 px; nested windows 14 over 8); tabs round only their top; everything else rounds evenly, from 18 px for the balloon down to 5 px for status cells.",
-        "section": "shapes"
+        "body": "Windows round their top corners and stay nearly square at the base (18 over 8 px; nested windows 14 over 8); tabs round only their top; everything else rounds evenly, from 30 px for flow tiles down to 6 px for chips."
       },
       {
         "name": "The Instant Tab Rule",
-        "body": "A tab page swaps in one frame, like a real tab control. Motion belongs to what arrives inside the page (pops, rises, ticks, typing), never to the page itself; only the dialog-to-window change gets the zoom outline.",
-        "section": "components"
+        "body": "A tab page swaps in one frame, like a real tab control. Motion belongs to what arrives inside the page (pops, rises, ticks, typing), never to the page itself; only the dialog-to-window change gets the zoom outline."
       }
     ],
     "dos": [
       "Do keep each GIF at ≤ 250 frames and under 8 MB in one global palette of at most 256 colours (gif.py drops to 10 or 8⅓ fps and 224 or 160 colours before it gives up).",
       "Do hold each scene for its reading time (22 characters a second after a 1 s lead, capped at 12.5 s) and at least 3 s after its last element lands.",
-      "Do keep the taskbar and both sources on every frame, with the sources at 20 px or more.",
+      "Do keep the taskbar on every frame and every scene readable at a glance; sources, dates, full product names and fine print go in the caption.",
       "Do build any new piece the XP way, in CSS or SVG: gloss and a bevel line for chrome, Lilac Face, Page Paper or white for content, icons from the shared sprite."
     ],
     "donts": [
       "Don't bring back the replaced editorial-card world: dark aubergine cards, Instrument Serif italic mint emphasis, eyebrow or kicker labels above headlines, a step counter, folio numbers or a timeline footer.",
+      "Don't put paragraphs, dates, sources, links or full product names in the GIF: a scene that needs more words sends them to the caption.",
       "Don't draw Windows or Microsoft logos or the Windows flag; the start button carries the series' receipt icon. Every window stays schematic, never a screenshot presented as real, with no robots or glowing brains.",
       "Don't use emoji or text glyphs as icons or controls: caption buttons, checkboxes and the question and info icons are drawn.",
       "Don't add idle motion to a settled scene (blinking, shimmer, looping pulses): static holds are free, and every changed frame spends the frame budget."

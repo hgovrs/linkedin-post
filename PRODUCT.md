@@ -49,8 +49,9 @@ is not a permanent limit on the series.
 - One looping 1080 x 1350, 4:5 GIF per edition, at most 250 frames and under
   8 MB, with scene duration sufficient to read the content.
 - The current five-scene format is teaser, what's new, setup, a prompt to try
-  and a side-by-side comparison. Both sources remain available in the media
-  and at the end of the caption.
+  and a side-by-side comparison, each readable at a glance. Both sources sit
+  at the end of the caption; the media carries no sources, dates or fine
+  print.
 - English only. Captions are 120-220 words, open with the teaser's question
   and close with a pick-a-side question, with at most one emoji and zero to
   three hashtags; GIFs have no emojis.
@@ -99,7 +100,8 @@ not be fabricated.
 
 - Give readers a concrete experiment, not just a news summary.
 - Prefer verifiable accuracy and fair comparisons over publishing frequency.
-- Make every edition readable on a phone.
+- Make every scene readable at a glance on a phone; the caption carries the
+  details.
 - Preserve a consistent series identity while changing the story.
 - Keep the full production and refresh workflow online and reproducible.
 
