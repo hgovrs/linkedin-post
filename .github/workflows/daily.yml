@@ -66,8 +66,10 @@ jobs:
           COPILOT_GITHUB_TOKEN: ${{ github.token }}
         run: python daily.py write $DRY
 
-      - name: Render GIFs (no secrets)
+      - name: Render GIFs and review design (no Zernio key)
         if: steps.plan.outputs.action == 'schedule' || steps.write.outputs.action == 'schedule' || steps.plan.outputs.refresh == 'yes'
+        env:
+          COPILOT_GITHUB_TOKEN: ${{ github.token }}
         run: python daily.py render
 
       # Schedules the new post and re-uploads scheduled posts whose template or text changed
@@ -91,6 +93,7 @@ jobs:
             issues/*/meta.json
             .work/plan.json
             .work/review.json
+            .work/design-review.json
           retention-days: 14
 
       - name: Hand the state to the save job

@@ -8,7 +8,7 @@ before (any run after 09:30) or, at the latest, by a run before 09:30 on the day
                              #   list scheduled posts whose template or text changed since they were rendered
   python3 daily.py write     # Copilot only: pick a Copilot app change, read Claude Code's docs on it, write the
                              #   comparison, render the GIF, review it, fix it
-  python3 daily.py render    # no secrets: render the edition to schedule and the posts to refresh
+  python3 daily.py render    # Copilot only: render and review the edition and the posts to refresh
   python3 daily.py schedule  # Zernio key only: schedule the new post, upload refreshed GIFs and captions
   python3 daily.py run       # every phase in one process (local use)
   python3 daily.py ping      # Copilot answers with these credentials?
@@ -28,6 +28,8 @@ import subprocess
 import sys
 from datetime import datetime, time, timedelta
 from zoneinfo import ZoneInfo
+
+import design_context
 
 HERE = pathlib.Path(__file__).resolve().parent
 STATE = HERE / "state.json"
@@ -80,16 +82,40 @@ def local_date(iso):
 
 
 def content_hash(issue_dir):
-    """Fingerprint of everything that shapes a post: renderer, template, fonts and the edition's own files."""
+    """Fingerprint of render inputs, edition content and required design context."""
     files = []
     for name in RENDER_INPUTS:
         path = HERE / name
         files += sorted(f for f in path.rglob("*") if f.suffix in (".js", ".css", ".html", ".ttf")) if path.is_dir() else [path]
     files += [pathlib.Path(issue_dir) / n for n in ("spec.json", "caption.txt", "meta.json")]
+    files += design_context.files() + [HERE / n for n in (
+        "design_context.py", "writer.py", "prompts/writer.md",
+        "prompts/reviewer.md", "prompts/design-reviewer.md",
+    )]
     h = hashlib.sha256()
     for f in files:
         h.update(f.resolve().relative_to(HERE).as_posix().encode() + b"\0" + f.read_bytes())
     return h.hexdigest()[:16]
+
+
+def design_hash(issue_dir):
+    """Bind visual approval to the current inputs and the actual rendered media."""
+    issue_dir = pathlib.Path(issue_dir)
+    meta = json.loads((issue_dir / "meta.json").read_text())
+    media = [issue_dir / "dist" / f"agent-field-notes-{meta['issue']:03d}.gif"]
+    media += sorted((issue_dir / "dist").glob("scene-*.png"))
+    if len(media) != 6:
+        raise RuntimeError("visual approval requires a GIF and five scene screenshots")
+    h = hashlib.sha256(content_hash(issue_dir).encode())
+    for path in media:
+        h.update(path.name.encode() + b"\0" + path.read_bytes())
+    return h.hexdigest()
+
+
+def require_design_approval(p, rel):
+    approved = p.get("design_approved", {}).get(rel)
+    if not approved or approved != design_hash(HERE / rel):
+        raise RuntimeError(f"{rel}: missing or stale Impeccable design approval; run the render phase first")
 
 
 def needs_refresh(e, t):
@@ -328,7 +354,9 @@ def write(dry):
                               "compare_url": meta["compare_source"]["url"],
                               "external_id": f"agent-field-notes-{p['issue']:03d}", "post_id": None, "scheduled_for": None})
     save_state(state, dry)
-    p.update(action="schedule", issue_dir=f"issues/{slug}", gif=report)
+    rel = f"issues/{slug}"
+    p.setdefault("design_approved", {})[rel] = design_hash(d)
+    p.update(action="schedule", issue_dir=rel, gif=report)
     work("plan.json", p); output(action="schedule", issue_dir=f"issues/{slug}")
     print(json.dumps({"written": slug, "title": title, "source": reply["source_url"], "compare": meta["compare_source"]["url"],
                       "gif": report, "review": review}, indent=2, ensure_ascii=False))
@@ -336,22 +364,42 @@ def write(dry):
 
 
 def ensure_rendered(dry=False):
-    """Render the edition to schedule (if its GIF is missing) and every scheduled post to refresh."""
+    """Require current visual approval for the new edition and every refreshed post."""
     p = work("plan.json")
     todo = list(p.get("refresh", []))
+    approvals = p.setdefault("design_approved", {})
     if p.get("action") == "schedule":
         d = HERE / p["issue_dir"]
         meta = json.loads((d / "meta.json").read_text())
-        if meta.get("format") == "gif" and not (d / "dist" / f"agent-field-notes-{meta['issue']:03d}.gif").exists():
+        if meta.get("format") == "gif" and (
+            not approvals.get(p["issue_dir"])
+            or not (d / "dist" / f"agent-field-notes-{meta['issue']:03d}.gif").exists()
+            or len(list((d / "dist").glob("scene-*.png"))) != 5
+            or approvals[p["issue_dir"]] != design_hash(d)
+        ):
             todo.insert(0, p["issue_dir"])
     failed = {}
-    for rel in todo:
-        report, problems = render(HERE / rel)
+    reviews = {}
+    for rel in dict.fromkeys(todo):
+        approvals.pop(rel, None)
+        d = HERE / rel
+        report, problems = render(d)
+        if not problems:
+            import writer
+            try:
+                verdict, problems = writer.wrap_errors(writer.review_design(d))
+            except RuntimeError as exc:
+                verdict, problems = {"ok": False, "error": str(exc)}, [str(exc)]
+            reviews[rel] = verdict
+            if not problems:
+                approvals[rel] = design_hash(d)
         if problems:
             failed[rel] = problems
-            print(f"render failed for {rel}: {problems}", flush=True)
+            print(f"render/design review failed for {rel}: {problems}", flush=True)
         else:
             print(json.dumps({rel: report}), flush=True)
+    if reviews:
+        work("design-review.json", reviews)
     p["render_failed"] = failed
     work("plan.json", p)
     if p.get("action") == "schedule" and p["issue_dir"] in failed:
@@ -372,6 +420,7 @@ def schedule(dry):
 
 
 def schedule_new(zernio, p, state, t, dry):
+    require_design_approval(p, p["issue_dir"])
     target = p["target"]
     if target in taken_dates(state) or datetime.combine(datetime.fromisoformat(target).date(), POST_TIME, TZ) - t < timedelta(minutes=20):
         target = target_date(state, t)  # the slot was filled or is too close; use the next free one
@@ -397,6 +446,10 @@ def refresh(zernio, p, state, t, dry):
         e = next(e for e in state["editions"] if f"issues/{e['slug']}" == rel)
         if not needs_refresh(e, t):
             continue
+        try:
+            require_design_approval(p, rel)
+        except RuntimeError as exc:
+            failed.append(str(exc)); continue
         if dry:
             print(json.dumps({"refresh": "dry-run", "edition": e["slug"]})); continue
         try:

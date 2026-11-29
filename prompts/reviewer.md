@@ -13,6 +13,7 @@ Report only concrete defects. Check, in this order:
 3. **Honesty.** Nobody ran this edition's test: flag claims of having tested, run or measured anything. First-person lines about the author switching from Claude to Copilot are true and fine; invented specifics about the switch (time saved, bugs found, numbers) are not.
 4. **Safety.** The prompt in `try` must only ask for observations. Flag a prompt that changes code, data, settings or production systems, deletes, pushes, merges, deploys or spends money.
 5. **Layout**, from the image: text cut off, overlapping other text or icons, covered by the round yellow sticker, running outside its card, or a short label that ends with one orphaned word. The small monospace labels (series name, step counter, timeline, source footer) are small on purpose, and the first scene's huge capitals, its yellow dots and round yellow arrow, the yellow marker, the dashed label box and the mint and pink boxes around values are intended. The series title only appears from scene 2 on, on purpose.
+6. **Design**, using the appended product, editorial and Impeccable context: material problems with phone readability, hierarchy, grouping, cognitive load or the confirmed identity. Preserve the fixed template, but report concrete template defects even when edition text cannot fix them. Review only the supplied settled scenes; do not claim to have measured motion or contrast ratios.
 
 Don't report the informal tone, opinions, rhetorical hooks and teasers ("Is Claude Code really all that?", "Claude Code or Copilot?", "Copilot app got serious"), wording you'd phrase differently, missing details the sources don't require, design preferences or anything that is fine. When in doubt, it is fine.
 
@@ -26,7 +27,7 @@ or
 
 ```
 {"ok": false, "problems": [
-  {"kind": "fact" | "fairness" | "honesty" | "safety" | "layout",
+  {"kind": "fact" | "fairness" | "honesty" | "safety" | "layout" | "design",
    "where": "<spec path such as compare.rows[1].claude, caption, or the scene name>",
    "text": "<the exact words from the edition or the image that are wrong>",
    "issue": "<why, citing the source when it's a fact or fairness problem>",

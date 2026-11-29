@@ -27,16 +27,21 @@ The **Daily edition** workflow runs twice an hour (:07 and :37) from 06:07 to 20
    - Copilot returns `spec.json`, the caption and facts quoted from both sources;
    - Python checks lengths, icons and that every quote appears verbatim in its source;
    - the GIF is rendered and audited (text outside the frame, clipped, too long, or covered by the sticker);
+   - writer and reviewer explicitly load `PRODUCT.md`, `EDITORIAL.md`, Impeccable's craft floor
+     and critique rubric, and `DESIGN.md` when present; missing or empty required context fails;
    - a second, fresh Copilot session reviews the edition against both sources and an image of the five
-     rendered scenes (unsupported claims, unfair comparisons, honesty, prompt safety, layout);
+     rendered scenes (unsupported claims, unfair comparisons, honesty, prompt safety, layout and design);
    - every problem goes back to the writer, which returns a corrected edition (up to 5 tries).
 
    At most 3 failed attempts per day; no qualifying story → skip, checked again after 6 hours.
-3. **render** (no secrets): `gif.py` → 1080×1350 GIF, ≤ 250 frames, < 8 MB, for the new edition and
-   for the scheduled posts to refresh.
+3. **render** (Copilot token only, no Zernio key): `gif.py` → 1080×1350 GIF, ≤ 250 frames, < 8 MB,
+   for the new edition and scheduled posts to refresh. Every regenerated edition gets a fresh
+   Impeccable-guided design review of its five rendered scenes. A new edition already reviewed by
+   **write** is not reviewed twice unless its inputs or media changed.
 4. **schedule** (Zernio key only): uploads the GIF, has Zernio validate the post for LinkedIn and
    schedules it (deduplicated by externalId); re-uploads the GIF and caption of posts to refresh
-   (only until 45 minutes before they go out).
+   (only until 45 minutes before they go out). Missing, failed or stale visual approval blocks
+   the upload. Context and review-rule changes also trigger refreshes.
 5. **save** (separate job, no secrets, the only one that can push): commits `state.json` and the edition text.
 
 Nothing needs a computer: to fix a scheduled edition, edit its `spec.json` or `caption.txt` on GitHub
@@ -74,7 +79,8 @@ python3 zernio.py accounts
 | Path | What it is |
 | --- | --- |
 | `daily.py` | Orchestrator: plan, write, render, schedule, run, ping |
-| `writer.py`, `prompts/writer.md`, `prompts/reviewer.md` | Isolated Copilot sessions, validation, writer and reviewer prompts |
+| `writer.py`, `prompts/` | Isolated Copilot sessions, validation, writing and review prompts |
+| `PRODUCT.md`, `design_context.py` | Confirmed product context and explicit Impeccable criteria for daily generation/review |
 | `sources.py` | Feeds and article text (only Copilot app posts this week: `FOCUS`) |
 | `claude_docs.py` | Claude Code docs index and pages for the comparison |
 | `gif.py`, `template/anim.*` | Deterministic animation, frame capture and GIF encoding |
@@ -93,8 +99,15 @@ python3 zernio.py accounts
 `/impeccable` gives the agent design commands for the GIF template, e.g. `/impeccable critique template/anim.html`,
 `/impeccable polish`, `/impeccable animate`, `/impeccable typeset`; `/impeccable init` records the product context
 in `PRODUCT.md` first (needed before a redesign). Its hook runs Impeccable's deterministic design detector after
-every edit the agent makes and reports findings back. The daily run doesn't load it: the writer and reviewer
-sessions have skills and config discovery turned off, so editions only change when the template does. Update with
+every edit the agent makes and reports findings back. Repository instructions require Impeccable for
+template design work. Daily writer and reviewer sessions keep skills, config discovery and tools
+disabled, but explicitly receive product/editorial context and the installed craft-floor and critique
+references on each session. This is a bounded application of Impeccable's criteria, not its interactive
+CLI flow: the run supplies edition data, renders the fixed template and reviews the actual scenes;
+it does not edit CSS, invoke arbitrary tools or generate a new visual world.
+Scene reviews cover settled-frame design, not motion continuity or reduced-motion behavior.
+A design defect in a refreshed post blocks the update; fix the template/content in the repository
+and let the next online run retry. Review reports are included in the Actions artifact. Update with
 `npx impeccable update --providers=copilot --scope=project` and commit the result.
 
 To drop one post, delete it in Zernio before 10:00 (the day stays empty). To pause the series,
