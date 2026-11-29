@@ -82,7 +82,20 @@ python3 zernio.py accounts
 | `issues/NNN-slug/` | `spec.json`, `caption.txt`, `meta.json` (verified facts); `dist/` is generated |
 | `state.json` | Editions (ready, scheduled, published, cancelled, failed), skips and attempts |
 | `EDITORIAL.md` | Editorial and design rules |
+| `.github/skills/impeccable/`, `.github/agents/impeccable-*`, `.github/hooks/impeccable.json` | [Impeccable](https://impeccable.style) design skill for Copilot sessions on this repo (see below) |
+| `third_party/impeccable/` | Impeccable's Apache-2.0 license and notices |
 | `render.py`, `template/field-notes.*` | Static PDF carousel used by issue 001 (needs `pymupdf`) |
+
+## Design skill (Impeccable)
+
+[Impeccable](https://github.com/pbakaus/impeccable) 4.12.0 (Apache-2.0) is installed for GitHub Copilot with
+`npx impeccable install --providers=copilot --scope=project`. In a Copilot app or CLI session on this repo,
+`/impeccable` gives the agent design commands for the GIF template, e.g. `/impeccable critique template/anim.html`,
+`/impeccable polish`, `/impeccable animate`, `/impeccable typeset`; `/impeccable init` records the product context
+in `PRODUCT.md` first (needed before a redesign). Its hook runs Impeccable's deterministic design detector after
+every edit the agent makes and reports findings back. The daily run doesn't load it: the writer and reviewer
+sessions have skills and config discovery turned off, so editions only change when the template does. Update with
+`npx impeccable update --providers=copilot --scope=project` and commit the result.
 
 To drop one post, delete it in Zernio before 10:00 (the day stays empty). To pause the series,
 disable the workflow. If the Zernio key leaks, create a new one in Zernio and update the secret.
