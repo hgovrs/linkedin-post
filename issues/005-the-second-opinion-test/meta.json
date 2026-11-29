@@ -1,0 +1,113 @@
+{
+  "issue": 5,
+  "slug": "005-the-second-opinion-test",
+  "title": "The Second Opinion Test",
+  "document_title": "Agent Field Notes No. 005 — The Second Opinion Test",
+  "format": "gif",
+  "created": "2026-11-29",
+  "source": {
+    "name": "GitHub Changelog",
+    "title": "MAI Code 2 and MAI Code 2 Flash in GitHub Copilot",
+    "url": "https://github.blog/changelog/2026-11-17-mai-code-2-and-mai-code-2-flash-in-github-copilot",
+    "published": "2026-11-17"
+  },
+  "compare_source": {
+    "name": "Claude Code docs",
+    "url": "https://code.claude.com/docs/en/model-config",
+    "checked": "2026-11-29",
+    "pages": [
+      "https://code.claude.com/docs/en/model-config",
+      "https://code.claude.com/docs/en/feature-availability",
+      "https://code.claude.com/docs/en/desktop"
+    ]
+  },
+  "verified_facts": [
+    {
+      "source": "copilot",
+      "claim": "MAI Code 2 and MAI Code 2 Flash are Microsoft AI's new coding models in GitHub Copilot (Makers: +Microsoft).",
+      "quote": "The next generation of Microsoft AI (MAI) coding models has arrived in GitHub Copilot."
+    },
+    {
+      "source": "copilot",
+      "claim": "Both models are selectable in the model picker; the article's list of surfaces includes the GitHub Copilot app.",
+      "quote": "You can select the models in the model picker in:"
+    },
+    {
+      "source": "copilot",
+      "claim": "MAI Code 2 is on Copilot Pro and up.",
+      "quote": "MAI Code 2: Copilot Pro, Pro+, Max, Business, and Enterprise"
+    },
+    {
+      "source": "copilot",
+      "claim": "MAI Code 2 Flash is on Copilot Free and up, Student included.",
+      "quote": "MAI Code 2 Flash: Copilot Free, Student, Pro, Pro+, Max, Business, and Enterprise"
+    },
+    {
+      "source": "copilot",
+      "claim": "Annual plans only, for eligible subscribers.",
+      "quote": "Both models are available to eligible GitHub Copilot subscribers on annual plans."
+    },
+    {
+      "source": "copilot",
+      "claim": "The models use usage-based billing.",
+      "quote": "These models are billed under usage-based billing."
+    },
+    {
+      "source": "copilot",
+      "claim": "On Business and Enterprise, admins manage access to MAI models.",
+      "quote": "Copilot Enterprise and Copilot Business plan administrators can manage access to MAI models through the model policy in Copilot settings."
+    },
+    {
+      "source": "copilot",
+      "claim": "New models are on by default unless an admin turned them off.",
+      "quote": "Under default model enablement, new models are enabled automatically unless an administrator has turned off the global default or explicitly disables the model."
+    },
+    {
+      "source": "copilot",
+      "claim": "MAI Code 2 Flash is the lightweight, cost-efficient model for everyday work (Low-cost: Yes).",
+      "quote": "MAI Code 2 Flash: A lightweight, cost-efficient coding model optimized for everyday development workflows."
+    },
+    {
+      "source": "copilot",
+      "claim": "MAI Code 2 is for complex tasks.",
+      "quote": "Ideal for complex tasks like deep debugging, multi-file implementation, refactoring, and repository-wide reasoning."
+    },
+    {
+      "source": "copilot",
+      "claim": "Both models are built for agentic coding.",
+      "quote": "Both models are designed for agentic coding workflows, giving developers more flexibility to choose the model that best fits their task."
+    },
+    {
+      "source": "claude",
+      "claim": "Claude Code Desktop has a model picker under the prompt box, usable mid-session (Picker: Built in).",
+      "quote": "in Desktop, select the model from the model picker in the row under the prompt box. You can change the model mid-session from the same picker."
+    },
+    {
+      "source": "claude",
+      "claim": "Claude Code's docs describe Claude models (Makers: Anthropic).",
+      "quote": "For which Claude models and context-window sizes are available per provider and region, see"
+    },
+    {
+      "source": "claude",
+      "claim": "Claude Code's model aliases track Anthropic releases (Makers: Anthropic).",
+      "quote": "That default can lag the newest Anthropic release, and the model it points to may not yet be enabled in a user's account."
+    },
+    {
+      "source": "claude",
+      "claim": "Claude Code's docs name Claude models like Opus, Sonnet, Haiku and Fable.",
+      "quote": "Thinking then turns off on the Anthropic API, except on Opus 5.5, Sonnet 5.5, Haiku 5.5, and the Fable models, which always use extended thinking."
+    },
+    {
+      "source": "claude",
+      "claim": "Claude Code has lower-cost model families too (Low-cost: Yes).",
+      "quote": "The newest permitted model of each lower-cost family in turn: Sonnet, then Haiku"
+    }
+  ],
+  "review": {
+    "turns": 1,
+    "research": 1,
+    "reviews": 1,
+    "writer_model": "claude-opus-5.5 · effort max · 952k prompt / 48k output tokens",
+    "reviewer_model": "claude-opus-5.5 · effort max · 952k prompt / 48k output tokens"
+  }
+}

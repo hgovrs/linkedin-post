@@ -1,0 +1,91 @@
+{
+  "title": "The Second Opinion Test",
+  "topic": "GitHub Copilot app · model picker",
+  "hook": {
+    "lines": [
+      "Is Claude",
+      "still your",
+      "*only* pick?"
+    ],
+    "tease": "The Copilot app just got ==Microsoft's MAI Code 2=="
+  },
+  "new": {
+    "headline": "Two new picks from *Microsoft.*",
+    "summary": "MAI Code 2 for complex work, MAI Code 2 Flash for everyday edits: both in the Copilot app's picker.",
+    "chips": [
+      "In the model picker",
+      "Announced Nov 17, 2026",
+      "Annual plans only"
+    ],
+    "flow": {
+      "from": {
+        "icon": "i-desktop",
+        "name": "GitHub Copilot app",
+        "sub": "model picker"
+      },
+      "via": "MAI Code 2 or MAI Code 2 Flash",
+      "to": {
+        "icon": "i-spark",
+        "name": "Agentic coding",
+        "sub": "complex or everyday tasks"
+      }
+    }
+  },
+  "setup": {
+    "headline": "Set up a *model duel.*",
+    "steps": [
+      "Plan check: Flash is on Copilot Free and up, MAI Code 2 on Pro and up. Annual plans only.",
+      "On Business or Enterprise, new models are on by default unless an admin turned them off.",
+      "Pick MAI Code 2 Flash in the model picker, run the prompt, then rerun it on MAI Code 2."
+    ],
+    "note": "Use a test repo. The prompt only reads code."
+  },
+  "try": {
+    "headline": "Run this *twice.*",
+    "chips": [
+      "Model picker"
+    ],
+    "prompt": "Find the function in this repo that parses or validates user input. Name its file and sum up what it does in three bullets.\n\nList up to three inputs that would break it, each with the line where it fails and why.\n\nRead only: don't edit, run or commit anything."
+  },
+  "compare": {
+    "question": "Wait, but how does Claude Code do it?",
+    "with": "Claude Code",
+    "with_icon": "i-term",
+    "rows": [
+      {
+        "icon": "i-globe",
+        "name": "Makers",
+        "copilot": "+Microsoft",
+        "claude": "Anthropic",
+        "edge": true
+      },
+      {
+        "icon": "i-desktop",
+        "name": "Picker",
+        "copilot": "Built in",
+        "claude": "Built in",
+        "edge": false
+      },
+      {
+        "icon": "i-card",
+        "name": "Low-cost",
+        "copilot": "Yes",
+        "claude": "Yes",
+        "edge": false
+      }
+    ],
+    "headline": "Same picker. *Another lab.*",
+    "takeaway": "**Both give you a model picker.** In the Copilot app, it now includes Microsoft's MAI Code 2 pair: a second opinion from another lab."
+  },
+  "issue": 5,
+  "source": {
+    "name": "GitHub Changelog",
+    "date": "Nov 17, 2026",
+    "url": "https://github.blog/changelog/2026-11-17-mai-code-2-and-mai-code-2-flash-in-github-copilot"
+  },
+  "compare_source": {
+    "name": "Claude Code docs",
+    "url": "https://code.claude.com/docs/en/model-config",
+    "checked": "Nov 29, 2026"
+  }
+}
