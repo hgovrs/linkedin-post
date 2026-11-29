@@ -54,7 +54,7 @@
     "rows": [
       {
         "icon": "i-globe",
-        "name": "Makers",
+        "name": "Labs",
         "copilot": "+Microsoft",
         "claude": "Anthropic",
         "edge": true
