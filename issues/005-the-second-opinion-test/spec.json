@@ -34,9 +34,9 @@
   "setup": {
     "headline": "Stage a *model duel.*",
     "steps": [
-      "Plan check: Flash is on Copilot Free and up, MAI Code 2 on Pro and up. Annual plans only.",
+      "Plan check: Flash is on Copilot Free and up, MAI Code 2 on Pro and up. Annual plans only.",
       "On Business or Enterprise, new models are on by default unless an admin turned them off.",
-      "Pick MAI Code 2 Flash in the model picker, run the prompt, then rerun it on MAI Code 2."
+      "Pick MAI Code 2 Flash in the model picker, run the prompt, then rerun it on MAI Code 2."
     ],
     "note": "Use a test repo. The prompt only reads code."
   },
