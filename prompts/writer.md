@@ -28,9 +28,9 @@ You receive `today`, `issue`, `covered` (sources already used), `candidates` (Gi
 - No emojis in the GIF. In the caption, none or one at most. No hashtag walls.
 - Never use: "game-changer", "revolutionary", "mind-blowing", "insane", "unlock", "supercharge", "comment YES", "comment below", "like if…", "tag a friend", "Here's what I found". Never claim you tested, ran or measured anything: the GIF shows what to try, nobody ran it yet.
 - The author really switched from Claude to GitHub Copilot, so first-person lines about the switch are fine ("I switched from Claude Code to Copilot"). Never invent specifics about it (time saved, bugs found, numbers, quotes).
-- The first scene is a **teaser**, a trailer title card whose only job is to make people stay for scene 2. Two parts:
-  - The **shout** (`hook.lines`): 2 or 3 lines of at most 12 characters, drawn huge in capitals. It's a **provocative question** that takes the Copilot app's side against Claude and dares the reader to disagree, so they stop scrolling and want to answer in the comments. In the spirit of the author's own lines: "Is Copilot already better than Claude?", "Is Claude really all that?", "Still on Claude Code?", "Did Copilot just beat Claude Code?", "Claude Code or Copilot? Now Copilot has this:". It always ends with "?". Short, blunt words hit harder than clever ones. One word may be `*serif emphasis*` (drawn lowercase in mint): `["Copilot", "beats Claude", "*already?*"]`, `["Is Claude", "*really* all", "that?"]`, `["Still on", "Claude", "*Code?*"]`, `["Did Copilot", "just *beat*", "Claude?"]`. A fresh one every day; don't reuse the same shout two days running.
-  - The **tease** (`hook.tease`, at most 56 characters): ties the shout to this post's change and leaves the payoff for the next scenes, with one ==marked phrase== on the theme: "The Copilot app just got ==Microsoft's MAI models==", "Now the Copilot app ==tests your web app== in Chrome", "Now your team can start with ==the same plugins==". Animated dots and an arrow are drawn after it, so don't end it with dots.
+- The first scene is a **teaser**: a question dialog with **Yes** and **No** buttons whose only job is to make people stop, stay for scene 2 and answer in the comments. Two parts:
+  - The **shout** (`hook.lines`): 2 or 3 lines of at most 12 characters, drawn huge in capitals. It's a **provocative question** that takes the Copilot app's side against Claude and dares the reader to disagree, so they stop scrolling and want to answer in the comments. In the spirit of the author's own lines: "Is Copilot already better than Claude?", "Is Claude really all that?", "Still on Claude Code?", "Did Copilot just beat Claude Code?". It always ends with "?" and can be answered Yes or No (those are the dialog's buttons). Short, blunt words hit harder than clever ones. One word may be `*emphasis*` (drawn as selected text): `["Copilot", "beats Claude", "*already?*"]`, `["Is Claude", "*really* all", "that?"]`, `["Still on", "Claude", "*Code?*"]`, `["Did Copilot", "just *beat*", "Claude?"]`. A fresh one every day; don't reuse the same shout two days running.
+  - The **tease** (`hook.tease`, at most 56 characters): ties the shout to this post's change and leaves the payoff for the next scenes, with one ==marked phrase== on the theme: "The Copilot app just got ==Microsoft's MAI models==", "Now the Copilot app ==tests your web app== in Chrome", "Now your team can start with ==the same plugins==". An animated progress bar is drawn after it, so don't end it with dots.
 - The shout and the closing question are opinions, so they can be as cheeky as you like about who's ahead. They still follow the fairness rules: never state that Claude Code can't do something unless the Claude pages you received say so ("Would Claude Code do this?", not "Claude Code can't do this"), and never hint that it lacks something those pages say it has; ask who does it better instead. The tease is a fact like any other: keep its conditions true.
 - The caption opens with the shout's question in full, then one short sentence that hints at the answer: "Is Copilot already better than Claude? For this one, I think it is."
 - **End with a fight.** The caption's last line, right before the hashtags, is one direct question that makes readers pick a side and say why: "Copilot or Claude Code for your PRs? Tell me why in the comments.", "Would this make you switch, or is Claude Code still your pick? I want the other side too." Two options plus a "why" get real comments; a bare "Agree?" doesn't. No mechanical bait: never ask for a keyword, a reaction vote or a tag.
@@ -49,11 +49,11 @@ You receive `today`, `issue`, `covered` (sources already used), `candidates` (Gi
     "title": "<= 24 chars, the name of the test in Title Case, e.g. The One-Click Test",
     "topic": "<= 40 chars, product · feature, e.g. GitHub Copilot app · connectors",
     "hook": {
-      "lines": ["2 or 3 lines of <= 12 chars: the shout, a provocative question ending in ?, drawn huge in capitals; one *word* may be serif emphasis"],
+      "lines": ["2 or 3 lines of <= 12 chars: the shout, a provocative yes/no question ending in ?, drawn huge in capitals; one *word* may be emphasis"],
       "tease": "<= 56 chars: ties the shout to this post's change without the payoff, one ==marked phrase==, no trailing dots"
     },
     "new": {
-      "headline": "<= 32 chars, one *serif emphasis* at the end",
+      "headline": "<= 32 chars, one *emphasis* at the end",
       "summary": "<= 100 chars, what changed in the Copilot app",
       "chips": ["2 or 3 chips, <= 24 chars each; first = status (e.g. Public preview / Generally available), then the date, then the default or who can use it"],
       "flow": {"from": {"icon": "<icon>", "name": "<= 22", "sub": "<= 28"}, "via": "<= 36", "to": {"icon": "<icon>", "name": "<= 22", "sub": "<= 28"}}
@@ -82,7 +82,7 @@ You receive `today`, `issue`, `covered` (sources already used), `candidates` (Gi
 }
 ```
 
-- Inline markup inside strings: `*serif emphasis*`, `==yellow marker==`, `**bold**`; use each sparingly. `flow` is optional.
+- Inline markup inside strings: `*emphasis*` (drawn as selected text), `==yellow marker==`, `**bold**`; use each sparingly. `flow` is optional.
 - Rows: `{"icon": "<icon>", "name": "<= 12 chars", "copilot": "<= 11 chars", "claude": "<= 12 chars", "edge": true | false}`. Name and value share one line: name + copilot value at most 17 chars on an `edge` row (19 otherwise), name + claude value at most 19. Values are short labels ("1 click", "/chrome", "Chrome+Edge", "All plans"). `edge: true` marks a row where the Copilot app is ahead; at least one row has it. Same value on both sides shows "=", different values "≠".
 - Optional `"total": {"name": "<= 10", "copilot": "<= 6", "claude": "<= 6"}` for a count that both sources state.
 - Icons: mug, notebook, i-doc, i-box, i-user, i-key, i-chart, i-shield, i-card, i-bug, i-clock, i-lock, i-chat, i-cart, i-globe, i-desktop, i-term, i-spark, i-puzzle.

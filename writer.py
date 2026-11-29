@@ -44,7 +44,7 @@ def system_prompt():
     example = json.loads((HERE / "issues/001-the-refresh-test/spec.json").read_text())
     for k in ("issue", "source", "check"):
         example.pop(k, None)
-    example["hook"] = {"lines": ["Two items.", "One *refresh.*"], "tease": "Now the Copilot app can ==test your web app== in Chrome"}
+    example["hook"] = {"lines": ["Still on", "Claude", "*Code?*"], "tease": "Now the Copilot app can ==test your web app== in Chrome"}
     prompt = (HERE / "prompts/writer.md").read_text().replace("{EXAMPLE_SPEC}", json.dumps(example, ensure_ascii=False, indent=1))
     return prompt + "\n\n" + design_context.load()
 
@@ -123,7 +123,7 @@ def validate(reply, candidates, covered, docs):
             p.append('hook.lines: the shout is a provocative question, so its last line ends with "?"')
         lim("hook.tease", hk.get("tease"), 56)
         if re.search(r"(…|\.{2,})\s*$", plain(hk.get("tease", ""))):
-            p.append("hook.tease: no trailing dots, the template animates them")
+            p.append("hook.tease: no trailing dots, the template draws a progress bar after it")
         nw = s["new"]
         lim("new.headline", nw.get("headline"), 32); lim("new.summary", nw.get("summary"), 100)
         chips = nw.get("chips") or []

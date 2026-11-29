@@ -1,11 +1,14 @@
 // Agent Field Notes · animated edition (GIF, 1080 × 1350).
 // AFN.build(spec) lays out the five scenes and their choreography; AFN.seek(ms) draws any instant.
-// Scene 1 is a teaser: a huge shout, a tease that leads into scene 2 and a "wait for it" beat. Frame 0 is the
-// finished teaser (it doubles as the thumbnail) and the loop ends by rebuilding it.
+// Field Notes XP: scene 1 is a Yes/No question dialog on an XP-style desktop; scenes 2–5 are the tabs of one window.
+// Frame 0 is the finished dialog (it doubles as the thumbnail) and the loop ends by rebuilding it.
 (() => {
   const SCENES = ["hook", "new", "setup", "try", "check"];
-  const STEP_LABELS = ["Wait for it", "What’s new", "Set up", "Try it", "What I’d check"];
-  const TL_NAMES = ["Intro", "New", "Setup", "Try", "Check"];
+  const TABS = ["What’s new", "Set up", "Try it", "What I’d check"];  // scenes 2–5 are the tabs of one window
+  const STARS = [[42, 30], [138, 92], [236, 44], [352, 118], [470, 26], [596, 84], [708, 36], [826, 110], [930, 58], [1036, 132]];
+  const QUESTION_ICON = `<svg class="dlg-ic" viewBox="0 0 96 96"><defs><linearGradient id="afn-q" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CDB4FF"/><stop offset=".55" stop-color="#7A4AEB"/><stop offset="1" stop-color="#5326C0"/></linearGradient></defs><circle cx="48" cy="48" r="44" fill="url(#afn-q)" stroke="#fff" stroke-width="4"/><ellipse cx="48" cy="27" rx="27" ry="13" fill="#fff" opacity=".22"/><path d="M35 38c0-8 6-13.5 13.5-13.5S62 29.5 62 37c0 6-4 8.6-8 11.2-3 2-4.5 3.6-4.5 7.6V59" fill="none" stroke="#fff" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="49.5" cy="72" r="5.8" fill="#fff"/></svg>`;
+  const INFO_ICON = `<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#5B2CCB" stroke="#fff" stroke-width="2.5"/><rect x="19" y="18.5" width="6" height="15" rx="2" fill="#fff"/><circle cx="22" cy="12.5" r="3.4" fill="#fff"/></svg>`;
+  const TITLE_BUTTONS = `<span class="tb-btns"><i class="b-min"></i><i class="b-max"></i><i class="b-close"></i></span>`;
   const ROW_ICONS = new Set(["mug", "notebook", "i-doc", "i-box", "i-user", "i-key", "i-chart", "i-shield", "i-card", "i-bug", "i-clock", "i-lock", "i-chat", "i-cart", "i-globe", "i-desktop", "i-term", "i-spark", "i-puzzle"]);
 
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
@@ -78,15 +81,7 @@
       possible: {label: c.with, icon: c.with_icon || "i-term", total: total ? [total.name, total.claude] : null,
         rows: rows.map(r => ({icon: r.icon, name: r.name, value: r.claude}))}};
   }
-  function paper(node) {
-    node.querySelector(".paper")?.remove();
-    const w = node.offsetWidth, h = node.offsetHeight, r = 20, depth = 14;
-    const n = Math.max(2, Math.round(w / 28)), step = w / n;
-    let d = `M0 ${r} Q0 0 ${r} 0 H${w - r} Q${w} 0 ${w} ${r} V${h - depth}`;
-    for (let k = n - 1; k >= 0; k--) d += ` L${(k + .5) * step} ${h} L${k * step} ${h - depth}`;
-    node.insertAdjacentHTML("afterbegin", `<svg class="paper" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><path d="${d} Z" style="fill:var(--surface);stroke:var(--line-strong);stroke-width:2"/></svg>`);
-  }
-  const tick = () => `<svg class="tick" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21"/><path pathLength="1" d="M14 24.5l7 7L34.5 17"/></svg>`;
+  const tick = () => `<svg class="tick" viewBox="0 0 48 48"><rect x="3" y="3" width="42" height="42" rx="7"/><path pathLength="1" d="M13 24.5l7 7L35 16.5"/></svg>`;
 
   async function build(spec) {
     tracks.clear(); hooks.length = 0;
@@ -94,51 +89,46 @@
     if (!document.getElementById("afn-icons")) document.body.insertAdjacentHTML("afterbegin", window.FIELD_NOTES_ICONS.replace("<svg ", '<svg id="afn-icons" '));
     const n = String(spec.issue).padStart(3, "0");
     const cmp = spec.compare, src2 = spec.compare_source;
-    const vs = cmp ? `Vs ${plain(cmp.with)}` : "";
     const ids = cmp ? [...SCENES.slice(0, 4), "compare"] : SCENES;
-    const stepLabels = cmp ? [...STEP_LABELS.slice(0, 4), vs.length <= 15 ? vs : "How it compares"] : STEP_LABELS;
-    const tlNames = cmp ? [...TL_NAMES.slice(0, 4), "Compare"] : TL_NAMES;
-    const sources = cmp && src2
-      ? `<span class="k">Sources</span><span>${esc(spec.source.name)} · ${esc(spec.source.date)}</span><span>${esc(src2.name)}</span>`
-      : `<span class="k">Source</span><span>${esc(spec.source.name)} · ${esc(spec.source.date)}</span>`;
-    const cnt = ids.map((_, i) => `<span>${pad(i + 1)}</span>`).join("");
+    const tabNames = cmp ? [...TABS.slice(0, 3), "Compare"] : TABS;
+    const srcMain = `${esc(spec.source.name)} · ${esc(spec.source.date)}`;
     root.innerHTML = `
-      <header class="g-top"><div class="g-tag"><span class="g-no">No. ${n}</span><span>Agent Field Notes</span></div>
-        <div class="g-count"><span class="win"><b class="roll" id="cnt">${cnt}</b></span><span>/ ${pad(ids.length)}</span></div></header>
-      <div class="g-title"><span class="logo"><svg><use href="#i-receipt"/></svg></span><div><h1>${inline(spec.title)}</h1><small>${esc(spec.topic)}</small></div></div>
-      <section class="g-stage" id="stage"></section>
-      <div class="g-bottom">
-        <div class="g-timeline card"><span class="label">Timeline</span><div class="tl"><i class="base"></i><i class="fill"></i>
-          ${tlNames.map((t, i) => `<span class="stop" style="left:calc(14px + (100% - 28px) * ${i / (ids.length - 1)})"><i class="on"></i></span>`).join("")}
-          ${tlNames.map((t, i) => `<span class="name" style="left:calc(14px + (100% - 28px) * ${i / (ids.length - 1)})">${t}</span>`).join("")}</div></div>
-        <div class="g-step"><span class="win lbl"><span class="roll" id="lbl">${stepLabels.map(s => `<span>${esc(s)}</span>`).join("")}</span></span>
-          <span class="win big"><span class="roll" id="big">${cnt}</span></span></div>
-      </div>
-      <footer class="g-foot"><span class="src">${sources}</span><span class="brand"><svg class="ic"><use href="#i-receipt"/></svg>agent field notes</span></footer>`;
+      <div class="desk">${STARS.map(([x, y]) => `<i class="star" style="left:${x}px;top:${y}px"></i>`).join("")}
+        <svg class="hill" viewBox="0 0 1080 440" preserveAspectRatio="none"><defs><linearGradient id="afn-hill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#A6F6DA"/><stop offset=".32" stop-color="#4ED3A6"/><stop offset=".78" stop-color="#1B7A5C"/><stop offset="1" stop-color="#11463A"/></linearGradient></defs>
+          <path d="M0 196C190 132 400 120 590 176S920 262 1080 196V440H0Z" fill="#3B2272"/><path d="M0 300C210 214 470 176 726 236S1004 328 1080 300V440H0Z" fill="url(#afn-hill)"/></svg></div>
+      <section class="wnd"><div class="frame"><header class="tbar"><span class="tb-ic">${icon("i-receipt")}</span><b class="tb-t">${inline(spec.title)}</b>${TITLE_BUTTONS}</header>
+        <div class="client"><nav class="tabs">${tabNames.map(t => `<span class="tab">${esc(t)}</span>`).join("")}</nav><div class="page"></div></div>
+        <footer class="sbar"><span class="cell"><span class="k">${cmp && src2 ? "Sources" : "Source"}</span><span>${srcMain}</span></span>${cmp && src2 ? `<span class="cell">${esc(src2.name)}</span>` : ""}</footer></div></section>
+      <section class="g-stage" id="stage"></section><i class="zoomrect"></i>
+      <footer class="taskbar"><span class="start">${icon("i-receipt")}start</span><span class="task">${icon("i-receipt")}Agent Field Notes</span><span class="tray">${icon("i-clock")}No. ${n}</span></footer>`;
     const stage = root.querySelector("#stage");
     const hk = spec.hook, nw = spec.new, su = spec.setup, tr = spec.try, ck = cmp ? fromCompare(cmp) : spec.check;
-    const tease = String(hk.tease ?? hk.question ?? "").replace(/\s*(…|\.{3})\s*$/, "");  // the dots are drawn and animated
+    const tease = String(hk.tease ?? hk.question ?? "").replace(/\s*(…|\.{3})\s*$/, "");  // the progress bar is drawn and animated
     const illus = cmp ? `Per both products’ docs${src2 && src2.checked ? ` · ${esc(src2.checked)}` : ""}` : "Illustration / not an observed result.";
-    const flowNode = f => `<div class="node card"><span class="n-ic c-violet">${rowIcon(f.icon) || icon("i-desktop")}</span><div><b>${esc(f.name)}</b><small>${esc(f.sub || "")}</small></div></div>`;
+    const sourcesLine = cmp && src2 ? `<b>Sources</b> ${srcMain}<br>${esc(src2.name)}` : `<b>Source</b> ${srcMain}`;
+    const flowNode = f => `<div class="node"><span class="n-ic">${rowIcon(f.icon) || icon("i-desktop")}</span><div><b>${esc(f.name)}</b><small>${esc(f.sub || "")}</small></div></div>`;
     stage.innerHTML = `
-      <div class="scene s-hook"><p class="hk-kicker"><span class="dot"></span>${esc(spec.topic)}</p><h2 class="shout">${shoutLines(hk.lines)}</h2>
-        <div class="hk-row"><p class="hk-tease">${inline(tease)}<span class="dots3"><i></i><i></i><i></i></span></p><div class="sticker next">${icon("i-arrow")}</div></div></div>
-      <div class="scene s-new"><p class="kicker">What’s new</p><h2 class="h">${inline(nw.headline)}</h2><p class="lead">${inline(nw.summary)}</p>
-        <div class="chips">${nw.chips.map((c, i) => `<span class="chip mono ${i === 0 ? "mint" : ""}">${i === 0 ? '<span class="dot"></span>' : ""}${esc(c)}</span>`).join("")}</div>
+      <div class="scene s-hook"><div class="frame dlg"><header class="tbar"><span class="tb-ic">${icon("i-receipt")}</span><b class="tb-t">${esc(spec.topic)}</b>${TITLE_BUTTONS}</header>
+        <div class="dlg-body">${QUESTION_ICON}<h2 class="shout">${shoutLines(hk.lines)}</h2>
+          <div class="hk-row"><p class="hk-tease">${inline(tease)}<span class="dots3"><i></i><i></i><i></i></span></p></div>
+          <div class="dlg-foot"><p class="dlg-src">${sourcesLine}</p><div class="btns"><span class="btn def">Yes</span><span class="btn">No</span></div></div></div></div></div>
+      <div class="scene s-new"><h2 class="h">${inline(nw.headline)}</h2><p class="lead">${inline(nw.summary)}</p>
+        <div class="chips">${nw.chips.map((c, i) => `<span class="chip ${i === 0 ? "mint" : ""}">${i === 0 ? '<span class="dot"></span>' : ""}${esc(c)}</span>`).join("")}</div>
         ${nw.flow ? `<div class="flow">${flowNode(nw.flow.from)}<div class="link"><i class="wire"></i><span>${esc(nw.flow.via)}</span></div>${flowNode(nw.flow.to)}</div>` : ""}</div>
-      <div class="scene s-setup"><p class="kicker">Set up</p><h2 class="h">${inline(su.headline)}</h2>
-        <div class="steps">${su.steps.map((s, i) => `<div class="step card"><div class="num">${pad(i + 1)}</div><div class="step-body"><p>${inline(s)}</p></div>${tick()}</div>`).join("")}</div>
-        ${su.note ? `<div class="note"><svg><use href="#i-note-arrow"/></svg><span>${inline(su.note)}</span></div>` : ""}</div>
-      <div class="scene s-try"><p class="kicker">Here’s what I’d check</p><h2 class="h">${inline(tr.headline)}</h2>
-        <div class="prompt-wrap"><div class="prompt-card"><div class="p-top"><span class="chip mono">Prompt</span>${(tr.chips || []).map(c => `<span class="chip mint">${icon("i-globe")}${esc(c)}</span>`).join("")}</div>
-          <div class="prompt">${tr.prompt.split(/\n\s*\n/).map(p => `<p>${[...p.trim()].map(ch => `<span class="ch">${esc(ch)}</span>`).join("")}</p>`).join("")}</div></div></div></div>
-      <div class="scene s-check${cmp ? " s-compare" : ""}"><p class="ask">${inline(ck.question.includes("==") ? ck.question : `==${ck.question}==`)}</p>
-        <span class="illus">${illus}</span>
+      <div class="scene s-setup"><h2 class="h">${inline(su.headline)}</h2>
+        <div class="steps">${su.steps.map((s, i) => `<div class="step">${tick()}<div class="step-body"><p><b class="sn">${i + 1}.</b> ${inline(s)}</p></div></div>`).join("")}</div>
+        ${su.note ? `<div class="note">${INFO_ICON}<span>${inline(su.note)}</span></div>` : ""}</div>
+      <div class="scene s-try"><h2 class="h">${inline(tr.headline)}</h2>
+        <div class="prompt-wrap"><div class="p-top"><span class="tb-ic">${icon("i-doc")}</span><span class="p-name">prompt.txt</span>${(tr.chips || []).map(c => `<span class="chip">${esc(c)}</span>`).join("")}${TITLE_BUTTONS}</div>
+          <div class="prompt-card"><div class="menu"><span>File</span><span>Edit</span><span>Format</span><span>View</span><span>Help</span></div>
+            <div class="prompt">${tr.prompt.split(/\n\s*\n/).map(p => `<p>${[...p.trim()].map(ch => `<span class="ch">${esc(ch)}</span>`).join("")}</p>`).join("")}</div></div></div></div>
+      <div class="scene s-check${cmp ? " s-compare" : ""}"><div class="ask"><div class="bh">${INFO_ICON}<b class="q">${inline(ck.question.replace(/==/g, ""))}</b><i class="bx"></i></div><span class="illus">${illus}</span></div>
         <div class="compare">${receipt(ck.expected, "ok")}<div class="mid"></div>${receipt(ck.possible, cmp ? "alt" : "bad")}</div>
         <h2 class="h pay">${inline(ck.headline)}</h2><p class="take">${inline(ck.takeaway)}</p></div>`;
 
     await Promise.all(['400 30px "Instrument Sans"', '500 30px "Instrument Sans"', '600 30px "Instrument Sans"', '700 30px "Instrument Sans"',
-      'italic 400 30px "Instrument Serif"', '400 30px "DM Mono"', '500 30px "DM Mono"'].map(f => document.fonts.load(f)));
+      'italic 700 30px "Instrument Sans"', '400 30px "DM Mono"', '500 30px "DM Mono"'].map(f => document.fonts.load(f)));
     await document.fonts.ready;
 
     // The shout: one size for all its lines, as big as the widest line allows (100 to 180 px).
@@ -154,16 +144,20 @@
       for (let px = base - 1; names.length && over() && px >= base * .76; px--) names.forEach(nm => { nm.style.fontSize = px + "px"; });
     }
 
-    // Shrink a scene uniformly (CSS zoom) if its content would not fit the stage.
-    const sceneEls = [...stage.querySelectorAll(".scene")];
-    const fits = sc => { const b = stage.getBoundingClientRect().bottom; return [...sc.children].every(c => c.getBoundingClientRect().bottom <= b + 1); };
-    for (const sc of sceneEls) { let k = 1; while (!fits(sc) && k > .78) { k = Math.round((k - .02) * 100) / 100; sc.style.zoom = k; } }
-    const title = root.querySelector(".g-title h1");
-    for (let px = 56; title.scrollWidth > title.parentElement.clientWidth + 1 && px > 40; px -= 2) title.style.fontSize = px + "px";
-    const foot = root.querySelector(".g-foot"), src = foot.querySelector(".src");
-    for (let px = 22; foot.scrollWidth > foot.clientWidth + 1 && px > 16; px--) src.style.fontSize = px + "px";
+    // Sources stay at 20 px or more: a long pair wraps onto a second status-bar row and the page gives up the room.
+    const cells = [...root.querySelectorAll(".sbar .cell")], sbar = root.querySelector(".sbar");
+    const sbarOver = () => cells.some(c => c.scrollWidth > c.clientWidth + 1);
+    for (let px = 21; sbarOver() && px >= 20; px--) sbar.style.fontSize = px + "px";
+    if (sbarOver()) { sbar.classList.add("tall"); stage.style.height = `${stage.offsetHeight - 44}px`; }
 
-    // Receipts: equal row heights, symbols column, paper edges.
+    // Shrink a scene uniformly (CSS zoom) if its content would not fit its box (the window page; the desktop for the dialog).
+    const sceneEls = [...stage.querySelectorAll(".scene")];
+    const fits = sc => { const b = sc.getBoundingClientRect().bottom; return [...sc.children].every(c => c.getBoundingClientRect().bottom <= b + 1); };
+    for (const sc of sceneEls) { let k = 1; while (!fits(sc) && k > .78) { k = Math.round((k - .02) * 100) / 100; sc.style.zoom = k; } }
+    for (const title of root.querySelectorAll(".tbar .tb-t"))
+      for (let px = parseFloat(getComputedStyle(title).fontSize) - 2; title.scrollWidth > title.clientWidth + 1 && px >= 22; px -= 2) title.style.fontSize = px + "px";
+
+    // List windows: equal row heights and the = / ≠ column.
     const mid = stage.querySelector(".s-check .mid");
     const nRows = Math.max(ck.expected.rows.length, ck.possible.rows.length);
     mid.style.setProperty("--rows", `repeat(${nRows}, 72px)`);
@@ -177,34 +171,35 @@
     if (tA && tB) syms.push(Object.assign(document.createElement("span"), {textContent: plain(tA[1]) === plain(tB[1]) ? "=" : "≠"}));
     syms.forEach((s, i) => { s.style.gridRow = String(i + 2); if (i === nRows) s.style.color = "var(--text-2)"; mid.append(s); });
     mid.style.gridTemplateRows = `64px repeat(${nRows}, 72px) 80px`;
-    stage.querySelectorAll(".rcpt").forEach(paper);
 
     // ---------- choreography ----------
-    const IN = 380, OUT = 320;
+    const OUT = 320;
     const [sHook, sNew, sSetup, sTry, sCheck] = sceneEls;
     const q = (sc, sel) => sc.querySelector(sel), qa = (sc, sel) => [...sc.querySelectorAll(sel)];
     // Pacing: a scene stays until its text can be read at a relaxed pace (READ_CPS characters a second for
     // sentences, LABEL of that weight for chips, cards and receipts), and at least HOLD after its last element
     // appears. Holds cost nothing in the GIF: identical frames merge into one long frame.
     const READ_CPS = 22, LABEL = .35, LEAD = 1000, HOLD = 3000, MAX_SCENE = 12500;
-    const BODY = ".shout, .hk-tease, .h, .lead, .steps, .note, .prompt, .ask, .take", LABELS = ".hk-kicker, .chips, .flow, .illus, .compare";
+    const BODY = ".shout, .hk-tease, .h, .lead, .steps, .note, .prompt, .ask, .take", LABELS = ".chips, .flow, .illus, .compare";
     const textLen = (sc, sel) => qa(sc, sel).reduce((n, el) => n + el.textContent.replace(/\s+/g, " ").trim().length, 0);
     const readEnd = (sc, start, shown) => Math.round(Math.max(shown + HOLD, Math.min(start + MAX_SCENE,
       start + LEAD + (textLen(sc, BODY) + LABEL * textLen(sc, LABELS)) / READ_CPS * 1000)));
-    const enter = (sc, t) => { set(sc, 0, {o: 0, y: 0}); tw(sc, t, IN, {o: [0, 1], y: [26, 0]}); };
-    const leave = (sc, t) => tw(sc, t, OUT, {o: [1, 0], y: [0, -22]}, "in");
+    const Z = 480;  // the XP zoom rectangle between the dialog and the window
+    const enter = (sc, t) => { set(sc, 0, {o: 0}); set(sc, t, {o: 1}); };  // a tab switch swaps the page at once
+    const leave = (sc, t) => set(sc, t + OUT, {o: 0});
     const rise = (node, t, d = 360, dy = 28) => { set(node, 0, {o: 0, y: dy}); tw(node, t, d, {o: [0, 1], y: [dy, 0]}); };
     const pop = (node, t, d = 380) => { set(node, 0, {o: 0, s: .6}); tw(node, t, d, {o: [0, 1], s: [.6, 1]}, "back"); };
     const sweep = (sc, t, d = 600) => qa(sc, "mark").forEach(m => { set(m, 0, {mk: 0}); tw(m, t, d, {mk: [0, 100]}, "inout"); });
     const starts = [0];
     let t = 0;
 
-    // 1 · hook: the teaser, complete at t = 0 (the thumbnail). Each line of the shout lands on a beat, the arrow
-    // kicks, the dots count "wait for it" twice, and the scene zooms through into scene 2.
-    const hookEls = {kicker: q(sHook, ".hk-kicker"), lines: qa(sHook, ".shout .ln"), row: q(sHook, ".hk-row"),
-      dots: qa(sHook, ".dots3 i"), next: q(sHook, ".sticker.next")};
+    // 1 · hook: the question dialog, complete at t = 0 (the thumbnail). Each line of the shout lands on a beat, the
+    // question icon kicks, the progress bar fills twice ("wait for it"), Yes pulses, and a zoom rectangle carries the
+    // dialog into the window.
+    const hookEls = {lines: qa(sHook, ".shout .ln"), row: q(sHook, ".hk-row"),
+      dots: qa(sHook, ".dots3 i"), next: q(sHook, ".dlg-ic"), yes: q(sHook, ".btn.def")};
     set(sHook, 0, {o: 1, y: 0, s: 1});
-    [hookEls.kicker, hookEls.row].forEach(el => set(el, 0, {o: 1, y: 0}));
+    set(hookEls.row, 0, {o: 1, y: 0});
     hookEls.lines.forEach(l => set(l, 0, {o: 1, s: 1}));
     qa(sHook, "mark").forEach(m => set(m, 0, {mk: 100}));
     hookEls.dots.forEach(d => set(d, 0, {o: 1}));
@@ -216,15 +211,13 @@
     let td = tBeat + 420;
     for (let round = 0; round < 2; round++) for (const st of DOTS) { hookEls.dots.forEach((d, i) => set(d, td, {o: st[i]})); td += BEAT; }
     hookEls.dots.forEach(d => set(d, td, {o: 1}));
-    tw(hookEls.next, td + 120, 160, {x: [0, 20]}); tw(hookEls.next, td + 280, 260, {x: [20, 0]}, "inout");
+    set(hookEls.yes, 0, {s: 1});
+    tw(hookEls.yes, td + 120, 180, {s: [1, 1.08]}); tw(hookEls.yes, td + 300, 280, {s: [1.08, 1]}, "inout");  // the answer is yours
     t = Math.max(td + 1100, readEnd(sHook, 0, 0));
-    tw(sHook, t - OUT, OUT, {o: [1, 0], s: [1, 1.12]}, "in");
+    set(sHook, t, {o: 0});  // the zoom rectangle grows over the dialog; the window replaces it at once
 
     // 2 · what's new
     starts.push(t); enter(sNew, t);
-    rise(q(sNew, ".kicker"), t + 100, 300, 16);
-    qa(sNew, ".h").forEach((h, i) => rise(h, t + 160 + i * 120, 420, 34));
-    rise(q(sNew, ".lead"), t + 480, 400, 22);
     const chips = qa(sNew, ".chip");
     chips.forEach((c, i) => pop(c, t + 860 + i * 260));
     let shownNew = t + 860 + chips.length * 260 + 120;
@@ -241,7 +234,6 @@
 
     // 3 · set up
     starts.push(t); enter(sSetup, t);
-    rise(q(sSetup, ".kicker"), t + 100, 300, 16); rise(q(sSetup, ".h"), t + 160, 420, 34);
     const steps = qa(sSetup, ".step");
     steps.forEach((s, i) => {
       const t0 = t + 560 + i * 640;
@@ -252,12 +244,11 @@
     });
     let tn = t + 560 + steps.length * 640 + 200;
     const note = q(sSetup, ".note");
-    if (note) { set(note, 0, {o: 0, r: -5, y: 14}); tw(note, tn, 460, {o: [0, 1], r: [-5, -1.5], y: [14, 0]}, "back"); tn += 460; }
+    if (note) { rise(note, tn, 420, 18); tn += 420; }
     t = readEnd(sSetup, t, tn); leave(sSetup, t - OUT);
 
     // 4 · try it (typed prompt)
     starts.push(t); enter(sTry, t);
-    rise(q(sTry, ".kicker"), t + 100, 300, 16); rise(q(sTry, ".h"), t + 160, 420, 34);
     const card = q(sTry, ".prompt-wrap"); set(card, 0, {o: 0, s: .96}); tw(card, t + 380, 420, {o: [0, 1], s: [.96, 1]});
     const chars = qa(sTry, ".ch"), CPS = Math.max(80, chars.length / 2), tType = t + 900, tTyped = tType + chars.length / CPS * 1000;
     const tryEnd = readEnd(sTry, t, tTyped);
@@ -270,8 +261,7 @@
 
     // 5 · what I'd check
     starts.push(t); enter(sCheck, t);
-    rise(q(sCheck, ".ask"), t + 100, 420, 22); sweep(sCheck, t + 520, 700);
-    rise(q(sCheck, ".illus"), t + 950, 300, 10);
+    pop(q(sCheck, ".ask"), t - 80, 420); sweep(sCheck, t + 520, 700);
     const [ra, rb] = qa(sCheck, ".rcpt");
     set(ra, 0, {o: 0, x: -60}); tw(ra, t + 1200, 460, {o: [0, 1], x: [-60, 0]});
     set(rb, 0, {o: 0, x: 60}); tw(rb, t + 1450, 460, {o: [0, 1], x: [60, 0]});
@@ -287,13 +277,12 @@
     rb.querySelectorAll(".miss").forEach(m => pop(m, tFx + 520, 380));
     rise(q(sCheck, ".pay"), tFx + 1100, 460, 30);
     rise(q(sCheck, ".take"), tFx + 1500, 420, 18);
-    t = readEnd(sCheck, t, tFx + 1500 + 420); leave(sCheck, t - OUT);
+    t = readEnd(sCheck, t, tFx + 1500 + 420); set(sCheck, t, {o: 0});
 
     // loop: rebuild the teaser so the last frame flows into frame 0
     const L = t;
-    tw(sHook, L, 120, {o: [0, 1], y: [0, 0], s: [1, 1]});
+    set(sHook, L, {o: 1, y: 0, s: 1});  // the dialog is back at once: its sources never leave the screen
     const hide = (node, props) => node && set(node, L, props);
-    hide(hookEls.kicker, {o: 0, y: 14}); tw(hookEls.kicker, L + 60, 320, {o: [0, 1], y: [14, 0]});
     hookEls.lines.forEach((l, i) => { hide(l, {o: 0, s: 1.32}); tw(l, L + 140 + i * 160, 320, {o: [0, 1], s: [1.32, 1]}); });
     const tRow = L + 140 + hookEls.lines.length * 160 + 40;
     hide(hookEls.row, {o: 0, y: 22}); tw(hookEls.row, tRow, 360, {o: [0, 1], y: [22, 0]});
@@ -302,32 +291,30 @@
     hide(hookEls.next, {s: 0, r: -40, x: 0}); tw(hookEls.next, tRow + 220, 400, {s: [0, 1], r: [-40, 0]}, "back");
     const total = tRow + 760;
 
-    // ---------- chrome: counters, step label, timeline ----------
-    const H = {cnt: 28, lbl: 28, big: 118};
-    const rollTo = (id, h, from, to, at) => tw(root.querySelector(id), at, 420, {y: [-from * h, -to * h]}, "inout");
-    const fill = root.querySelector(".tl .fill"), ons = [...root.querySelectorAll(".tl .stop .on")];
-    ["#cnt", "#lbl", "#big"].forEach(id => set(root.querySelector(id), 0, {y: 0}));
-    set(fill, 0, {w: 0});
-    ons.forEach((o, i) => set(o, 0, {o: i === 0 ? 1 : 0, s: 1}));
-    starts.forEach((st, i) => {
-      if (!i) return;
-      rollTo("#cnt", H.cnt, i - 1, i, st); rollTo("#lbl", H.lbl, i - 1, i, st); rollTo("#big", H.big, i - 1, i, st);
-      tw(fill, st, 520, {w: [(i - 1) * 25, i * 25]}, "inout");
-      tw(ons[i], st + 300, 320, {o: [0, 1], s: [.4, 1]}, "back");
+    // ---------- chrome: the window opens after the dialog; its tabs are the steps ----------
+    const wnd = root.querySelector(".wnd"), tabs = [...root.querySelectorAll(".tab")], zr = root.querySelector(".zoomrect");
+    set(wnd, 0, {o: 0}); set(wnd, starts[1], {o: 1}); set(wnd, L, {o: 0});
+    const dr = q(sHook, ".dlg").getBoundingClientRect(), wr = wnd.getBoundingClientRect();
+    const dlgRect = {x: dr.left + dr.width / 2 - (wr.left + wr.width / 2), y: dr.top + dr.height / 2 - (wr.top + wr.height / 2),
+      sx: dr.width / wr.width, sy: dr.height / wr.height};
+    set(zr, 0, {o: 0, x: 0, y: 0, sx: 1, sy: 1});
+    set(zr, starts[1] - Z, {o: 1}); set(zr, starts[1], {o: 0});
+    tw(zr, starts[1] - Z, Z, {x: [dlgRect.x, 0], y: [dlgRect.y, 0], sx: [dlgRect.sx, 1], sy: [dlgRect.sy, 1]});
+    set(zr, L - Z, {o: 1}); set(zr, L, {o: 0});
+    tw(zr, L - Z, Z, {x: [0, dlgRect.x], y: [0, dlgRect.y], sx: [1, dlgRect.sx], sy: [1, dlgRect.sy]}, "in");
+    hooks.push(tt => {
+      let k = 0;
+      starts.forEach((st, i) => { if (i && tt >= st) k = i; });
+      if (tt >= L) k = 0;
+      tabs.forEach((tab, i) => tab.classList.toggle("on", i === k - 1));
     });
-    const gTitle = root.querySelector(".g-title");  // the title waits for scene 2: the teaser has the room
-    set(gTitle, 0, {o: 0, y: -18}); tw(gTitle, starts[1], 420, {o: [0, 1], y: [-18, 0]}); tw(gTitle, L - OUT, OUT, {o: [1, 0], y: [0, -18]}, "in");
-    const last = ids.length - 1;
-    rollTo("#cnt", H.cnt, last, 0, L); rollTo("#lbl", H.lbl, last, 0, L); rollTo("#big", H.big, last, 0, L);
-    tw(fill, L, 520, {w: [100, 0]}, "inout");
-    ons.forEach((o, i) => { if (i) tw(o, L, 300, {o: [1, 0]}); });
 
     for (const props of tracks.values()) for (const p in props) props[p].sort((a, b) => a.start - b.start);
-    const settle = [...starts.slice(1).map(s => s - OUT - 20), L - OUT - 20];
+    const settle = [starts[1] - Z - 20, ...starts.slice(2).map(s => s - 20), L - Z - 20];
     return {total, fps: 12.5, scenes: ids.map((id, i) => ({id, start: starts[i], settled: settle[i]})), loop: L};
   }
 
-  // Floating pieces (the "?" sticker, absolutely positioned labels) must not cover any visible text.
+  // Floating pieces (absolutely positioned labels) must not cover any visible text.
   function covered(scene) {
     const shown = el => {
       for (let n = el; n && n !== document.body; n = n.parentElement) {
@@ -360,20 +347,20 @@
     return out;
   }
 
-  // Layout audit at each scene's settled instant: anything outside the stage, clipped or covered is a problem.
+  // Layout audit at each scene's settled instant: anything outside its box (the window page, or the desktop for the
+  // dialog), clipped or covered is a problem.
   function audit(info) {
     const problems = [];
-    const stage = document.getElementById("stage").getBoundingClientRect();
     const frame = document.getElementById("gif").getBoundingClientRect();
     for (const sc of info.scenes) {
       seek(sc.settled);
-      const el = document.querySelector(`.s-${sc.id}`);
+      const el = document.querySelector(`.s-${sc.id}`), box = el.getBoundingClientRect();
       const zoom = parseFloat(el.style.zoom || 1);
       if (zoom < 1) problems.push(`note: ${sc.id} scaled to ${zoom}`);
       for (const c of el.querySelectorAll("*")) {
         const b = c.getBoundingClientRect();
         if (!b.width || c.closest(".paper") || c.matches(".cursor, .ripple, .sticker, .sticker *")) continue;
-        if (b.bottom > stage.bottom + 2 || b.right > frame.right - 40 || b.left < frame.left + 40) { problems.push(`${sc.id}: ${c.className || c.tagName} outside the stage`); break; }
+        if (b.bottom > box.bottom + 2 || b.right > frame.right - 40 || b.left < frame.left + 40) { problems.push(`${sc.id}: ${c.className || c.tagName} outside the stage`); break; }
       }
       for (const c of el.querySelectorAll(".chip, .r-row, .url, .b-tab, .ln, .nm")) {
         if (c.scrollWidth > c.clientWidth + 1 && getComputedStyle(c).overflow !== "visible") problems.push(`${sc.id}: ${c.className} clipped`);
@@ -386,8 +373,7 @@
         if (lt.getBoundingClientRect().width > lt.parentElement.getBoundingClientRect().width + 1) problems.push(`${sc.id}: shout line "${lt.textContent}" is too long`);
       }
     }
-    const t = document.querySelector(".g-title h1");
-    if (t.scrollWidth > t.parentElement.clientWidth + 1) problems.push("title too long");
+    for (const t of document.querySelectorAll(".tbar .tb-t")) if (t.scrollWidth > t.clientWidth + 1) problems.push(`title bar text too long: "${t.textContent}"`);
     seek(0);
     return problems.filter(p => !p.startsWith("note:")).concat(problems.filter(p => p.startsWith("note:")));
   }

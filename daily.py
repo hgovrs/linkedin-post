@@ -86,7 +86,7 @@ def content_hash(issue_dir):
     files = []
     for name in RENDER_INPUTS:
         path = HERE / name
-        files += sorted(f for f in path.rglob("*") if f.suffix in (".js", ".css", ".html", ".ttf")) if path.is_dir() else [path]
+        files += sorted(f for f in path.rglob("*") if f.suffix in (".js", ".css", ".html", ".ttf", ".woff2")) if path.is_dir() else [path]
     files += [pathlib.Path(issue_dir) / n for n in ("spec.json", "caption.txt", "meta.json")]
     files += design_context.files() + [HERE / n for n in (
         "design_context.py", "writer.py", "prompts/writer.md",

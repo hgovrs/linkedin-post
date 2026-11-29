@@ -1,0 +1,872 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-29T05:30:17Z",
+  "title": "Design System: Agent Field Notes",
+  "extensions": {
+    "colorMeta": {
+      "xp-ink": {
+        "role": "neutral",
+        "displayName": "Aubergine Ink",
+        "canonical": "#1C1229",
+        "tonalRamp": [
+          "#1C1229",
+          "#3B2D52",
+          "#5F5079",
+          "#8F7BB5",
+          "#C4B4DC",
+          "#E9E1F4",
+          "#F2ECF9",
+          "#FBF8FF"
+        ]
+      },
+      "xp-ink-2": {
+        "role": "neutral",
+        "displayName": "Plum Ink",
+        "canonical": "#3B2D52",
+        "tonalRamp": [
+          "#1C1229",
+          "#3B2D52",
+          "#5F5079",
+          "#8F7BB5",
+          "#C4B4DC",
+          "#E9E1F4",
+          "#F2ECF9",
+          "#FBF8FF"
+        ]
+      },
+      "xp-ink-3": {
+        "role": "neutral",
+        "displayName": "Dusk Ink",
+        "canonical": "#5F5079",
+        "tonalRamp": [
+          "#1C1229",
+          "#3B2D52",
+          "#5F5079",
+          "#8F7BB5",
+          "#C4B4DC",
+          "#E9E1F4",
+          "#F2ECF9",
+          "#FBF8FF"
+        ]
+      },
+      "xp-face": {
+        "role": "neutral",
+        "displayName": "Lilac Face",
+        "canonical": "#E9E1F4",
+        "tonalRamp": [
+          "#1C1229",
+          "#3B2D52",
+          "#5F5079",
+          "#8F7BB5",
+          "#C4B4DC",
+          "#E9E1F4",
+          "#F2ECF9",
+          "#FBF8FF"
+        ]
+      },
+      "xp-paper": {
+        "role": "neutral",
+        "displayName": "Page Paper",
+        "canonical": "#FBF8FF",
+        "tonalRamp": [
+          "#1C1229",
+          "#3B2D52",
+          "#5F5079",
+          "#8F7BB5",
+          "#C4B4DC",
+          "#E9E1F4",
+          "#F2ECF9",
+          "#FBF8FF"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "Window White",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#1C1229",
+          "#3B2D52",
+          "#5F5079",
+          "#8F7BB5",
+          "#C4B4DC",
+          "#E9E1F4",
+          "#F2ECF9",
+          "#FBF8FF"
+        ]
+      },
+      "xp-edge": {
+        "role": "neutral",
+        "displayName": "Soft Edge",
+        "canonical": "#C4B4DC",
+        "tonalRamp": [
+          "#1C1229",
+          "#3B2D52",
+          "#5F5079",
+          "#8F7BB5",
+          "#C4B4DC",
+          "#E9E1F4",
+          "#F2ECF9",
+          "#FBF8FF"
+        ]
+      },
+      "xp-edge-2": {
+        "role": "neutral",
+        "displayName": "Strong Edge",
+        "canonical": "#8F7BB5",
+        "tonalRamp": [
+          "#1C1229",
+          "#3B2D52",
+          "#5F5079",
+          "#8F7BB5",
+          "#C4B4DC",
+          "#E9E1F4",
+          "#F2ECF9",
+          "#FBF8FF"
+        ]
+      },
+      "xp-sel": {
+        "role": "primary",
+        "displayName": "Selection Violet",
+        "canonical": "#5B2CCB",
+        "tonalRamp": [
+          "#0D002C",
+          "#280068",
+          "#4602AB",
+          "#6337D6",
+          "#8161FB",
+          "#A193FF",
+          "#C5C1FF",
+          "#EDECFF"
+        ]
+      },
+      "aubergine-deep": {
+        "role": "primary",
+        "displayName": "Deep Aubergine",
+        "canonical": "#2B1752",
+        "tonalRamp": [
+          "#0F0128",
+          "#2A1650",
+          "#473277",
+          "#66529D",
+          "#8774C0",
+          "#A898E0",
+          "#CCBFFA",
+          "#EFEBFF"
+        ]
+      },
+      "bg": {
+        "role": "neutral",
+        "displayName": "Night Aubergine",
+        "canonical": "#170F22",
+        "tonalRamp": [
+          "#0E0717",
+          "#292037",
+          "#473C58",
+          "#675A7A",
+          "#887B9C",
+          "#AA9FBD",
+          "#CDC4DD",
+          "#F1ECFA"
+        ]
+      },
+      "starlight": {
+        "role": "neutral",
+        "displayName": "Starlight",
+        "canonical": "#EDE4FF",
+        "tonalRamp": [
+          "#0F061B",
+          "#2A1E3D",
+          "#48395F",
+          "#685882",
+          "#8979A4",
+          "#AB9DC5",
+          "#CEC3E4",
+          "#F1EBFD"
+        ]
+      },
+      "mint": {
+        "role": "secondary",
+        "displayName": "Copilot Mint",
+        "canonical": "#7DF0C6",
+        "tonalRamp": [
+          "#000F09",
+          "#002D20",
+          "#004F3A",
+          "#007356",
+          "#009973",
+          "#00C292",
+          "#58E6B7",
+          "#BFFFE5"
+        ]
+      },
+      "on-mint": {
+        "role": "secondary",
+        "displayName": "Mint Ink",
+        "canonical": "#06281C",
+        "tonalRamp": [
+          "#000F08",
+          "#092C20",
+          "#244B3B",
+          "#426B5A",
+          "#648D7B",
+          "#8AAF9E",
+          "#B3D1C3",
+          "#E3F3EB"
+        ]
+      },
+      "mint-edge": {
+        "role": "secondary",
+        "displayName": "Mint Rim",
+        "canonical": "#1E9E6E",
+        "tonalRamp": [
+          "#000F07",
+          "#002D1C",
+          "#004F34",
+          "#00744E",
+          "#119A6A",
+          "#56BC8E",
+          "#90DDB6",
+          "#D2F9E4"
+        ]
+      },
+      "tick-green": {
+        "role": "secondary",
+        "displayName": "Tick Green",
+        "canonical": "#13925F",
+        "tonalRamp": [
+          "#000F06",
+          "#002E1A",
+          "#004F31",
+          "#007449",
+          "#249966",
+          "#5DBB8B",
+          "#94DCB4",
+          "#D4F9E3"
+        ]
+      },
+      "lilac": {
+        "role": "tertiary",
+        "displayName": "Claude Lilac",
+        "canonical": "#C3A2FF",
+        "tonalRamp": [
+          "#110027",
+          "#32005D",
+          "#512188",
+          "#7143B0",
+          "#9267D4",
+          "#B38EF3",
+          "#D2BCFF",
+          "#F1EBFF"
+        ]
+      },
+      "on-lilac": {
+        "role": "tertiary",
+        "displayName": "Lilac Ink",
+        "canonical": "#1B0B33",
+        "tonalRamp": [
+          "#0F0322",
+          "#2B1948",
+          "#48356D",
+          "#685491",
+          "#8976B4",
+          "#AB9AD4",
+          "#CEC0F1",
+          "#F0EBFF"
+        ]
+      },
+      "hl": {
+        "role": "tertiary",
+        "displayName": "Marker Yellow",
+        "canonical": "#FFE066",
+        "tonalRamp": [
+          "#0F0B00",
+          "#2D2400",
+          "#4F4100",
+          "#736000",
+          "#9A8000",
+          "#C2A300",
+          "#ECC600",
+          "#FFEFB1"
+        ]
+      },
+      "tip-paper": {
+        "role": "tertiary",
+        "displayName": "Tip Paper",
+        "canonical": "#FFF7D1",
+        "tonalRamp": [
+          "#0F0B00",
+          "#2C2500",
+          "#4E4200",
+          "#706119",
+          "#918341",
+          "#B3A66B",
+          "#D4CA9B",
+          "#F4EFD6"
+        ]
+      },
+      "tip-edge": {
+        "role": "tertiary",
+        "displayName": "Tip Edge",
+        "canonical": "#D7B53A",
+        "tonalRamp": [
+          "#100B00",
+          "#2E2400",
+          "#504000",
+          "#755F00",
+          "#9C7F00",
+          "#C5A100",
+          "#E5C764",
+          "#FDEEBD"
+        ]
+      },
+      "balloon-paper": {
+        "role": "tertiary",
+        "displayName": "Balloon Paper",
+        "canonical": "#FFF8D6",
+        "tonalRamp": [
+          "#0F0B00",
+          "#2C2500",
+          "#4D4200",
+          "#6E6125",
+          "#8F8349",
+          "#B1A672",
+          "#D3CAA0",
+          "#F4EFD9"
+        ]
+      },
+      "balloon-edge": {
+        "role": "tertiary",
+        "displayName": "Balloon Edge",
+        "canonical": "#C9A62A",
+        "tonalRamp": [
+          "#100B00",
+          "#2E2400",
+          "#514000",
+          "#765F00",
+          "#9D7F00",
+          "#C5A11B",
+          "#E3C76F",
+          "#FDEEC2"
+        ]
+      },
+      "pink": {
+        "role": "tertiary",
+        "displayName": "Close Pink",
+        "canonical": "#FF7EB3",
+        "tonalRamp": [
+          "#1D000C",
+          "#490027",
+          "#7A0045",
+          "#AF0765",
+          "#D54186",
+          "#F670A9",
+          "#FFADCB",
+          "#FFE7EF"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "shout": {
+        "displayName": "Shout",
+        "purpose": "The dialog's question in uppercase. 180 px is the ceiling: all lines share one size, stepping down 4 px to 100 px at least until the widest fits (112 px in 004, 140 px in 005). One *word* may be selected."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "One per tab page, balanced; its *emphasis* is drawn as violet selection."
+      },
+      "payoff": {
+        "displayName": "Payoff",
+        "purpose": "The compare tab's closing headline."
+      },
+      "tease": {
+        "displayName": "Tease",
+        "purpose": "Under the shout in Plum Ink, balanced, carrying the ==highlighter== and ending in the progress bar."
+      },
+      "balloon": {
+        "displayName": "Balloon question",
+        "purpose": "The \"Wait, but…\" question in the yellow balloon."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "The what's-new summary, in Plum Ink."
+      },
+      "step": {
+        "displayName": "Step",
+        "purpose": "Checklist steps in Aubergine Ink, each opening with a bold Selection Violet number."
+      },
+      "note": {
+        "displayName": "Tip",
+        "purpose": "The yellow setup tip."
+      },
+      "takeaway": {
+        "displayName": "Takeaway",
+        "purpose": "The compare tab's closing line in Plum Ink; its first sentence is bold."
+      },
+      "prompt": {
+        "displayName": "Prompt",
+        "purpose": "DM Mono, only on the prompt.txt sheet, typed out in full; fallback ui-monospace, monospace."
+      },
+      "title-bar": {
+        "displayName": "Title bar",
+        "purpose": "White, embossed; 28 px in the dialog and 26 px in prompt.txt; steps down 2 px at a time (22 px at least) when too long."
+      },
+      "start": {
+        "displayName": "Start",
+        "purpose": "The start button label in Instrument Sans Bold Italic (self-hosted latin-subset woff2), white, embossed."
+      },
+      "button": {
+        "displayName": "Push button",
+        "purpose": "Yes and No in the dialog."
+      },
+      "taskbar": {
+        "displayName": "Taskbar",
+        "purpose": "The Agent Field Notes task; the No. NNN tray uses 28 px."
+      },
+      "list-row": {
+        "displayName": "List row",
+        "purpose": "Row names at 400 and values at 700; long names shrink to 76% at most, equally in both windows."
+      },
+      "list-head": {
+        "displayName": "List head",
+        "purpose": "The product name on the mint or lilac head."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Tabs and chips."
+      },
+      "status": {
+        "displayName": "Status",
+        "purpose": "Status-bar sources, never under 20 px (a long pair wraps to two rows); the dialog footnote and the prompt.txt menu bar also sit at 22 px."
+      }
+    },
+    "shadows": [
+      {
+        "name": "window-drop",
+        "value": "0 28px 70px rgba(6,2,14,.62), inset 0 0 0 1px rgba(30,8,72,.55)",
+        "purpose": "The window and the dialog over the wallpaper."
+      },
+      {
+        "name": "editor-drop",
+        "value": "0 12px 28px rgba(43,23,82,.28)",
+        "purpose": "prompt.txt, a window inside the window."
+      },
+      {
+        "name": "balloon-drop",
+        "value": "0 10px 24px rgba(43,23,82,.2)",
+        "purpose": "The balloon tip."
+      },
+      {
+        "name": "list-drop",
+        "value": "0 8px 18px rgba(43,23,82,.16)",
+        "purpose": "The two list windows."
+      },
+      {
+        "name": "flow-tile",
+        "value": "inset 0 0 0 2px rgba(43,23,82,.22), 0 4px 10px rgba(43,23,82,.22)",
+        "purpose": "Violet-gloss icon tiles in the flow."
+      },
+      {
+        "name": "icon-tile",
+        "value": "inset 0 0 0 1.5px rgba(6,40,28,.35), 0 1px 2px rgba(30,8,72,.5)",
+        "purpose": "Mint icon tiles in title bars."
+      },
+      {
+        "name": "bevel-line",
+        "value": "inset 0 2px 0 rgba(255,255,255,.42)",
+        "purpose": "The lit top edge of title bars."
+      },
+      {
+        "name": "caption-button",
+        "value": "inset 0 2px 0 rgba(255,255,255,.4), 0 1px 2px rgba(30,8,72,.45)",
+        "purpose": "Minimize, maximize and close buttons."
+      },
+      {
+        "name": "start-button",
+        "value": "4px 0 10px rgba(18,6,40,.5), inset 0 2px 0 rgba(255,255,255,.5), inset -3px 0 5px rgba(4,52,34,.3)",
+        "purpose": "The start pill's cast shadow, bevel line and right-end shading."
+      },
+      {
+        "name": "task-sunken",
+        "value": "inset 1px 2px 4px rgba(10,2,30,.65), 0 1px 0 rgba(255,255,255,.22)",
+        "purpose": "The pressed-in task button."
+      },
+      {
+        "name": "tray-bevel",
+        "value": "inset 2px 0 0 rgba(255,255,255,.35)",
+        "purpose": "The tray's lit edge beside its #3B158A divider."
+      },
+      {
+        "name": "progress-trough",
+        "value": "inset 1px 2px 2px rgba(28,18,41,.22)",
+        "purpose": "The sunken trough of the progress bar."
+      },
+      {
+        "name": "default-ring",
+        "value": "inset 0 0 0 3px #B794FF",
+        "purpose": "The default push button (Yes)."
+      },
+      {
+        "name": "caret",
+        "value": "4px 0 0 0 #5B2CCB",
+        "purpose": "The steady typing caret, drawn on the last typed character of the prompt; a mark, not a depth device."
+      },
+      {
+        "name": "emboss-title",
+        "value": "text-shadow: 1px 2px 0 rgba(30,8,72,.7)",
+        "purpose": "White title-bar lettering (1px 1px 0 in prompt.txt)."
+      },
+      {
+        "name": "emboss-start",
+        "value": "text-shadow: 2px 2px 2px rgba(3,40,26,.75)",
+        "purpose": "The start label."
+      },
+      {
+        "name": "emboss-tray",
+        "value": "text-shadow: 1px 1px 1px rgba(30,8,72,.65)",
+        "purpose": "The No. NNN tray."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "1 - (1 - x)^3, about cubic-bezier(.33, 1, .68, 1)",
+        "purpose": "Default: rises, slides, the prompt window's growth and the zoom outline into the window."
+      },
+      {
+        "name": "ease-back",
+        "value": "1 + 2.70158(x - 1)^3 + 1.70158(x - 1)^2, about cubic-bezier(.34, 1.56, .64, 1)",
+        "purpose": "Pops (chips, balloon, signs, checkboxes, the icon spin-in) and settle-backs after a bump."
+      },
+      {
+        "name": "ease-inout",
+        "value": "cubic in-out, about cubic-bezier(.65, 0, .35, 1)",
+        "purpose": "Highlighter sweeps, check strokes, the flow wire, strike lines, the Yes pulse."
+      },
+      {
+        "name": "ease-in",
+        "value": "x^3, about cubic-bezier(.32, 0, .67, 0)",
+        "purpose": "The zoom outline shrinking back into the dialog at the loop's end."
+      },
+      {
+        "name": "tab-swap",
+        "value": "0ms",
+        "purpose": "The page and the active tab change in the same frame."
+      },
+      {
+        "name": "zoom-outline",
+        "value": "480ms",
+        "purpose": "A 4 px #EDE4FF outline (18/8 px corners) carries the closed dialog's bounds to the window's (ease-out) and back at the loop's end (ease-in)."
+      },
+      {
+        "name": "shout-beat",
+        "value": "240ms stagger from 520ms; 120ms up to 110%, 260ms back",
+        "purpose": "Each shout line lands on a beat."
+      },
+      {
+        "name": "icon-kick",
+        "value": "180ms to 120% and -16deg, 340ms back",
+        "purpose": "The question icon kicks after the shout."
+      },
+      {
+        "name": "progress-beat",
+        "value": "360ms per state, two rounds",
+        "purpose": "The progress bar fills block by block (empty blocks at 20% opacity): the \"wait for it\" beat."
+      },
+      {
+        "name": "yes-pulse",
+        "value": "180ms to 108%, 280ms back",
+        "purpose": "Yes pulses before the dialog closes: the answer is the reader's."
+      },
+      {
+        "name": "loop-rebuild",
+        "value": "lines from 132% (320ms, 160ms apart); tease rises 22px (360ms); highlighter 440ms; icon spins in from 0 and -40deg (400ms)",
+        "purpose": "The last frames rebuild the dialog so the loop flows into frame 0."
+      },
+      {
+        "name": "pop",
+        "value": "380-420ms from 60%",
+        "purpose": "Chips (260ms apart), the balloon from its tail, = and ≠ signs."
+      },
+      {
+        "name": "rise",
+        "value": "300-460ms, 10-30px",
+        "purpose": "Steps (30px, 400ms, 640ms apart), list rows (10px, 300ms, 220ms apart), the tip, the payoff headline and the takeaway."
+      },
+      {
+        "name": "slide",
+        "value": "420-460ms, 50-60px",
+        "purpose": "Flow nodes and list windows enter from opposite sides."
+      },
+      {
+        "name": "tick",
+        "value": "box 300ms from 0%; check stroke 320ms",
+        "purpose": "Each checkbox pops, then its check draws itself."
+      },
+      {
+        "name": "sweep",
+        "value": "700ms on the compare tab, 440ms on the loop rebuild",
+        "purpose": "The highlighter band grows left to right."
+      },
+      {
+        "name": "edge-bump",
+        "value": "220ms to 122%, 320ms back",
+        "purpose": "Edge pills bump once the rows are in."
+      },
+      {
+        "name": "typing",
+        "value": "max(80, characters / 2) characters per second",
+        "purpose": "The prompt types itself in 2 s at most, trailed by a steady caret (no blink: blinks cost frames)."
+      },
+      {
+        "name": "reading-pace",
+        "value": "22 characters/s after a 1 s lead, capped at 12.5 s; at least 3 s after the last element",
+        "purpose": "How long each scene holds; labels count at 35%."
+      },
+      {
+        "name": "capture",
+        "value": "12.5 fps",
+        "purpose": "Frames are captured at fixed instants and identical frames merge, so holds cost nothing."
+      }
+    ],
+    "gradients": [
+      {
+        "name": "xp-title",
+        "value": "linear-gradient(180deg,#C2A2FF 0%,#8C5DF6 7%,#7140E6 22%,#6433D8 52%,#5A2BCB 86%,#6A3BDA 100%)",
+        "purpose": "Title bars."
+      },
+      {
+        "name": "xp-frame",
+        "value": "linear-gradient(180deg,#7C4BEE,#5B2CCB 120px,#4E22B5)",
+        "purpose": "Window, dialog and prompt.txt bezels."
+      },
+      {
+        "name": "xp-button",
+        "value": "linear-gradient(180deg,#FFFFFF 0%,#F5F0FB 62%,#E3D9F0 100%)",
+        "purpose": "Push buttons."
+      },
+      {
+        "name": "xp-mint",
+        "value": "linear-gradient(180deg,#C8FBE8 0%,#7DF0C6 36%,#52D9AF 100%)",
+        "purpose": "Mint chips, the Copilot list head, edge pills, title-bar icon tiles."
+      },
+      {
+        "name": "xp-lilac",
+        "value": "linear-gradient(180deg,#ECE0FF 0%,#C3A2FF 36%,#AB88F3 100%)",
+        "purpose": "The Claude list head; flow icon tiles."
+      },
+      {
+        "name": "taskbar",
+        "value": "linear-gradient(180deg,#9D74F8 0%,#6E3DE2 7%,#5D2ECF 34%,#5629C4 80%,#4A21AE 100%)",
+        "purpose": "The taskbar."
+      },
+      {
+        "name": "start",
+        "value": "linear-gradient(180deg,#B9F9E1 0%,#4ED3A6 10%,#1FA373 44%,#178A60 84%,#21A273 100%)",
+        "purpose": "The start button."
+      },
+      {
+        "name": "task",
+        "value": "linear-gradient(180deg,#3B158A,#4A1DA8)",
+        "purpose": "The sunken task button."
+      },
+      {
+        "name": "tray",
+        "value": "linear-gradient(180deg,#C8ACFF 0%,#9B73F6 8%,#855AEC 52%,#7B4FE2 100%)",
+        "purpose": "The tray."
+      },
+      {
+        "name": "caption",
+        "value": "linear-gradient(180deg,#B794FF,#7B4AEB 55%,#6233D6)",
+        "purpose": "Minimize and maximize buttons."
+      },
+      {
+        "name": "caption-close",
+        "value": "linear-gradient(180deg,#FFC4DC,#FF7EB3 45%,#E3508B)",
+        "purpose": "The close button."
+      },
+      {
+        "name": "tab-inactive",
+        "value": "linear-gradient(180deg,#FFFFFF,#ECE5F5)",
+        "purpose": "Inactive tabs."
+      },
+      {
+        "name": "progress-block",
+        "value": "linear-gradient(180deg,#C8FBE8,#4ED3A6 50%,#1FA373)",
+        "purpose": "Progress bar blocks."
+      },
+      {
+        "name": "question-icon",
+        "value": "SVG linear gradient #CDB4FF 0, #7A4AEB .55, #5326C0 1; white 4px rim",
+        "purpose": "The dialog's question icon."
+      },
+      {
+        "name": "wallpaper",
+        "value": "radial-gradient(1300px 560px at 50% 96%,rgba(150,90,255,.5),transparent 70%),linear-gradient(180deg,#0D0716 0%,#170F22 40%,#2B1752 100%)",
+        "purpose": "The night desktop."
+      },
+      {
+        "name": "hill",
+        "value": "SVG linear gradient #A6F6DA 0, #4ED3A6 .32, #1B7A5C .78, #11463A 1, over a #3B2272 ridge",
+        "purpose": "The mint hill above the taskbar."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Window",
+      "kind": "custom",
+      "refersTo": "title-bar",
+      "description": "Scenes 2-5: one window titled with the edition; the tabs are the steps and the status bar carries both sources. Shown at half scale.",
+      "html": "<div class='ds-w'><div class='ds-w-bar'><span class='ds-w-ic'><svg viewBox='0 0 24 24'><path d='M5 2.5h14v19l-2.33-1.6-2.34 1.6L12 19.9l-2.33 1.6-2.34-1.6L5 21.5z' fill='none' stroke='currentColor' stroke-width='2' stroke-linejoin='round'/><path d='M8.5 8h7M8.5 12h7M8.5 16h4' stroke='currentColor' stroke-width='2' stroke-linecap='round'/></svg></span><b class='ds-w-title'>The Second Opinion Test</b><span class='ds-w-cap'><i class='ds-w-min'></i><i class='ds-w-max'></i><i class='ds-w-close'></i></span></div><div class='ds-w-client'><div class='ds-w-tabs'><span class='ds-w-tab ds-w-on'>What’s new</span><span class='ds-w-tab'>Set up</span><span class='ds-w-tab'>Try it</span><span class='ds-w-tab'>Compare</span></div><div class='ds-w-page'><h2 class='ds-w-h'>Two new picks from <em>Microsoft.</em></h2></div></div><div class='ds-w-sbar'><span class='ds-w-cell'><span class='ds-w-k'>Sources</span>GitHub Changelog · Nov 17, 2026</span><span class='ds-w-cell'>Claude Code docs</span></div></div>",
+      "css": ".ds-w{zoom:.5;box-sizing:border-box;width:1032px;display:flex;flex-direction:column;padding:0 6px 6px;border-radius:18px 18px 8px 8px;background:var(--xp-frame,linear-gradient(180deg,#7C4BEE,#5B2CCB 120px,#4E22B5));box-shadow:0 28px 70px rgba(6,2,14,.62),inset 0 0 0 1px rgba(30,8,72,.55);font-family:'Instrument Sans',system-ui,sans-serif;color:var(--xp-ink,#1C1229)} .ds-w-bar{height:72px;display:flex;align-items:center;gap:14px;margin:0 -6px;padding:0 12px 0 16px;border-radius:18px 18px 0 0;background:var(--xp-title,linear-gradient(180deg,#C2A2FF 0%,#8C5DF6 7%,#7140E6 22%,#6433D8 52%,#5A2BCB 86%,#6A3BDA 100%));box-shadow:inset 0 2px 0 rgba(255,255,255,.42)} .ds-w-ic{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:10px;background:var(--xp-mint,linear-gradient(180deg,#C8FBE8 0%,#7DF0C6 36%,#52D9AF 100%));color:#06281C;box-shadow:inset 0 0 0 1.5px rgba(6,40,28,.35),0 1px 2px rgba(30,8,72,.5)} .ds-w-ic svg{width:28px;height:28px} .ds-w-title{flex:1;font-size:32px;font-weight:700;letter-spacing:-.01em;color:#fff;text-shadow:1px 2px 0 rgba(30,8,72,.7);white-space:nowrap} .ds-w-cap{display:flex;gap:6px} .ds-w-cap i{position:relative;box-sizing:border-box;width:50px;height:50px;border-radius:9px;border:2.5px solid #fff;background:linear-gradient(180deg,#B794FF,#7B4AEB 55%,#6233D6);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 1px 2px rgba(30,8,72,.45)} .ds-w-cap i::before,.ds-w-cap i::after{content:'';position:absolute;box-sizing:border-box;background:#fff;border-radius:1px} .ds-w-min::before{left:11px;bottom:10px;width:17px;height:6px} .ds-w-max::before{left:10px;top:9px;width:25px;height:24px;background:none!important;border:3px solid #fff;border-top-width:7px} .ds-w-cap .ds-w-close{background:linear-gradient(180deg,#FFC4DC,#FF7EB3 45%,#E3508B)} .ds-w-close::before,.ds-w-close::after{left:50%;top:50%;width:28px;height:6px;margin:-3px 0 0 -14px;transform:rotate(45deg)} .ds-w-close::after{transform:rotate(-45deg)} .ds-w-client{display:flex;flex-direction:column;padding:16px 18px 14px;background:var(--xp-face,#E9E1F4)} .ds-w-tabs{height:58px;display:flex;align-items:flex-end;gap:5px;padding-left:2px;position:relative;z-index:1} .ds-w-tab{box-sizing:border-box;height:50px;padding:0 26px;display:flex;align-items:center;border:2px solid var(--xp-edge,#C4B4DC);border-bottom:none;border-radius:10px 10px 0 0;background:linear-gradient(180deg,#FFFFFF,#ECE5F5);font-size:25px;font-weight:600;color:var(--xp-ink-3,#5F5079);white-space:nowrap} .ds-w-tab.ds-w-on{height:60px;margin-bottom:-2px;background:var(--xp-paper,#FBF8FF);color:var(--xp-ink,#1C1229);border-color:var(--xp-edge-2,#8F7BB5)} .ds-w-page{padding:72px 34px;background:var(--xp-paper,#FBF8FF);border:2px solid var(--xp-edge-2,#8F7BB5);border-radius:0 10px 10px 10px} .ds-w-h{margin:0;font-size:80px;font-weight:700;line-height:1.1;letter-spacing:-.035em;text-wrap:balance} .ds-w-h em{font-style:normal;color:#fff;padding:0 .07em;background:linear-gradient(var(--xp-sel,#5B2CCB),var(--xp-sel,#5B2CCB)) 0 83%/100% 82% no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone} .ds-w-sbar{box-sizing:border-box;height:52px;display:flex;gap:6px;padding:6px 8px;background:var(--xp-face,#E9E1F4);border-top:2px solid #fff;font-size:22px;font-weight:500;color:var(--xp-ink-2,#3B2D52)} .ds-w-cell{display:flex;align-items:center;gap:10px;padding:0 16px;border:1.5px solid #CDBFE1;border-radius:5px;background:#F2ECF9;white-space:nowrap} .ds-w-cell:first-child{flex:1} .ds-w-k{color:var(--xp-ink-3,#5F5079)}"
+    },
+    {
+      "name": "Question dialog",
+      "kind": "custom",
+      "refersTo": "dialog",
+      "description": "Scene 1 and frame 0: the topic in the title bar, the shout with one selected word, the tease with its highlighter and the filling progress bar, sources bottom left, Yes and No bottom right. The shout is fitted per edition (140 px here). Shown at half scale.",
+      "html": "<div class='ds-d'><div class='ds-d-bar'><span class='ds-d-ic'><svg viewBox='0 0 24 24'><path d='M5 2.5h14v19l-2.33-1.6-2.34 1.6L12 19.9l-2.33 1.6-2.34-1.6L5 21.5z' fill='none' stroke='currentColor' stroke-width='2' stroke-linejoin='round'/><path d='M8.5 8h7M8.5 12h7M8.5 16h4' stroke='currentColor' stroke-width='2' stroke-linecap='round'/></svg></span><b class='ds-d-title'>GitHub Copilot app · model picker</b><span class='ds-d-cap'><i class='ds-d-min'></i><i class='ds-d-max'></i><i class='ds-d-close'></i></span></div><div class='ds-d-body'><svg class='ds-d-q' viewBox='0 0 96 96'><defs><linearGradient id='ds-d-qg' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#CDB4FF'/><stop offset='.55' stop-color='#7A4AEB'/><stop offset='1' stop-color='#5326C0'/></linearGradient></defs><circle cx='48' cy='48' r='44' fill='url(#ds-d-qg)' stroke='#fff' stroke-width='4'/><ellipse cx='48' cy='27' rx='27' ry='13' fill='#fff' opacity='.22'/><path d='M35 38c0-8 6-13.5 13.5-13.5S62 29.5 62 37c0 6-4 8.6-8 11.2-3 2-4.5 3.6-4.5 7.6V59' fill='none' stroke='#fff' stroke-width='8.5' stroke-linecap='round' stroke-linejoin='round'/><circle cx='49.5' cy='72' r='5.8' fill='#fff'/></svg><h2 class='ds-d-shout'><span>Is Claude</span><span>still your</span><span><em>only</em> pick?</span></h2><p class='ds-d-tease'>The Copilot app just got <mark>Microsoft’s MAI Code 2</mark><span class='ds-d-prog'><i></i><i></i><i></i></span></p><div class='ds-d-foot'><p class='ds-d-src'><b>Sources</b> GitHub Changelog · Nov 17, 2026<br>Claude Code docs</p><div class='ds-d-btns'><span class='ds-d-btn ds-d-def'>Yes</span><span class='ds-d-btn'>No</span></div></div></div></div>",
+      "css": ".ds-d{zoom:.5;box-sizing:border-box;width:1000px;display:flex;flex-direction:column;padding:0 6px 6px;border-radius:18px 18px 8px 8px;background:var(--xp-frame,linear-gradient(180deg,#7C4BEE,#5B2CCB 120px,#4E22B5));box-shadow:0 28px 70px rgba(6,2,14,.62),inset 0 0 0 1px rgba(30,8,72,.55);font-family:'Instrument Sans',system-ui,sans-serif;color:var(--xp-ink,#1C1229)} .ds-d-bar{height:72px;display:flex;align-items:center;gap:14px;margin:0 -6px;padding:0 12px 0 16px;border-radius:18px 18px 0 0;background:var(--xp-title,linear-gradient(180deg,#C2A2FF 0%,#8C5DF6 7%,#7140E6 22%,#6433D8 52%,#5A2BCB 86%,#6A3BDA 100%));box-shadow:inset 0 2px 0 rgba(255,255,255,.42)} .ds-d-ic{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:10px;background:var(--xp-mint,linear-gradient(180deg,#C8FBE8 0%,#7DF0C6 36%,#52D9AF 100%));color:#06281C;box-shadow:inset 0 0 0 1.5px rgba(6,40,28,.35),0 1px 2px rgba(30,8,72,.5)} .ds-d-ic svg{width:28px;height:28px} .ds-d-title{flex:1;font-size:28px;font-weight:700;letter-spacing:-.01em;color:#fff;text-shadow:1px 2px 0 rgba(30,8,72,.7);white-space:nowrap} .ds-d-cap{display:flex;gap:6px} .ds-d-cap i{position:relative;box-sizing:border-box;width:50px;height:50px;border-radius:9px;border:2.5px solid #fff;background:linear-gradient(180deg,#B794FF,#7B4AEB 55%,#6233D6);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 1px 2px rgba(30,8,72,.45)} .ds-d-cap i::before,.ds-d-cap i::after{content:'';position:absolute;box-sizing:border-box;background:#fff;border-radius:1px} .ds-d-min::before{left:11px;bottom:10px;width:17px;height:6px} .ds-d-max::before{left:10px;top:9px;width:25px;height:24px;background:none!important;border:3px solid #fff;border-top-width:7px} .ds-d-cap .ds-d-close{background:linear-gradient(180deg,#FFC4DC,#FF7EB3 45%,#E3508B)} .ds-d-close::before,.ds-d-close::after{left:50%;top:50%;width:28px;height:6px;margin:-3px 0 0 -14px;transform:rotate(45deg)} .ds-d-close::after{transform:rotate(-45deg)} .ds-d-body{display:grid;grid-template-columns:96px minmax(0,1fr);column-gap:30px;padding:40px 40px 32px;background:var(--xp-face,#E9E1F4)} .ds-d-q{width:96px;height:96px;margin-top:12px} .ds-d-shout{margin:0;font-size:140px;font-weight:700;line-height:.94;letter-spacing:-.04em;text-transform:uppercase} .ds-d-shout span{display:block;white-space:nowrap} .ds-d-shout em{font-style:normal;color:#fff;padding:0 .07em;background:linear-gradient(var(--xp-sel,#5B2CCB),var(--xp-sel,#5B2CCB)) 0 56%/100% 73% no-repeat} .ds-d-tease{grid-column:2;margin:42px 0 0;font-size:54px;font-weight:600;line-height:1.16;letter-spacing:-.025em;color:var(--xp-ink-2,#3B2D52);text-wrap:balance} .ds-d-tease mark{color:inherit;padding:0 .05em;background:linear-gradient(180deg,transparent 54%,rgba(255,224,102,.95) 54%,rgba(255,224,102,.95) 94%,transparent 94%) no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone} .ds-d-prog{box-sizing:border-box;display:inline-flex;align-items:center;gap:5px;height:36px;margin-left:16px;padding:5px;vertical-align:.06em;border:2px solid var(--xp-edge-2,#8F7BB5);border-radius:8px;background:#fff;box-shadow:inset 1px 2px 2px rgba(28,18,41,.22)} .ds-d-prog i{width:34px;height:22px;border-radius:3px;background:linear-gradient(180deg,#C8FBE8,#4ED3A6 50%,#1FA373)} .ds-d-prog i:nth-child(2){animation:ds-d-b2 1.08s step-end 2 forwards} .ds-d-prog i:nth-child(3){animation:ds-d-b3 1.08s step-end 2 forwards} @keyframes ds-d-b2{0%{opacity:.2}33.3%{opacity:1}100%{opacity:1}} @keyframes ds-d-b3{0%{opacity:.2}66.6%{opacity:1}100%{opacity:1}} .ds-d-foot{grid-column:1/-1;display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-top:44px} .ds-d-src{margin:0;font-size:22px;line-height:1.4;color:var(--xp-ink-3,#5F5079)} .ds-d-src b{color:var(--xp-ink-2,#3B2D52);font-weight:600} .ds-d-btns{display:flex;gap:18px;flex:none} .ds-d-btn{box-sizing:border-box;width:176px;height:68px;display:grid;place-items:center;border-radius:10px;border:2px solid #2B1752;background:var(--xp-button,linear-gradient(180deg,#FFFFFF 0%,#F5F0FB 62%,#E3D9F0 100%));font-size:30px;font-weight:600;color:var(--xp-ink,#1C1229)} .ds-d-def{box-shadow:inset 0 0 0 3px #B794FF}"
+    },
+    {
+      "name": "Push buttons",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Yes (default, with the inner ring) and No. A GIF has no pointer, so there are no hover or focus states. Shown at half scale.",
+      "html": "<div class='ds-btns'><span class='ds-btn ds-btn-def'>Yes</span><span class='ds-btn'>No</span></div>",
+      "css": ".ds-btns{zoom:.5;display:inline-flex;gap:18px;padding:24px;background:var(--xp-face,#E9E1F4);font-family:'Instrument Sans',system-ui,sans-serif} .ds-btn{box-sizing:border-box;width:176px;height:68px;display:grid;place-items:center;border-radius:10px;border:2px solid #2B1752;background:var(--xp-button,linear-gradient(180deg,#FFFFFF 0%,#F5F0FB 62%,#E3D9F0 100%));font-size:30px;font-weight:600;color:var(--xp-ink,#1C1229)} .ds-btn-def{box-shadow:inset 0 0 0 3px #B794FF}"
+    },
+    {
+      "name": "Taskbar",
+      "kind": "nav",
+      "refersTo": "taskbar",
+      "description": "On every frame: the start button with the series' receipt icon (no Windows mark), the Agent Field Notes task and the No. NNN tray. Shown at half scale.",
+      "html": "<div class='ds-tk'><span class='ds-tk-start'><svg viewBox='0 0 24 24'><path d='M5 2.5h14v19l-2.33-1.6-2.34 1.6L12 19.9l-2.33 1.6-2.34-1.6L5 21.5z' fill='none' stroke='currentColor' stroke-width='2' stroke-linejoin='round'/><path d='M8.5 8h7M8.5 12h7M8.5 16h4' stroke='currentColor' stroke-width='2' stroke-linecap='round'/></svg>start</span><span class='ds-tk-task'><svg viewBox='0 0 24 24'><path d='M5 2.5h14v19l-2.33-1.6-2.34 1.6L12 19.9l-2.33 1.6-2.34-1.6L5 21.5z' fill='none' stroke='currentColor' stroke-width='2' stroke-linejoin='round'/><path d='M8.5 8h7M8.5 12h7M8.5 16h4' stroke='currentColor' stroke-width='2' stroke-linecap='round'/></svg>Agent Field Notes</span><span class='ds-tk-tray'><svg viewBox='0 0 24 24'><g fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round'><circle cx='12' cy='12' r='9.5'/><path d='M12 6.5V12l3.5 2.5'/></g></svg>No. 005</span></div>",
+      "css": ".ds-tk{zoom:.5;width:1080px;height:88px;display:flex;align-items:center;background:linear-gradient(180deg,#9D74F8 0%,#6E3DE2 7%,#5D2ECF 34%,#5629C4 80%,#4A21AE 100%);font-family:'Instrument Sans',system-ui,sans-serif;color:#fff} .ds-tk svg{flex:none} .ds-tk-start{align-self:stretch;display:flex;align-items:center;gap:14px;padding:0 46px 0 26px;border-radius:0 36px 36px 0;background:linear-gradient(180deg,#B9F9E1 0%,#4ED3A6 10%,#1FA373 44%,#178A60 84%,#21A273 100%);box-shadow:4px 0 10px rgba(18,6,40,.5),inset 0 2px 0 rgba(255,255,255,.5),inset -3px 0 5px rgba(4,52,34,.3);font-size:44px;font-weight:700;font-style:italic;letter-spacing:-.01em;text-shadow:2px 2px 2px rgba(3,40,26,.75)} .ds-tk-start svg{width:42px;height:42px;filter:drop-shadow(1px 2px 1px rgba(3,40,26,.6))} .ds-tk-task{margin-left:22px;height:60px;padding:0 26px;display:flex;align-items:center;gap:12px;border-radius:8px;background:linear-gradient(180deg,#3B158A,#4A1DA8);box-shadow:inset 1px 2px 4px rgba(10,2,30,.65),0 1px 0 rgba(255,255,255,.22);font-size:27px;font-weight:600;white-space:nowrap} .ds-tk-task svg{width:30px;height:30px;color:var(--mint,#7DF0C6)} .ds-tk-tray{margin-left:auto;align-self:stretch;display:flex;align-items:center;gap:12px;padding:0 32px;background:linear-gradient(180deg,#C8ACFF 0%,#9B73F6 8%,#855AEC 52%,#7B4FE2 100%);border-left:2px solid #3B158A;box-shadow:inset 2px 0 0 rgba(255,255,255,.35);font-size:28px;font-weight:600;text-shadow:1px 1px 1px rgba(30,8,72,.65);white-space:nowrap} .ds-tk-tray svg{width:30px;height:30px}"
+    },
+    {
+      "name": "Chips",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Scene 2: the first chip is the mint status chip, then the date and who can use it. They pop in one by one. Shown at half scale.",
+      "html": "<div class='ds-chips'><span class='ds-chip ds-chip-mint'><span class='ds-chip-dot'></span>In the model picker</span><span class='ds-chip'>Nov 17, 2026</span><span class='ds-chip'>Annual plans only</span></div>",
+      "css": ".ds-chips{zoom:.5;display:inline-flex;flex-wrap:wrap;gap:14px;padding:24px;background:var(--xp-paper,#FBF8FF);font-family:'Instrument Sans',system-ui,sans-serif} .ds-chip{box-sizing:border-box;display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 20px;border-radius:6px;border:2px solid var(--xp-edge,#C4B4DC);background:#fff;font-size:25px;font-weight:600;color:var(--xp-ink,#1C1229);white-space:nowrap;animation:ds-chip-pop .38s cubic-bezier(.34,1.56,.64,1) both} .ds-chip:nth-child(2){animation-delay:.26s} .ds-chip:nth-child(3){animation-delay:.52s} .ds-chip-mint{background:var(--xp-mint,linear-gradient(180deg,#C8FBE8 0%,#7DF0C6 36%,#52D9AF 100%));border-color:#1E9E6E;color:#06281C} .ds-chip-dot{width:14px;height:14px;border-radius:50%;background:#0F6E4B} @keyframes ds-chip-pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}"
+    },
+    {
+      "name": "Checklist and tip",
+      "kind": "custom",
+      "refersTo": "tip",
+      "description": "Scene 3: checkboxes tick as each step lands; the yellow tip with the drawn info icon comes last. Shown at half scale.",
+      "html": "<div class='ds-ck'><div class='ds-ck-step'><svg class='ds-ck-tick' viewBox='0 0 48 48'><rect x='3' y='3' width='42' height='42' rx='7'/><path pathLength='1' d='M13 24.5l7 7L35 16.5'/></svg><p><b>1.</b> Pick MAI Code 2 Flash in the model picker and run the prompt.</p></div><div class='ds-ck-step'><svg class='ds-ck-tick' viewBox='0 0 48 48'><rect x='3' y='3' width='42' height='42' rx='7'/><path pathLength='1' d='M13 24.5l7 7L35 16.5'/></svg><p><b>2.</b> Rerun it on MAI Code 2.</p></div><div class='ds-ck-tip'><svg viewBox='0 0 44 44'><circle cx='22' cy='22' r='20' fill='#5B2CCB' stroke='#fff' stroke-width='2.5'/><rect x='19' y='18.5' width='6' height='15' rx='2' fill='#fff'/><circle cx='22' cy='12.5' r='3.4' fill='#fff'/></svg><span>Use a test repo. The prompt only reads code.</span></div></div>",
+      "css": ".ds-ck{zoom:.5;width:912px;padding:24px 36px;background:var(--xp-paper,#FBF8FF);font-family:'Instrument Sans',system-ui,sans-serif;color:var(--xp-ink,#1C1229)} .ds-ck-step{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:24px;align-items:start;padding:24px 4px} .ds-ck-step+.ds-ck-step{border-top:3px groove #F3EEF9} .ds-ck-step p{margin:0;font-size:32px;font-weight:500;line-height:1.32} .ds-ck-step b{font-weight:700;color:var(--xp-sel,#5B2CCB)} .ds-ck-tick{width:48px;height:48px;margin-top:-2px} .ds-ck-tick rect{fill:#fff;stroke:var(--xp-edge-2,#8F7BB5);stroke-width:2.5} .ds-ck-tick path{fill:none;stroke:#13925F;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:ds-ck-draw .32s .42s cubic-bezier(.65,0,.35,1) forwards} .ds-ck-step:nth-child(2) .ds-ck-tick path{animation-delay:1.06s} .ds-ck-tip{display:flex;align-items:center;gap:18px;margin-top:28px;padding:18px 24px;border:2px solid #D7B53A;border-radius:12px;background:#FFF7D1;font-size:30px;font-weight:500;line-height:1.3} .ds-ck-tip svg{width:44px;height:44px;flex:none} @keyframes ds-ck-draw{to{stroke-dashoffset:0}}"
+    },
+    {
+      "name": "prompt.txt",
+      "kind": "custom",
+      "refersTo": "editor-sheet",
+      "description": "Scene 4: a window inside the window; the prompt types itself in DM Mono, trailed by a steady violet caret. Shown at half scale.",
+      "html": "<div class='ds-p'><div class='ds-p-top'><span class='ds-p-ic'><svg viewBox='0 0 24 24'><g fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/><path d='M14 2v6h6M8 13h8M8 17h5'/></g></svg></span><span class='ds-p-name'>prompt.txt</span><span class='ds-p-chip'>Model picker</span><span class='ds-p-cap'><i class='ds-p-min'></i><i class='ds-p-max'></i><i class='ds-p-close'></i></span></div><div class='ds-p-sheet'><div class='ds-p-menu'><span>File</span><span>Edit</span><span>Format</span><span>View</span><span>Help</span></div><div class='ds-p-text'><p>Find the function in this repo that parses or validates user input.</p><p>Read only: don't edit, run or commit anything<span class='ds-p-cur'>.</span></p></div></div></div>",
+      "css": ".ds-p{zoom:.5;box-sizing:border-box;width:912px;padding:0 5px 5px;border-radius:14px 14px 8px 8px;background:var(--xp-frame,linear-gradient(180deg,#7C4BEE,#5B2CCB 120px,#4E22B5));box-shadow:0 12px 28px rgba(43,23,82,.28);font-family:'Instrument Sans',system-ui,sans-serif} .ds-p-top{height:58px;display:flex;align-items:center;gap:12px;margin:0 -5px;padding:0 10px 0 14px;border-radius:14px 14px 0 0;background:var(--xp-title,linear-gradient(180deg,#C2A2FF 0%,#8C5DF6 7%,#7140E6 22%,#6433D8 52%,#5A2BCB 86%,#6A3BDA 100%));box-shadow:inset 0 2px 0 rgba(255,255,255,.42);color:#fff;font-size:26px;font-weight:700;text-shadow:1px 1px 0 rgba(30,8,72,.7)} .ds-p-ic{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:8px;background:var(--xp-mint,linear-gradient(180deg,#C8FBE8 0%,#7DF0C6 36%,#52D9AF 100%));color:#06281C;box-shadow:inset 0 0 0 1.5px rgba(6,40,28,.35),0 1px 2px rgba(30,8,72,.5)} .ds-p-ic svg{width:22px;height:22px} .ds-p-name{flex:1;white-space:nowrap} .ds-p-chip{box-sizing:border-box;height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:7px;border:2px solid #1E9E6E;background:var(--xp-mint,linear-gradient(180deg,#C8FBE8 0%,#7DF0C6 36%,#52D9AF 100%));color:#06281C;font-size:22px;font-weight:700;text-shadow:none} .ds-p-cap{display:flex;gap:6px} .ds-p-cap i{position:relative;box-sizing:border-box;width:40px;height:40px;border-radius:7px;border:2px solid #fff;background:linear-gradient(180deg,#B794FF,#7B4AEB 55%,#6233D6);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 1px 2px rgba(30,8,72,.45)} .ds-p-cap i::before,.ds-p-cap i::after{content:'';position:absolute;box-sizing:border-box;background:#fff;border-radius:1px} .ds-p-min::before{left:9px;bottom:8px;width:13px;height:5px} .ds-p-max::before{left:8px;top:7px;width:20px;height:19px;background:none!important;border:2.5px solid #fff;border-top-width:6px} .ds-p-cap .ds-p-close{background:linear-gradient(180deg,#FFC4DC,#FF7EB3 45%,#E3508B)} .ds-p-close::before,.ds-p-close::after{left:50%;top:50%;width:22px;height:5px;margin:-2.5px 0 0 -11px;transform:rotate(45deg)} .ds-p-close::after{transform:rotate(-45deg)} .ds-p-sheet{border-radius:0 0 4px 4px;background:#fff;overflow:hidden} .ds-p-menu{height:46px;display:flex;align-items:center;gap:28px;padding:0 18px;background:var(--xp-face,#E9E1F4);border-bottom:1.5px solid var(--xp-edge,#C4B4DC);font-size:22px;font-weight:500;color:var(--xp-ink-2,#3B2D52)} .ds-p-text{padding:24px 30px 30px;font-family:'DM Mono',ui-monospace,monospace;font-size:33px;line-height:1.42;letter-spacing:-.01em;font-variant-ligatures:none;color:var(--xp-ink,#1C1229)} .ds-p-text p{margin:0} .ds-p-text p+p{margin-top:22px} .ds-p-cur{box-shadow:4px 0 0 0 var(--xp-sel,#5B2CCB)}"
+    },
+    {
+      "name": "Balloon tip",
+      "kind": "custom",
+      "refersTo": "balloon",
+      "description": "Scene 5: the author's \"Wait, but…\" question in a yellow balloon that pops from its tail. Shown at half scale.",
+      "html": "<div class='ds-bl'><div class='ds-bl-head'><svg viewBox='0 0 44 44'><circle cx='22' cy='22' r='20' fill='#5B2CCB' stroke='#fff' stroke-width='2.5'/><rect x='19' y='18.5' width='6' height='15' rx='2' fill='#fff'/><circle cx='22' cy='12.5' r='3.4' fill='#fff'/></svg><b>Wait, but how does Claude Code do it?</b><i class='ds-bl-x'></i></div><span class='ds-bl-note'>Per both products’ docs · Nov 29, 2026</span></div>",
+      "css": ".ds-bl{zoom:.5;position:relative;box-sizing:border-box;width:912px;margin-bottom:30px;padding:20px 22px 24px 24px;border:2px solid #C9A62A;border-radius:18px;background:#FFF8D6;box-shadow:0 10px 24px rgba(43,23,82,.2);transform-origin:118px 100%;font-family:'Instrument Sans',system-ui,sans-serif;color:var(--xp-ink,#1C1229);animation:ds-bl-pop .42s cubic-bezier(.34,1.56,.64,1) both} .ds-bl::before,.ds-bl::after{content:'';position:absolute;left:96px;width:44px;height:30px;clip-path:polygon(0 0,100% 0,8% 100%)} .ds-bl::before{bottom:-30px;background:#C9A62A} .ds-bl::after{bottom:-26px;left:99px;width:38px;height:27px;background:#FFF8D6} .ds-bl-head{display:flex;align-items:flex-start;gap:16px} .ds-bl-head svg{width:44px;height:44px;flex:none;margin-top:4px} .ds-bl-head b{flex:1;font-size:46px;font-weight:700;line-height:1.12;letter-spacing:-.02em;text-wrap:balance} .ds-bl-x{position:relative;box-sizing:border-box;width:34px;height:34px;flex:none;margin:2px 0 0 10px;border:2px solid #B8A256;border-radius:6px} .ds-bl-x::before,.ds-bl-x::after{content:'';position:absolute;left:50%;top:50%;width:18px;height:3px;margin:-1.5px 0 0 -9px;background:var(--xp-ink-3,#5F5079);transform:rotate(45deg)} .ds-bl-x::after{transform:rotate(-45deg)} .ds-bl-note{display:block;margin:8px 0 0 60px;font-size:25px;font-weight:500;color:var(--xp-ink-2,#3B2D52)} @keyframes ds-bl-pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}"
+    },
+    {
+      "name": "List windows",
+      "kind": "card",
+      "refersTo": "list-row",
+      "description": "Scene 5: the GitHub Copilot app under a mint head and the Claude product under a lilac head, row by row, with = or ≠ between them and the Copilot edge in a mint pill. Shown at half scale.",
+      "html": "<div class='ds-l'><div class='ds-l-win ds-l-ok'><div class='ds-l-head'><svg viewBox='0 0 24 24'><g fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='3' width='20' height='14' rx='2.5'/><path d='M8 21h8M12 17v4M2 7.5h20'/></g></svg>GitHub Copilot app</div><div class='ds-l-row'><svg viewBox='0 0 24 24'><g fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'/><line x1='2' y1='12' x2='22' y2='12'/><path d='M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z'/></g></svg><span class='ds-l-nm'>Makers</span><span class='ds-l-q ds-l-edge'>+Microsoft</span></div><div class='ds-l-row'><svg viewBox='0 0 24 24'><g fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='3' width='20' height='14' rx='2.5'/><path d='M8 21h8M12 17v4M2 7.5h20'/></g></svg><span class='ds-l-nm'>Picker</span><span class='ds-l-q'>Built in</span></div></div><div class='ds-l-mid'><span></span><span>≠</span><span>=</span></div><div class='ds-l-win ds-l-alt'><div class='ds-l-head'><svg viewBox='0 0 24 24'><g fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><polyline points='4 17 10 11 4 5'/><line x1='12' y1='19' x2='20' y2='19'/></g></svg>Claude Code</div><div class='ds-l-row'><svg viewBox='0 0 24 24'><g fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'/><line x1='2' y1='12' x2='22' y2='12'/><path d='M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z'/></g></svg><span class='ds-l-nm'>Makers</span><span class='ds-l-q'>Anthropic</span></div><div class='ds-l-row'><svg viewBox='0 0 24 24'><g fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='3' width='20' height='14' rx='2.5'/><path d='M8 21h8M12 17v4M2 7.5h20'/></g></svg><span class='ds-l-nm'>Picker</span><span class='ds-l-q'>Built in</span></div></div></div>",
+      "css": ".ds-l{zoom:.5;width:912px;display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);align-items:start;padding:24px 0;font-family:'Instrument Sans',system-ui,sans-serif;color:var(--xp-ink,#1C1229)} .ds-l-win{padding-bottom:4px;background:#fff;border:2px solid var(--xp-edge-2,#8F7BB5);border-radius:14px 14px 8px 8px;overflow:hidden;box-shadow:0 8px 18px rgba(43,23,82,.16);animation:ds-l-in-a .46s cubic-bezier(.33,1,.68,1) both} .ds-l-alt{animation-name:ds-l-in-b;animation-delay:.25s} .ds-l-head{height:64px;display:flex;align-items:center;gap:12px;padding:0 20px;font-size:26px;font-weight:700} .ds-l-head svg{width:28px;height:28px;flex:none} .ds-l-ok .ds-l-head{background:var(--xp-mint,linear-gradient(180deg,#C8FBE8 0%,#7DF0C6 36%,#52D9AF 100%));color:#06281C} .ds-l-alt .ds-l-head{background:var(--xp-lilac,linear-gradient(180deg,#ECE0FF 0%,#C3A2FF 36%,#AB88F3 100%));color:#1B0B33} .ds-l-row{height:72px;margin:0 18px;display:flex;align-items:center;gap:14px;border-bottom:1.5px solid #E6DDF2;font-size:29px} .ds-l-row:last-child{border-bottom:none} .ds-l-row svg{width:40px;height:40px;flex:none;color:var(--xp-ink-3,#5F5079)} .ds-l-nm{flex:1;min-width:0;white-space:nowrap} .ds-l-q{flex:none;font-weight:700;white-space:nowrap} .ds-l-edge{padding:2px 12px;border-radius:8px;border:2px solid #1E9E6E;background:var(--xp-mint,linear-gradient(180deg,#C8FBE8 0%,#7DF0C6 36%,#52D9AF 100%));color:#06281C} .ds-l-mid{display:grid;grid-template-rows:64px repeat(2,72px);justify-items:center;align-items:center;font-size:52px;font-weight:700;line-height:1;color:var(--xp-sel,#5B2CCB)} @keyframes ds-l-in-a{from{opacity:0;transform:translateX(-60px)}to{opacity:1;transform:none}} @keyframes ds-l-in-b{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:none}}"
+    },
+    {
+      "name": "Emphasis",
+      "kind": "custom",
+      "refersTo": "selection",
+      "description": "*x* in a headline is violet text selection; ==x== is the yellow highlighter, sweeping left to right; **x** is Aubergine Ink at 700. Shown at half scale.",
+      "html": "<div class='ds-em'><h2 class='ds-em-h'>Same picker. <em>Another lab.</em></h2><p class='ds-em-p'><strong>Both give you a model picker.</strong> The Copilot app just got <mark>Microsoft’s MAI Code 2</mark>.</p></div>",
+      "css": ".ds-em{zoom:.5;width:912px;padding:24px 36px;background:var(--xp-paper,#FBF8FF);font-family:'Instrument Sans',system-ui,sans-serif;color:var(--xp-ink,#1C1229)} .ds-em-h{margin:0;font-size:80px;font-weight:700;line-height:1.1;letter-spacing:-.035em;text-wrap:balance} .ds-em-h em{font-style:normal;color:#fff;padding:0 .07em;background:linear-gradient(var(--xp-sel,#5B2CCB),var(--xp-sel,#5B2CCB)) 0 83%/100% 82% no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone} .ds-em-p{margin:22px 0 0;font-size:34px;line-height:1.36;color:var(--xp-ink-2,#3B2D52)} .ds-em-p strong{font-weight:700;color:var(--xp-ink,#1C1229)} .ds-em-p mark{color:inherit;padding:0 .05em;background-color:transparent;background-image:linear-gradient(180deg,transparent 54%,rgba(255,224,102,.95) 54%,rgba(255,224,102,.95) 94%,transparent 94%);background-repeat:no-repeat;background-size:100% 100%;-webkit-box-decoration-break:clone;box-decoration-break:clone;animation:ds-em-sweep .7s .3s cubic-bezier(.65,0,.35,1) both} @keyframes ds-em-sweep{from{background-size:0% 100%}to{background-size:100% 100%}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Aubergine Luna Desktop",
+    "overview": "Every edition is one session on a Windows XP Luna-style desktop recoloured in Aubergine & Mint (the world is called Field Notes XP): a question dialog over the night wallpaper, then one tabbed window whose tabs are the steps. The GIF is 1080 × 1350 and is read on a phone at about a third of that size, so familiar chrome carries the structure (title bar, tabs, status bar, taskbar) and all reading happens on light lilac and white faces in aubergine ink.\n\nThe material is glossy and bevelled, lit from above: vertical gloss gradients, white bevel lines, sunken trays and soft aubergine-tinted shadows, all drawn in CSS and SVG. It stays schematic, never a screenshot, carries no Windows or Microsoft marks, and replaces the earlier dark editorial-card look for good.\n\nMotion is XP behaviour. Tab pages swap in one frame; the dialog closes into the window through a zoom outline; inside a page, things arrive the way XP things do: chips and the balloon pop, rows rise, boxes tick, the prompt types itself. Frames are captured at 12.5 fps and identical frames merge, so holds are free and motion costs frames. The loop ends by rebuilding the dialog, so frame 0 is the finished teaser and doubles as the thumbnail.",
+    "keyCharacteristics": [
+      "A question dialog, then one window whose tabs are the steps.",
+      "Light faces and aubergine ink; the night sky and the mint hill are wallpaper.",
+      "Violet Luna gloss, a mint start button, mint progress blocks, a pink close button.",
+      "Instrument Sans throughout; DM Mono only for the prompt.",
+      "Emphasis is text selection; the author's voice is yellow.",
+      "Taskbar and both sources on every frame."
+    ],
+    "rules": [
+      {
+        "name": "The Colour-Meaning Rule",
+        "body": "In content, hue is meaning: mint is the GitHub Copilot app and where it's ahead, lilac the Claude product, yellow the author's question (highlighter, balloon, tip), pink the close button and problems; violet is chrome and selection. In chrome, mint also plays XP's green.",
+        "section": "colors"
+      },
+      {
+        "name": "The Light Window Rule",
+        "body": "The night is only wallpaper. Everything the reader reads sits on Lilac Face, Page Paper or Window White in aubergine ink; white lettering belongs to violet and mint chrome and to the selection band.",
+        "section": "colors"
+      },
+      {
+        "name": "The Shared Palette Rule",
+        "body": "One GIF palette of at most 256 colours serves every frame, so the world keeps to violet, mint, lilac, yellow and pink over aubergine neutrals; a new hue or a photograph competes with the gloss gradients for the same slots.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Grotesque Rule",
+        "body": "Instrument Sans sets everything from the shout to the status bar; DM Mono appears only in prompt.txt, the text the reader copies. No serif, and no system stand-in (Tahoma, Trebuchet) for XP's lettering.",
+        "section": "typography"
+      },
+      {
+        "name": "The Selection Rule",
+        "body": "`*x*` in the shout or a headline is drawn as text selection: same face, weight and size, white on a Selection Violet band, at most one per headline. `==x==` is the yellow highlighter, a band across the lower part of the line that sweeps in when the dialog rebuilds and on the last tab; `**x**` is Aubergine Ink at 700.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Window Rule",
+        "body": "Scene 1 is a dialog on the bare desktop; scenes 2–5 are the tabs of one window. The tab strip is the only scene indicator: no step counter, folio number or timeline.",
+        "section": "layout"
+      },
+      {
+        "name": "The Furniture Rule",
+        "body": "The taskbar (start, Agent Field Notes, No. NNN) and both sources (the dialog's footnote, then the status bar) belong on every frame. Sources never drop below 20 px: a long pair wraps into a 96 px status bar and the page gives up the room, then scenes shrink uniformly (to 0.78 at most) to fit.",
+        "section": "layout"
+      },
+      {
+        "name": "The Luna Gloss Rule",
+        "body": "Violet and mint chrome is a vertical gloss gradient with a white bevel line along its top; reading surfaces stay flat. Drop shadows always have an offset, a blur and an aubergine tint; crisp, blur-free lines are reserved for bevels and rims, the default-button ring, the caret and the embossed chrome lettering.",
+        "section": "elevation"
+      },
+      {
+        "name": "The XP Corner Rule",
+        "body": "Windows round their top corners and stay nearly square at the base (18 over 8 px; nested windows 14 over 8); tabs round only their top; everything else rounds evenly, from 18 px for the balloon down to 5 px for status cells.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Instant Tab Rule",
+        "body": "A tab page swaps in one frame, like a real tab control. Motion belongs to what arrives inside the page (pops, rises, ticks, typing), never to the page itself; only the dialog-to-window change gets the zoom outline.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "Do keep each GIF at ≤ 250 frames and under 8 MB in one global palette of at most 256 colours (gif.py drops to 10 or 8⅓ fps and 224 or 160 colours before it gives up).",
+      "Do hold each scene for its reading time (22 characters a second after a 1 s lead, capped at 12.5 s) and at least 3 s after its last element lands.",
+      "Do keep the taskbar and both sources on every frame, with the sources at 20 px or more.",
+      "Do build any new piece the XP way, in CSS or SVG: gloss and a bevel line for chrome, Lilac Face, Page Paper or white for content, icons from the shared sprite."
+    ],
+    "donts": [
+      "Don't bring back the replaced editorial-card world: dark aubergine cards, Instrument Serif italic mint emphasis, eyebrow or kicker labels above headlines, a step counter, folio numbers or a timeline footer.",
+      "Don't draw Windows or Microsoft logos or the Windows flag; the start button carries the series' receipt icon. Every window stays schematic, never a screenshot presented as real, with no robots or glowing brains.",
+      "Don't use emoji or text glyphs as icons or controls: caption buttons, checkboxes and the question and info icons are drawn.",
+      "Don't add idle motion to a settled scene (blinking, shimmer, looping pulses): static holds are free, and every changed frame spends the frame budget."
+    ]
+  }
+}

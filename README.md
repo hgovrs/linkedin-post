@@ -26,7 +26,7 @@ The **Daily edition** workflow runs twice an hour (:07 and :37) from 06:07 to 20
      index (`claude_docs.py`); the run downloads them (up to 2 rounds);
    - Copilot returns `spec.json`, the caption and facts quoted from both sources;
    - Python checks lengths, icons and that every quote appears verbatim in its source;
-   - the GIF is rendered and audited (text outside the frame, clipped, too long, or covered by the sticker);
+   - the GIF is rendered and audited (text outside its window, clipped, too long, or covered);
    - writer and reviewer explicitly load `PRODUCT.md`, `EDITORIAL.md`, Impeccable's craft floor
      and critique rubric, and `DESIGN.md` when present; missing or empty required context fails;
    - a second, fresh Copilot session reviews the edition against both sources and an image of the five
