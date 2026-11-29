@@ -122,8 +122,10 @@ def needs_refresh(e, t):
     if e.get("status") != "scheduled" or e.get("format") != "gif" or not e.get("post_id") or not e.get("scheduled_for"):
         return False
     d = HERE / "issues" / e["slug"]
-    return (d / "spec.json").exists() and datetime.fromisoformat(e["scheduled_for"]) - t > REFRESH_LEAD \
-        and e.get("content_hash") != content_hash(d)
+    if not (d / "spec.json").exists() or datetime.fromisoformat(e["scheduled_for"]) - t <= REFRESH_LEAD:
+        return False
+    h = content_hash(d)
+    return h != e.get("content_hash") and h != e.get("design_rejected")
 
 
 # ---------- plan ----------
@@ -305,6 +307,8 @@ async def write_edition(payload, cands, covered, issue_no, today, index):
                         reviews.append({"turn": turn, **verdict})
                         work("review.json", reviews)
                         print(f"turn {turn}: review by {verdict.get('model')} {'passed' if not problems else f'found {len(problems)} problem(s)'}", flush=True)
+                        for note in verdict.get("advice", []):
+                            print(f"::warning title=Template advice::{note}", flush=True)
                         if not problems:
                             return reply, (d, slug, title, report, {"turns": turn, "research": research, "reviews": len(reviews),
                                                                     "writer_model": s.config, "reviewer_model": verdict.get("model")})
@@ -378,29 +382,38 @@ def ensure_rendered(dry=False):
             or approvals[p["issue_dir"]] != design_hash(d)
         ):
             todo.insert(0, p["issue_dir"])
-    failed = {}
-    reviews = {}
+    failed, rejected, reviews = {}, {}, {}
     for rel in dict.fromkeys(todo):
         approvals.pop(rel, None)
         d = HERE / rel
         report, problems = render(d)
-        if not problems:
-            import writer
-            try:
-                verdict, problems = writer.wrap_errors(writer.review_design(d))
-            except RuntimeError as exc:
-                verdict, problems = {"ok": False, "error": str(exc)}, [str(exc)]
-            reviews[rel] = verdict
-            if not problems:
-                approvals[rel] = design_hash(d)
         if problems:
             failed[rel] = problems
-            print(f"render/design review failed for {rel}: {problems}", flush=True)
-        else:
+            print(f"render failed for {rel}: {problems}", flush=True)
+            continue
+        import writer
+        try:
+            verdict, problems = writer.wrap_errors(writer.review_design(d))
+        except RuntimeError as exc:  # no verdict (e.g. Copilot unavailable): retry on the next run
+            reviews[rel] = {"ok": False, "error": str(exc)}
+            failed[rel] = [str(exc)]
+            print(f"design review failed for {rel}: {exc}", flush=True)
+            continue
+        reviews[rel] = verdict
+        for note in verdict.get("advice", []):
+            print(f"::warning title=Template advice ({rel})::{note}", flush=True)
+        if not problems:
+            approvals[rel] = design_hash(d)
             print(json.dumps({rel: report}), flush=True)
+        elif p.get("action") == "schedule" and rel == p["issue_dir"]:
+            failed[rel] = problems
+            print(f"design review failed for {rel}: {problems}", flush=True)
+        else:  # a refresh: its approved version stays scheduled, and these inputs aren't reviewed again
+            rejected[rel] = {"hash": content_hash(d), "problems": problems}
+            print(f"::warning title=Refresh not approved ({rel})::" + " | ".join(problems), flush=True)
     if reviews:
         work("design-review.json", reviews)
-    p["render_failed"] = failed
+    p["render_failed"], p["design_rejected"] = failed, rejected
     work("plan.json", p)
     if p.get("action") == "schedule" and p["issue_dir"] in failed:
         sys.exit(1)
@@ -446,6 +459,11 @@ def refresh(zernio, p, state, t, dry):
         e = next(e for e in state["editions"] if f"issues/{e['slug']}" == rel)
         if not needs_refresh(e, t):
             continue
+        if rel in p.get("design_rejected", {}):
+            e["design_rejected"] = p["design_rejected"][rel]["hash"]
+            save_state(state, dry)
+            print(json.dumps({"refresh": "kept the approved version", "edition": e["slug"]}))
+            continue
         try:
             require_design_approval(p, rel)
         except RuntimeError as exc:
@@ -457,6 +475,7 @@ def refresh(zernio, p, state, t, dry):
         except zernio.ZernioError as exc:
             failed.append(f"{rel} ({exc})"); continue
         e["content_hash"] = content_hash(HERE / rel)
+        e.pop("design_rejected", None)
         save_state(state, dry)
         print(json.dumps({"refresh": "updated", "edition": e["slug"], "post_id": post.get("_id"), "at": post.get("scheduledFor")}))
     return failed

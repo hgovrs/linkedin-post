@@ -3,9 +3,9 @@
   "topic": "GitHub Copilot app · Azure DevOps",
   "hook": {
     "lines": [
-      "Would Claude",
-      "Code merge",
-      "*this?*"
+      "Would",
+      "Claude Code",
+      "merge *this?*"
     ],
     "tease": "Now the Copilot app can ==finish Azure DevOps PRs=="
   },
@@ -14,7 +14,7 @@
     "summary": "Azure DevOps repos now work in the Copilot app, from branch to PR to completion.",
     "chips": [
       "Public preview",
-      "Announced Nov 17, 2026",
+      "Nov 17, 2026",
       "Experimental opt-in"
     ],
     "flow": {

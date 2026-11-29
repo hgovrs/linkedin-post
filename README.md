@@ -37,11 +37,15 @@ The **Daily edition** workflow runs twice an hour (:07 and :37) from 06:07 to 20
 3. **render** (Copilot token only, no Zernio key): `gif.py` → 1080×1350 GIF, ≤ 250 frames, < 8 MB,
    for the new edition and scheduled posts to refresh. Every regenerated edition gets a fresh
    Impeccable-guided design review of its five rendered scenes. A new edition already reviewed by
-   **write** is not reviewed twice unless its inputs or media changed.
+   **write** is not reviewed twice unless its inputs or media changed. Reviewers mark each layout
+   or design finding as `edition` (the text can fix it: blocks) or `template` (only the shared
+   template can: shown as a run warning, never a blocker; template changes need the author).
 4. **schedule** (Zernio key only): uploads the GIF, has Zernio validate the post for LinkedIn and
    schedules it (deduplicated by externalId); re-uploads the GIF and caption of posts to refresh
    (only until 45 minutes before they go out). Missing, failed or stale visual approval blocks
-   the upload. Context and review-rule changes also trigger refreshes.
+   the upload. A refresh the design review rejects keeps its approved version scheduled; the run
+   warns instead of failing, and those inputs aren't reviewed again until something changes.
+   Context and review-rule changes also trigger refreshes.
 5. **save** (separate job, no secrets, the only one that can push): commits `state.json` and the edition text.
 
 Nothing needs a computer: to fix a scheduled edition, edit its `spec.json` or `caption.txt` on GitHub

@@ -17,11 +17,14 @@ or
 
 {"ok": false, "problems": [
   {"kind": "design" | "layout",
+   "scope": "edition" | "template",
    "where": "<scene name or spec path>",
    "text": "<visible text or description of the affected element>",
    "issue": "<concrete defect, grounded in the supplied evidence and design context>",
    "fix": "<specific correction preserving the series identity>"}
 ]}
 
-At most six problems, most important first. A template defect that cannot be fixed
-by changing edition text is still a defect: report it rather than approving it.
+At most six problems, most important first. Mark each problem's scope: "edition" when
+this edition's spec or caption can fix it, "template" when only a change to the shared
+template could. Template defects are still worth reporting: they reach the author as
+advice for a template change and don't hold this edition back. Edition problems block it.

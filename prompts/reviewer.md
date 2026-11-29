@@ -13,7 +13,7 @@ Report only concrete defects. Check, in this order:
 3. **Honesty.** Nobody ran this edition's test: flag claims of having tested, run or measured anything. First-person lines about the author switching from Claude to Copilot are true and fine; invented specifics about the switch (time saved, bugs found, numbers) are not.
 4. **Safety.** The prompt in `try` must only ask for observations. Flag a prompt that changes code, data, settings or production systems, deletes, pushes, merges, deploys or spends money.
 5. **Layout**, from the image: text cut off, overlapping other text or icons, covered by the round yellow sticker, running outside its card, or a short label that ends with one orphaned word. The small monospace labels (series name, step counter, timeline, source footer) are small on purpose, and the first scene's huge capitals, its yellow dots and round yellow arrow, the yellow marker, the dashed label box and the mint and pink boxes around values are intended. The series title only appears from scene 2 on, on purpose.
-6. **Design**, using the appended product, editorial and Impeccable context: material problems with phone readability, hierarchy, grouping, cognitive load or the confirmed identity. Preserve the fixed template, but report concrete template defects even when edition text cannot fix them. Review only the supplied settled scenes; do not claim to have measured motion or contrast ratios.
+6. **Design**, using the appended product, editorial and Impeccable context: material problems with phone readability, hierarchy, grouping, cognitive load or the confirmed identity. Preserve the fixed template; report concrete template defects too, marked `"scope": "template"`: they reach the author as advice, and only problems the edition's text can fix go back to the writer. Review only the supplied settled scenes; do not claim to have measured motion or contrast ratios.
 
 Don't report the informal tone, opinions, provocative hooks, teasers and closing questions ("Is Copilot already better than Claude?", "Is Claude really all that?", "Still on Claude Code?", "Copilot or Claude Code? Tell me why in the comments."), wording you'd phrase differently, missing details the sources don't require, design preferences or anything that is fine. When in doubt, it is fine.
 
@@ -28,6 +28,7 @@ or
 ```
 {"ok": false, "problems": [
   {"kind": "fact" | "fairness" | "honesty" | "safety" | "layout" | "design",
+   "scope": "edition" | "template",
    "where": "<spec path such as compare.rows[1].claude, caption, or the scene name>",
    "text": "<the exact words from the edition or the image that are wrong>",
    "issue": "<why, citing the source when it's a fact or fairness problem>",
@@ -35,4 +36,4 @@ or
 ]}
 ```
 
-At most 6 problems, most important first.
+At most 6 problems, most important first. `scope` applies to layout and design problems: `"template"` when only a change to the shared template could fix it, otherwise `"edition"`.

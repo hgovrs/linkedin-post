@@ -240,7 +240,14 @@ def review_verdict(raw):
         } or any(not isinstance(problem.get(key), str) or not problem[key].strip()
                  for key in ("where", "text", "issue", "fix")):
             raise ValueError("reviewer returned an incomplete problem")
+        if problem.get("scope", "edition") not in ("edition", "template"):
+            raise ValueError("reviewer returned an unknown scope")
     return report
+
+
+def is_advice(problem):
+    """A layout or design finding only the shared template can fix: reported to the author, never a blocker."""
+    return problem.get("kind") in ("layout", "design") and problem.get("scope") == "template"
 
 
 class Session:
@@ -349,9 +356,12 @@ async def review(cand, reply, issue_dir, docs):
     if report is None:
         raise RuntimeError("the reviewer did not return a verdict")
     seen = edition_text(reply)
-    problems, dropped = [], []
+    problems, dropped, advice = [], [], []
     for pr in ([] if report["ok"] else report.get("problems") or [])[:6]:
         if not isinstance(pr, dict):
+            continue
+        if is_advice(pr):
+            advice.append(f"[{pr.get('kind')}] {pr.get('where')}: {pr.get('issue')} Fix: {pr.get('fix')}")
             continue
         quoted = norm(plain(pr.get("text", "")))
         if pr.get("kind") not in ("layout", "design") and (not quoted or quoted not in seen):
@@ -359,6 +369,7 @@ async def review(cand, reply, issue_dir, docs):
             continue
         problems.append(f"[{pr.get('kind')}] {pr.get('where')}: \"{pr.get('text')}\": {pr.get('issue')} Fix: {pr.get('fix')}")
     report["dropped"] = dropped
+    report["advice"] = advice
     report["model"] = s.config
     return report, problems
 
@@ -383,9 +394,10 @@ async def review_design(issue_dir):
         except ValueError:
             continue
         report["model"] = s.config
-        problems = [f"[{p['kind']}] {p['where']}: {p['issue']} Fix: {p['fix']}"
-                    for p in report.get("problems", [])]
-        return report, problems
+        line = lambda p: f"[{p['kind']}] {p['where']}: {p['issue']} Fix: {p['fix']}"
+        found = report.get("problems", [])
+        report["advice"] = [line(p) for p in found if is_advice(p)]
+        return report, [line(p) for p in found if not is_advice(p)]
     raise RuntimeError("the design reviewer did not return a valid verdict")
 
 

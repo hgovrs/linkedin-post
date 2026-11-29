@@ -90,7 +90,7 @@ class DesignGateTests(unittest.TestCase):
             daily.schedule_new(zernio, {"issue_dir": self.rel}, {}, daily.now(), False)
         zernio.create_post.assert_not_called()
 
-    def test_failed_refresh_review_clears_approval_and_blocks_upload(self):
+    def test_rejected_refresh_keeps_approved_post_and_is_not_reviewed_again(self):
         plan = self.approved_plan()
         plan["action"] = "none"
         plan["refresh"] = [self.rel]
@@ -98,10 +98,17 @@ class DesignGateTests(unittest.TestCase):
                 patch.object(writer, "review_design", new=AsyncMock(return_value=({"ok": False}, ["bad layout"]))):
             daily.ensure_rendered()
         self.assertNotIn(self.rel, plan["design_approved"])
-        self.assertEqual(plan["render_failed"][self.rel], ["bad layout"])
+        self.assertEqual(plan["design_rejected"][self.rel]["problems"], ["bad layout"])
+        edition = {"slug": "001-example", "status": "scheduled", "format": "gif", "post_id": "p", "content_hash": "old",
+                   "scheduled_for": (daily.now() + daily.timedelta(days=1)).isoformat()}
+        self.assertTrue(daily.needs_refresh(edition, daily.now()))
         zernio = Mock()
-        self.assertTrue(daily.refresh(zernio, plan, {}, daily.now(), False))
+        with patch.object(daily, "save_state"):
+            self.assertEqual(daily.refresh(zernio, plan, {"editions": [edition]}, daily.now(), False), [])
         zernio.update_post.assert_not_called()
+        self.assertFalse(daily.needs_refresh(edition, daily.now()))
+        (self.issue / "caption.txt").write_text("fixed caption")
+        self.assertTrue(daily.needs_refresh(edition, daily.now()))
 
     def test_valid_review_approves_refresh_and_current_new_edition_is_not_repeated(self):
         plan = self.approved_plan()
@@ -159,6 +166,17 @@ class IsolatedReviewTests(unittest.TestCase):
     def test_malformed_rejections_never_become_approval(self):
         with self.assertRaisesRegex(RuntimeError, "valid verdict"):
             self.run_review(['{"ok": false}', '{"ok": false, "problems": []}'])
+
+    def test_template_findings_are_advice_not_blockers(self):
+        template = {"kind": "design", "scope": "template", "where": "footer", "text": "sources",
+                    "issue": "chrome is small", "fix": "raise it"}
+        edition = {**template, "scope": "edition", "issue": "chip wraps alone", "fix": "shorten it"}
+        report, problems = self.run_review([json.dumps({"ok": False, "problems": [template]})])
+        self.assertEqual(problems, [])
+        self.assertIn("chrome is small", report["advice"][0])
+        report, problems = self.run_review([json.dumps({"ok": False, "problems": [template, edition]})])
+        self.assertEqual(len(problems), 1)
+        self.assertIn("chip wraps alone", problems[0])
 
 
 class HookQuestionTests(unittest.TestCase):
