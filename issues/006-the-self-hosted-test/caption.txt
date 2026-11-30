@@ -1,0 +1,23 @@
+Does the Copilot app beat Claude Code on GitHub Enterprise Server? For local work, I think so.
+
+As of November 17, GHES support in the GitHub Copilot app is generally available. Add your GHES account and work with remote repos, issues and PRs in the app. You need app version 1.2.0 or later and a GitHub.com or GHE.com sign-in, then open Settings > Accounts > Add account and choose GitHub Enterprise Server. Cloud sessions aren't available for GHES.
+
+Wait, but how does Claude Code do it? On Team and Enterprise plans, an Owner connects your GHES instance once through a GitHub App for cloud sessions and Code Review. The GitHub MCP server doesn't work with GHES, so on your own machine its docs say to use the gh CLI configured for your GHES host.
+
+Here's the thing: the Copilot app's Settings menu beats configuring a CLI, especially for a whole team. Live in cloud sessions? Claude Code is ahead on GHES today.
+
+What I'd try first, on a test repo:
+
+Using my GHES account, list this repo's open PRs and the issues they mention.
+
+Don't comment, merge or change anything.
+
+The GIF walks through it.
+
+On GHES, Copilot app or Claude Code? Tell me why in the comments.
+
+#GitHubCopilot #ClaudeCode #GitHubEnterprise
+
+Sources:
+GitHub Changelog: https://github.blog/changelog/2026-11-17-github-copilot-app-microsoft-ignite-releases#bring-your-github-enterprise-server-work-into-the-app
+Claude Code docs: https://code.claude.com/docs/en/github-enterprise-server

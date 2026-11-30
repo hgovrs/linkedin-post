@@ -1,0 +1,84 @@
+{
+  "title": "The Self-Hosted Test",
+  "topic": "Copilot app · GHES",
+  "hook": {
+    "lines": [
+      "Copilot app",
+      "beats Claude",
+      "on *GHES?*"
+    ],
+    "tease": "Your ==GHES account==, right in the app"
+  },
+  "new": {
+    "headline": "Bring GHES *into the app.*",
+    "chips": [
+      "Generally available",
+      "App 1.2.0 or later"
+    ],
+    "flow": {
+      "from": {
+        "icon": "i-desktop",
+        "name": "Copilot app"
+      },
+      "via": "Add account",
+      "to": {
+        "icon": "i-lock",
+        "name": "Your GHES"
+      }
+    }
+  },
+  "setup": {
+    "headline": "Add it in *Settings.*",
+    "steps": [
+      "Open Settings › Accounts › Add account",
+      "Choose GitHub Enterprise Server"
+    ]
+  },
+  "try": {
+    "headline": "Ask for *open PRs.*",
+    "chips": [
+      "GHES account"
+    ],
+    "prompt": "Using my GHES account, list this repo's open PRs and the issues they mention.\n\nDon't comment, merge or change anything."
+  },
+  "compare": {
+    "question": "Wait, but how does Claude Code do it?",
+    "with": "Claude Code",
+    "with_icon": "i-term",
+    "rows": [
+      {
+        "icon": "i-desktop",
+        "name": "Locally",
+        "copilot": "Settings",
+        "claude": "gh CLI",
+        "edge": true
+      },
+      {
+        "icon": "i-globe",
+        "name": "In the cloud",
+        "copilot": "No",
+        "claude": "Yes",
+        "edge": false
+      },
+      {
+        "icon": "i-box",
+        "name": "GHES repos",
+        "copilot": "Yes",
+        "claude": "Yes",
+        "edge": false
+      }
+    ],
+    "headline": "Same repos. *Less CLI.*"
+  },
+  "issue": 6,
+  "source": {
+    "name": "GitHub Changelog",
+    "date": "Nov 17, 2026",
+    "url": "https://github.blog/changelog/2026-11-17-github-copilot-app-microsoft-ignite-releases#bring-your-github-enterprise-server-work-into-the-app"
+  },
+  "compare_source": {
+    "name": "Claude Code docs",
+    "url": "https://code.claude.com/docs/en/github-enterprise-server",
+    "checked": "Nov 30, 2026"
+  }
+}

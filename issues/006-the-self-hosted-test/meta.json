@@ -1,0 +1,98 @@
+{
+  "issue": 6,
+  "slug": "006-the-self-hosted-test",
+  "title": "The Self-Hosted Test",
+  "document_title": "Agent Field Notes No. 006 — The Self-Hosted Test",
+  "format": "gif",
+  "created": "2026-11-30",
+  "source": {
+    "name": "GitHub Changelog",
+    "title": "GitHub Copilot app, Microsoft Ignite releases",
+    "url": "https://github.blog/changelog/2026-11-17-github-copilot-app-microsoft-ignite-releases#bring-your-github-enterprise-server-work-into-the-app",
+    "published": "2026-11-17"
+  },
+  "compare_source": {
+    "name": "Claude Code docs",
+    "url": "https://code.claude.com/docs/en/github-enterprise-server",
+    "checked": "2026-11-30",
+    "pages": [
+      "https://code.claude.com/docs/en/github-enterprise-server",
+      "https://code.claude.com/docs/en/desktop",
+      "https://code.claude.com/docs/en/feature-availability"
+    ]
+  },
+  "verified_facts": [
+    {
+      "source": "copilot",
+      "claim": "Add a GHES account to work with remote repositories, issues and pull requests in the Copilot app (GHES repos: Yes)",
+      "quote": "Add your GitHub Enterprise Server (GHES) account to work with remote repositories, issues, and pull requests in the GitHub Copilot app."
+    },
+    {
+      "source": "copilot",
+      "claim": "GHES support in the Copilot app is generally available, after an opt-in preview",
+      "quote": "GHES support, previously an opt-in preview, is now generally available."
+    },
+    {
+      "source": "copilot",
+      "claim": "It needs Copilot app version 1.2.0 or later",
+      "quote": "Update to GitHub Copilot app version 1.2.0 or later to use it."
+    },
+    {
+      "source": "copilot",
+      "claim": "Sign in with a GitHub.com or GHE.com account, then Settings › Accounts › Add account and choose GitHub Enterprise Server (Locally: Settings)",
+      "quote": "To get started, sign in with a GitHub.com or GHE.com account, then open Settings > Accounts > Add account and choose GitHub Enterprise Server"
+    },
+    {
+      "source": "copilot",
+      "claim": "Cloud sessions aren't available for GHES (In the cloud: No)",
+      "quote": "Cloud sessions aren’t available for GHES."
+    },
+    {
+      "source": "claude",
+      "claim": "Claude Code's GHES support is on Team and Enterprise plans",
+      "quote": "GitHub Enterprise Server support is available for Team and Enterprise plans."
+    },
+    {
+      "source": "claude",
+      "claim": "Claude Code works with repositories on your GHES instance (GHES repos: Yes)",
+      "quote": "GitHub Enterprise Server (GHES) support lets your organization use Claude Code with repositories hosted on your self-managed GitHub instance instead of github.com."
+    },
+    {
+      "source": "claude",
+      "claim": "An Owner connects the GHES instance once, with permission to create GitHub Apps on it",
+      "quote": "An Owner connects your GHES instance to Claude Code once. You need the Owner or Primary Owner role in your Claude organization and permission to create GitHub Apps on your GHES instance."
+    },
+    {
+      "source": "claude",
+      "claim": "The connection goes through a GitHub App created on the GHES instance",
+      "quote": "The guided setup generates a GitHub App manifest and redirects you to your GHES instance to create the app in one click."
+    },
+    {
+      "source": "claude",
+      "claim": "Once connected, cloud sessions and Code Review work on GHES (In the cloud: Yes)",
+      "quote": "Once an Owner connects your GHES instance, developers can run cloud sessions and get automated code reviews without any per-repository configuration."
+    },
+    {
+      "source": "claude",
+      "claim": "The GitHub MCP server doesn't work with GHES",
+      "quote": "The GitHub MCP server does not work with GHES instances"
+    },
+    {
+      "source": "claude",
+      "claim": "On your own machine, Claude Code's docs say to use the gh CLI (Locally: gh CLI)",
+      "quote": "in a session on your own machine, use the"
+    },
+    {
+      "source": "claude",
+      "claim": "That gh CLI is configured for your GHES host",
+      "quote": "CLI configured for your GHES host instead. Run"
+    }
+  ],
+  "review": {
+    "turns": 2,
+    "research": 1,
+    "reviews": 1,
+    "writer_model": "claude-opus-5.5 · effort max · 952k prompt / 48k output tokens",
+    "reviewer_model": "claude-opus-5.5 · effort max · 952k prompt / 48k output tokens"
+  }
+}
