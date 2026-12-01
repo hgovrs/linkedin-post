@@ -1,0 +1,23 @@
+Should Claude really be reviewing Claude's code? Honestly, I want a second opinion.
+
+As of November 17, OpenAI's GPT-6.2 Astra and Sol are generally available in the GitHub Copilot app's model picker. Sol is built for in-depth code review. They're for Copilot Pro+, Max, Business and Enterprise, billed at provider list pricing under usage-based billing. Rollout is gradual. Business and Enterprise admins control them in the model policy; they're on by default.
+
+Wait, but how does Claude Code do it? Its docs: /model opens a picker of Claude models like Opus, Sonnet and Haiku. /code-review has Claude review your branch on any plan, counting toward your usage. Admins can restrict models too.
+
+Here's the thing: the Copilot app puts another lab's code-review model in the same picker. I switched from Claude Code to Copilot, and I like a reviewer that didn't write the code.
+
+On a test repo, I'd pick GPT-6.2 Sol and paste:
+
+Review this branch's changes. List the 3 riskiest issues, each with file and line.
+
+Don't change any code.
+
+Then check each one. The GIF walks through it.
+
+The Copilot app with GPT-6.2 Sol, or Claude Code, for your next review? Tell me why in the comments.
+
+#GitHubCopilot #CodeReview
+
+Sources:
+GitHub Changelog: https://github.blog/changelog/2026-11-17-openais-gpt-6-2-astra-and-gpt-6-2-sol-now-available
+Claude Code docs: https://code.claude.com/docs/en/model-config
