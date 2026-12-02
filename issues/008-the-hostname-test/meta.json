@@ -1,0 +1,103 @@
+{
+  "issue": 8,
+  "slug": "008-the-hostname-test",
+  "title": "The Hostname Test",
+  "document_title": "Agent Field Notes No. 008 — The Hostname Test",
+  "format": "gif",
+  "created": "2026-12-02",
+  "source": {
+    "name": "GitHub Blog",
+    "title": "Building the Agent Host Protocol for sessions that continue across devices",
+    "url": "https://blog.github.com/engineering/engineering-principles/building-the-agent-host-protocol-for-sessions-that-continue-across-devices#using-the-agent-host-protocol",
+    "published": "2026-11-17"
+  },
+  "compare_source": {
+    "name": "Claude Code docs",
+    "url": "https://code.claude.com/docs/en/remote-control",
+    "checked": "2026-12-02",
+    "pages": [
+      "https://code.claude.com/docs/en/self-hosted-environments",
+      "https://code.claude.com/docs/en/self-hosted-environments-quickstart",
+      "https://code.claude.com/docs/en/remote-control"
+    ]
+  },
+  "verified_facts": [
+    {
+      "source": "copilot",
+      "claim": "GitHub published the Agent Host Protocol post on November 17, 2026.",
+      "quote": "Rob Lourens ( @roblourens )\nNovember 17, 2026 | 7 minutes"
+    },
+    {
+      "source": "copilot",
+      "claim": "Session continuity in GitHub Copilot runs on the Agent Host Protocol (AHP), an open standard.",
+      "quote": "This session continuity runs on the Agent Host Protocol (AHP), an open standard built first in VS Code and adopted across GitHub."
+    },
+    {
+      "source": "copilot",
+      "claim": "The Copilot app can connect to an agent host you implement; it sits behind the experimental, opt-in Experimental > Direct Connections setting, then Environments > Add Agent Host Protocol Host.",
+      "quote": "You can connect to an agent host you implement in the Copilot app (enable Experimental > Direct Connections , then go to Environments > Add Agent Host Protocol Host )"
+    },
+    {
+      "source": "copilot",
+      "claim": "AHP is an open standard.",
+      "quote": "The Agent Host Protocol is an open standard, and questions and suggestions are welcome on GitHub"
+    },
+    {
+      "source": "copilot",
+      "claim": "AHP has libraries in six languages: Rust, TypeScript, Kotlin, Swift, .NET and Go.",
+      "quote": "Agent Host Protocol libraries are available in Rust, TypeScript, Kotlin, Swift, .NET, and Go, and agents are able to build clients and servers with little prompting."
+    },
+    {
+      "source": "copilot",
+      "claim": "You can spawn a standalone version of VS Code's agent host.",
+      "quote": "You can spawn a standalone version of VS Code"
+    },
+    {
+      "source": "copilot",
+      "claim": "That standalone host starts by running code agent host in your terminal.",
+      "quote": "agent host by running code agent host in your terminal"
+    },
+    {
+      "source": "copilot",
+      "claim": "In GitHub Copilot you can start a session in one place and pick it up in another (equal row).",
+      "quote": "In GitHub Copilot you can start an agent session in one place and pick it up in another."
+    },
+    {
+      "source": "claude",
+      "claim": "Remote Control continues a local Claude Code session from claude.ai/code or the Claude mobile app.",
+      "quote": "Continue a local Claude Code session from your phone, tablet, or any browser using Remote Control. Works with claude.ai/code and the Claude mobile app."
+    },
+    {
+      "source": "claude",
+      "claim": "Remote Control is on Pro, Max, Ultra, Team and Enterprise, with conditions such as no API keys and an Owner toggle on Team and Enterprise.",
+      "quote": "available on Pro, Max, Ultra, Team, and Enterprise plans. API keys are not supported. On Team and Enterprise, an Owner must first enable the Remote Control toggle"
+    },
+    {
+      "source": "claude",
+      "claim": "Claude Code also lets you pick a session up from your phone or another browser (equal row).",
+      "quote": "Start a task at your desk, then pick it up from your phone on the couch or a browser on another computer."
+    },
+    {
+      "source": "claude",
+      "claim": "Self-hosted environments run Claude Code sessions on org infrastructure.",
+      "quote": "A self-hosted environment executes Claude Code cloud sessions on infrastructure your organization operates."
+    },
+    {
+      "source": "claude",
+      "claim": "Self-hosted environments are a public beta on Team and Enterprise, off by default.",
+      "quote": "Self-hosted environments are in public beta on Team and Enterprise plans and are off by default."
+    },
+    {
+      "source": "claude",
+      "claim": "On the other end of a self-hosted session, the runner starts a Claude Code process (Talks to: Claude Code).",
+      "quote": "where a runner claims it, clones the repository the developer chose, and starts a Claude Code process on your host to run it."
+    }
+  ],
+  "review": {
+    "turns": 1,
+    "research": 1,
+    "reviews": 1,
+    "writer_model": "claude-opus-5.5 · effort max · 952k prompt / 48k output tokens",
+    "reviewer_model": "claude-opus-5.5 · effort max · 952k prompt / 48k output tokens"
+  }
+}
