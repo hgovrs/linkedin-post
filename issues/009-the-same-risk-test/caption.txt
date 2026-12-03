@@ -1,0 +1,19 @@
+Is Claude still your reviewer? For security on GitHub, I'd say not anymore.
+
+GitHub's December 2 post shows /security-review in the GitHub Copilot app, Copilot CLI and Copilot Chat in VS Code. Run it on your active changes before a PR: prioritized findings, remediation suggestions. Local changes only, not a full repo audit, and it doesn't edit your code. In the Copilot app, the GitHub security extension brings all code scanning alerts into a security canvas next to that review. The post doesn't name a plan for either.
+
+Wait, but how does Claude Code do it? It ships /security-review too: it reviews your branch's diff against origin's default branch. If your org uses the managed Claude Security product (Enterprise plan), a Claude Security plugin command shows its findings in your session.
+
+Honestly? The review's a tie. The edge is GitHub itself: your new findings and known code scanning alerts in one canvas.
+
+What I'd try first, on a test repo with code scanning alerts: "Do any code scanning alerts share a risk with my top /security-review finding? Say which and why. Don't edit any code."
+
+The GIF walks through it.
+
+Copilot app or Claude Code for security reviews? Tell me why in the comments.
+
+#GitHubCopilot #AppSec
+
+Sources:
+GitHub Blog: https://blog.github.com/security/application-security/how-do-you-build-securely-when-ai-is-writing-more-of-the-code
+Claude Code docs: https://code.claude.com/docs/en/claude-security

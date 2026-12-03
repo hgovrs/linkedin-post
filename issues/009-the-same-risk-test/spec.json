@@ -1,0 +1,78 @@
+{
+  "title": "The Same-Risk Test",
+  "topic": "Copilot app · security",
+  "hook": {
+    "lines": [
+      "Is Claude",
+      "*still* your",
+      "reviewer?"
+    ],
+    "tease": "Both run ==/security-review==. Who wins?"
+  },
+  "new": {
+    "headline": "Review *before the PR.*",
+    "chips": [
+      "Local changes only",
+      "Doesn't edit code"
+    ],
+    "flow": {
+      "from": {
+        "icon": "i-doc",
+        "name": "Your changes"
+      },
+      "via": "/security-review",
+      "to": {
+        "icon": "i-bug",
+        "name": "Findings"
+      }
+    }
+  },
+  "setup": {
+    "headline": "Review, then *look.*",
+    "steps": [
+      "Open a test repo with code scanning",
+      "Run /security-review on a small change",
+      "Find the alerts in the security canvas"
+    ]
+  },
+  "try": {
+    "headline": "Find its *twin.*",
+    "chips": [
+      "Canvas"
+    ],
+    "prompt": "Do any code scanning alerts share a risk with my top /security-review finding? Say which and why. Don't edit any code."
+  },
+  "compare": {
+    "question": "Wait, but how does Claude Code do it?",
+    "with": "Claude Code",
+    "with_icon": "i-term",
+    "rows": [
+      {
+        "icon": "i-doc",
+        "name": "Changes",
+        "copilot": "1 command",
+        "claude": "1 command",
+        "edge": false
+      },
+      {
+        "icon": "i-shield",
+        "name": "Repo alerts",
+        "copilot": "Canvas",
+        "claude": "Command",
+        "edge": true
+      }
+    ],
+    "headline": "Same review. *One canvas.*"
+  },
+  "issue": 9,
+  "source": {
+    "name": "GitHub Blog",
+    "date": "Dec 2, 2026",
+    "url": "https://blog.github.com/security/application-security/how-do-you-build-securely-when-ai-is-writing-more-of-the-code"
+  },
+  "compare_source": {
+    "name": "Claude Code docs",
+    "url": "https://code.claude.com/docs/en/claude-security",
+    "checked": "Dec 3, 2026"
+  }
+}

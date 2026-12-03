@@ -1,0 +1,93 @@
+{
+  "issue": 9,
+  "slug": "009-the-same-risk-test",
+  "title": "The Same-Risk Test",
+  "document_title": "Agent Field Notes No. 009 — The Same-Risk Test",
+  "format": "gif",
+  "created": "2026-12-03",
+  "source": {
+    "name": "GitHub Blog",
+    "title": "How do you build securely when AI is writing more of the code?",
+    "url": "https://blog.github.com/security/application-security/how-do-you-build-securely-when-ai-is-writing-more-of-the-code",
+    "published": "2026-12-02"
+  },
+  "compare_source": {
+    "name": "Claude Code docs",
+    "url": "https://code.claude.com/docs/en/claude-security",
+    "checked": "2026-12-03",
+    "pages": [
+      "https://code.claude.com/docs/en/security-guidance",
+      "https://code.claude.com/docs/en/claude-security",
+      "https://code.claude.com/docs/en/commands"
+    ]
+  },
+  "verified_facts": [
+    {
+      "source": "copilot",
+      "claim": "GitHub's post is dated December 2, 2026",
+      "quote": "Pierre Tempel ( @turbo )\nDecember 2, 2026 | 7 minutes"
+    },
+    {
+      "source": "copilot",
+      "claim": "/security-review runs in the Copilot app, Copilot CLI and Copilot Chat in VS Code on your active changes, before you open a pull request",
+      "quote": "Before you open a pull request, run /security-review in the Copilot app, Copilot CLI, or Copilot Chat in VS Code on your active changes."
+    },
+    {
+      "source": "copilot",
+      "claim": "It returns prioritized findings and remediation suggestions, covers local changes only rather than a full repo audit, and doesn't edit your code",
+      "quote": "The review returns prioritized findings and remediation suggestions. It's focused on your local changes, not a full repository audit, and the review itself doesn't edit your code."
+    },
+    {
+      "source": "copilot",
+      "claim": "In the Copilot app, the GitHub security extension brings all code scanning alerts into a security canvas",
+      "quote": "If you're working in the Copilot app, the GitHub security extension brings all code scanning alerts into a security canvas."
+    },
+    {
+      "source": "copilot",
+      "claim": "The same canvas holds the local security review, so new findings and existing alerts sit in one place",
+      "quote": "The same canvas supports the local security review we used earlier, so you can check new changes and act on existing alerts in one place."
+    },
+    {
+      "source": "copilot",
+      "claim": "In the canvas you can find alerts and ask Copilot to explain them without leaving the app",
+      "quote": "You can find alerts, ask Copilot to explain them, and work on fixes without leaving the app."
+    },
+    {
+      "source": "claude",
+      "claim": "Claude Code ships /security-review among the commands included in Claude Code",
+      "quote": "The table below lists all the commands included in Claude Code. Most are built-in commands whose behavior is coded into the CLI."
+    },
+    {
+      "source": "claude",
+      "claim": "Claude Code's /security-review reviews your branch's diff against origin's default branch for security vulnerabilities",
+      "quote": "Analyze the changes on your current branch for security vulnerabilities. Reviews the diff between your branch and origin's default branch, identifying risks like injection, auth issues, and data exposure."
+    },
+    {
+      "source": "claude",
+      "claim": "The Claude Security plugin is something you install to scan for vulnerabilities in a Claude Code session",
+      "quote": "Install the Claude Security plugin to scan your codebase for vulnerabilities in a Claude Code session and turn findings into patches you review and apply."
+    },
+    {
+      "source": "claude",
+      "claim": "The plugin's hosted-findings command applies if your org uses the managed Claude Security product",
+      "quote": "If your organization uses the managed Claude Security product,"
+    },
+    {
+      "source": "claude",
+      "claim": "That Claude Security plugin command shows the managed product's findings in your session",
+      "quote": "shows its findings in your session."
+    },
+    {
+      "source": "claude",
+      "claim": "The managed Claude Security product is available on the Enterprise plan",
+      "quote": "product, available on the Enterprise plan."
+    }
+  ],
+  "review": {
+    "turns": 1,
+    "research": 1,
+    "reviews": 1,
+    "writer_model": "claude-opus-5.5 · effort max · 952k prompt / 48k output tokens",
+    "reviewer_model": "claude-opus-5.5 · effort max · 952k prompt / 48k output tokens"
+  }
+}
