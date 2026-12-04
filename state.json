@@ -120,7 +120,7 @@
       "issue": 9,
       "slug": "009-the-same-risk-test",
       "title": "The Same-Risk Test",
-      "status": "scheduled",
+      "status": "published",
       "format": "gif",
       "created": "2026-12-03",
       "source_url": "https://blog.github.com/security/application-security/how-do-you-build-securely-when-ai-is-writing-more-of-the-code",
@@ -128,7 +128,8 @@
       "external_id": "agent-field-notes-009",
       "post_id": "6b115e91181d113caa10d566",
       "scheduled_for": "2026-12-04T10:00:00-03:00",
-      "content_hash": "e1a71934a40ad758"
+      "content_hash": "e1a71934a40ad758",
+      "platform_url": "https://www.linkedin.com/feed/update/urn:li:share:7534603010216353793/"
     },
     {
       "issue": 10,
