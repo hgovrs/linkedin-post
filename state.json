@@ -105,7 +105,7 @@
       "issue": 8,
       "slug": "008-the-hostname-test",
       "title": "The Hostname Test",
-      "status": "scheduled",
+      "status": "published",
       "format": "gif",
       "created": "2026-12-02",
       "source_url": "https://blog.github.com/engineering/engineering-principles/building-the-agent-host-protocol-for-sessions-that-continue-across-devices#using-the-agent-host-protocol",
@@ -113,7 +113,8 @@
       "external_id": "agent-field-notes-008",
       "post_id": "6b0fe848e491e0ab02fbf05f",
       "scheduled_for": "2026-12-03T10:00:00-03:00",
-      "content_hash": "2fcdb65c794d7b61"
+      "content_hash": "2fcdb65c794d7b61",
+      "platform_url": "https://www.linkedin.com/feed/update/urn:li:share:7534240505706995712/"
     },
     {
       "issue": 9,
@@ -128,6 +129,20 @@
       "post_id": "6b115e91181d113caa10d566",
       "scheduled_for": "2026-12-04T10:00:00-03:00",
       "content_hash": "e1a71934a40ad758"
+    },
+    {
+      "issue": 10,
+      "slug": "010-the-why-it-failed-test",
+      "title": "The Why-It-Failed Test",
+      "status": "scheduled",
+      "format": "gif",
+      "created": "2026-12-04",
+      "source_url": "https://blog.github.com/changelog/2026-12-03-connect-azure-devops-trello-cypress-and-more-to-copilot#new-services-you-can-connect",
+      "compare_url": "https://code.claude.com/docs/en/mcp",
+      "external_id": "agent-field-notes-010",
+      "post_id": "6b127590f2b0bf077327cebf",
+      "scheduled_for": "2026-12-05T10:00:00-03:00",
+      "content_hash": "09bb770a3e7fc617"
     }
   ],
   "skipped": [],
@@ -139,6 +154,7 @@
     "2026-12-01": 1,
     "2026-12-02": 1,
     "2026-12-03": 1,
-    "2026-12-04": 1
+    "2026-12-04": 1,
+    "2026-12-05": 1
   }
 }

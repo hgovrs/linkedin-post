@@ -1,0 +1,85 @@
+{
+  "title": "The Why-It-Failed Test",
+  "topic": "Copilot app · connectors",
+  "hook": {
+    "lines": [
+      "Is Copilot",
+      "now *ahead*",
+      "of Claude?"
+    ],
+    "tease": "The Copilot app gets ==17 more connectors=="
+  },
+  "new": {
+    "headline": "17 more services to *connect.*",
+    "chips": [
+      "Public preview",
+      "Org admin opt-in"
+    ],
+    "flow": {
+      "from": {
+        "icon": "i-desktop",
+        "name": "Copilot app"
+      },
+      "via": "GitHub-verified MCP",
+      "to": {
+        "icon": "i-bug",
+        "name": "Cypress Cloud"
+      }
+    }
+  },
+  "setup": {
+    "headline": "Connect *Cypress.*",
+    "steps": [
+      "Have a Cypress admin turn on Cloud MCP",
+      "Open Customize in the Copilot app",
+      "Select Connect on Cypress"
+    ]
+  },
+  "try": {
+    "headline": "Ask *why it failed.*",
+    "chips": [
+      "Connectors"
+    ],
+    "prompt": "Find my latest failed run in Cypress Cloud. Which test failed, and why?\n\nJust explain. Don't change any code."
+  },
+  "compare": {
+    "question": "Wait, but how does Claude Code do it?",
+    "with": "Claude Code",
+    "with_icon": "i-term",
+    "rows": [
+      {
+        "icon": "i-card",
+        "name": "Plans",
+        "copilot": "All plans",
+        "claude": "Pro and up",
+        "edge": true
+      },
+      {
+        "icon": "i-desktop",
+        "name": "Setup UI",
+        "copilot": "Built in",
+        "claude": "Built in",
+        "edge": false
+      },
+      {
+        "icon": "i-shield",
+        "name": "Verified",
+        "copilot": "Yes",
+        "claude": "Yes",
+        "edge": false
+      }
+    ],
+    "headline": "Same idea. *Every plan.*"
+  },
+  "issue": 10,
+  "source": {
+    "name": "GitHub Changelog",
+    "date": "Dec 3, 2026",
+    "url": "https://blog.github.com/changelog/2026-12-03-connect-azure-devops-trello-cypress-and-more-to-copilot#new-services-you-can-connect"
+  },
+  "compare_source": {
+    "name": "Claude Code docs",
+    "url": "https://code.claude.com/docs/en/mcp",
+    "checked": "Dec 4, 2026"
+  }
+}

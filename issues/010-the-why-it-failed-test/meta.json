@@ -1,0 +1,113 @@
+{
+  "issue": 10,
+  "slug": "010-the-why-it-failed-test",
+  "title": "The Why-It-Failed Test",
+  "document_title": "Agent Field Notes No. 010 — The Why-It-Failed Test",
+  "format": "gif",
+  "created": "2026-12-04",
+  "source": {
+    "name": "GitHub Changelog",
+    "title": "Connect Azure DevOps, Trello, Cypress, and more to Copilot",
+    "url": "https://blog.github.com/changelog/2026-12-03-connect-azure-devops-trello-cypress-and-more-to-copilot#new-services-you-can-connect",
+    "published": "2026-12-03"
+  },
+  "compare_source": {
+    "name": "Claude Code docs",
+    "url": "https://code.claude.com/docs/en/mcp",
+    "checked": "2026-12-04",
+    "pages": [
+      "https://code.claude.com/docs/en/mcp",
+      "https://code.claude.com/docs/en/desktop",
+      "https://code.claude.com/docs/en/feature-availability"
+    ]
+  },
+  "verified_facts": [
+    {
+      "source": "copilot",
+      "claim": "Copilot can now connect 17 more services through connectors, which are GitHub-verified MCP servers.",
+      "quote": "You can now connect 17 more services to GitHub Copilot using connectors, which are GitHub-verified MCP servers."
+    },
+    {
+      "source": "copilot",
+      "claim": "The new services include Azure DevOps, Trello and Cypress.",
+      "quote": "Connect Azure DevOps, Trello, Cypress, and more to Copilot"
+    },
+    {
+      "source": "copilot",
+      "claim": "The Cypress connector inspects Cypress Cloud test results and failures.",
+      "quote": "Cypress : Inspect Cypress Cloud test results and failures."
+    },
+    {
+      "source": "copilot",
+      "claim": "Copilot can find out why a test failed in Cypress Cloud, in the same session.",
+      "quote": "For example, you can ask Copilot to implement an Azure DevOps work item, or have it find out why a test failed in Cypress Cloud and fix the code in the same session."
+    },
+    {
+      "source": "copilot",
+      "claim": "In the Copilot app: open Customize and select Connect on the service.",
+      "quote": "Copilot app : Open Customize and select Connect on the service you want."
+    },
+    {
+      "source": "copilot",
+      "claim": "Public preview on all Copilot plans; on Copilot Business or Enterprise an admin must enable the Editor preview features policy.",
+      "quote": "Connectors are in public preview for all Copilot plans. With Copilot Business or Copilot Enterprise, an admin needs to enable the Editor preview features policy."
+    },
+    {
+      "source": "copilot",
+      "claim": "An admin adds the new connectors if the MCP allowlist lists them individually.",
+      "quote": "If your enterprise's MCP allowlist lists connectors individually rather than with a wildcard, an admin also needs to add the new connectors to it."
+    },
+    {
+      "source": "copilot",
+      "claim": "Azure DevOps needs a Microsoft Entra ID account; a Cypress Cloud admin must turn on the Cloud MCP integration.",
+      "quote": "Some services have their own requirements. For example, Azure DevOps needs a Microsoft Entra ID account, and a Cypress Cloud admin needs to turn on the Cloud MCP integration."
+    },
+    {
+      "source": "claude",
+      "claim": "Claude Code Desktop has a connectors UI.",
+      "quote": "Connectors UI for local and SSH sessions, or settings files"
+    },
+    {
+      "source": "claude",
+      "claim": "In Claude Code Desktop, connectors are MCP servers with a graphical setup flow.",
+      "quote": "Connectors are MCP servers with a graphical setup flow."
+    },
+    {
+      "source": "claude",
+      "claim": "The Anthropic Directory has verified listings.",
+      "quote": "the address matches a verified listing in the Anthropic Directory. The connector takes the listing's name, not the name you typed."
+    },
+    {
+      "source": "claude",
+      "claim": "Claude Code's connectors load only with a claude.ai subscription sign-in.",
+      "quote": "Connectors from claude.ai are fetched only when your active authentication method is a claude.ai subscription login."
+    },
+    {
+      "source": "claude",
+      "claim": "Only connectors from claude.ai need the subscription sign-in; MCP servers are listed among features available on every provider.",
+      "quote": "connectors from claude.ai load only when your claude.ai subscription is the active authentication method"
+    },
+    {
+      "source": "claude",
+      "claim": "A claude.ai subscription means the Pro, Max, Ultra, Team or Enterprise plan.",
+      "quote": "you sign in with a claude.ai account on the Pro, Max, Ultra, Team, or Enterprise plan"
+    },
+    {
+      "source": "claude",
+      "claim": "Connectors aren't loaded when a provider like Amazon Bedrock is active.",
+      "quote": "A third-party provider such as Amazon Bedrock or Google Cloud's Agent Platform is active"
+    },
+    {
+      "source": "claude",
+      "claim": "Without a connector, you add MCP servers yourself via settings files.",
+      "quote": "For integrations not in the connector directory, add MCP servers manually via settings files."
+    }
+  ],
+  "review": {
+    "turns": 2,
+    "research": 1,
+    "reviews": 2,
+    "writer_model": "claude-opus-5.5 · effort max · 952k prompt / 48k output tokens",
+    "reviewer_model": "claude-opus-5.5 · effort max · 952k prompt / 48k output tokens"
+  }
+}
