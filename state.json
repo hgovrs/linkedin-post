@@ -135,7 +135,7 @@
       "issue": 10,
       "slug": "010-the-why-it-failed-test",
       "title": "The Why-It-Failed Test",
-      "status": "scheduled",
+      "status": "published",
       "format": "gif",
       "created": "2026-12-04",
       "source_url": "https://blog.github.com/changelog/2026-12-03-connect-azure-devops-trello-cypress-and-more-to-copilot#new-services-you-can-connect",
@@ -143,10 +143,17 @@
       "external_id": "agent-field-notes-010",
       "post_id": "6b127590f2b0bf077327cebf",
       "scheduled_for": "2026-12-05T10:00:00-03:00",
-      "content_hash": "09bb770a3e7fc617"
+      "content_hash": "09bb770a3e7fc617",
+      "platform_url": "https://www.linkedin.com/feed/update/urn:li:share:7534965653896675328/"
     }
   ],
-  "skipped": [],
+  "skipped": [
+    {
+      "date": "2026-12-06",
+      "reason": "The only candidate is the Agent Host Protocol post: its one hands-on Copilot app section (#using-the-agent-host-protocol, with the Experimental > Direct Connections setup) is already covered, and its other sections are engineering background that give no setup steps, plan or status for something a reader could try today or fairly compare with Claude Code.",
+      "checked_at": "2026-12-05T14:53-03:00"
+    }
+  ],
   "attempts": {
     "2026-11-27": 1,
     "2026-11-28": 1,
@@ -156,6 +163,7 @@
     "2026-12-02": 1,
     "2026-12-03": 1,
     "2026-12-04": 1,
-    "2026-12-05": 1
+    "2026-12-05": 1,
+    "2026-12-06": 1
   }
 }
