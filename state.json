@@ -152,6 +152,11 @@
       "date": "2026-12-06",
       "reason": "The only candidate is the Agent Host Protocol post: its one hands-on Copilot app section (#using-the-agent-host-protocol, with the Experimental > Direct Connections setup) is already covered, and its other sections are engineering background that give no setup steps, plan or status for something a reader could try today or fairly compare with Claude Code.",
       "checked_at": "2026-12-05T14:53-03:00"
+    },
+    {
+      "date": "2026-12-06",
+      "reason": "The only candidate's hands-on Copilot app section (#using-the-agent-host-protocol) is already covered, and its remaining sections are engineering background that point to a separate post for usage, giving no Copilot app steps to try and no plan, status or default, so there's no new, sourced comparison with Claude Code to make today.",
+      "checked_at": "2026-12-05T20:58-03:00"
     }
   ],
   "attempts": {
@@ -164,6 +169,6 @@
     "2026-12-03": 1,
     "2026-12-04": 1,
     "2026-12-05": 1,
-    "2026-12-06": 1
+    "2026-12-06": 2
   }
 }
