@@ -172,6 +172,11 @@
       "date": "2026-12-08",
       "reason": "The only candidate's try-it-today section (adding an Agent Host Protocol host in the Copilot app) is already covered, and its other sections are protocol background with no Copilot app steps, plan or status to try, so there's no fresh, honest edge over Claude Code to show today.",
       "checked_at": "2026-12-07T19:43-03:00"
+    },
+    {
+      "date": "2026-12-08",
+      "reason": "The only candidate's try-today Copilot app section (#using-the-agent-host-protocol, Experimental > Direct Connections) is already covered, and its other sections are engineering background that give no setup steps, status or plan for session continuity, so there's no sourced, fair edge over Claude Code's documented Remote Control and cloud sessions.",
+      "checked_at": "2026-12-08T05:07-03:00"
     }
   ],
   "attempts": {
@@ -186,6 +191,6 @@
     "2026-12-05": 1,
     "2026-12-06": 2,
     "2026-12-07": 2,
-    "2026-12-08": 1
+    "2026-12-08": 2
   }
 }
