@@ -177,6 +177,11 @@
       "date": "2026-12-08",
       "reason": "The only candidate's try-today Copilot app section (#using-the-agent-host-protocol, Experimental > Direct Connections) is already covered, and its other sections are engineering background that give no setup steps, status or plan for session continuity, so there's no sourced, fair edge over Claude Code's documented Remote Control and cloud sessions.",
       "checked_at": "2026-12-08T05:07-03:00"
+    },
+    {
+      "date": "2026-12-09",
+      "reason": "no new stories in the feeds",
+      "checked_at": "2026-12-08T18:18-03:00"
     }
   ],
   "attempts": {
