@@ -182,6 +182,11 @@
       "date": "2026-12-09",
       "reason": "no new stories in the feeds",
       "checked_at": "2026-12-08T18:18-03:00"
+    },
+    {
+      "date": "2026-12-09",
+      "reason": "no new stories in the feeds",
+      "checked_at": "2026-12-09T03:04-03:00"
     }
   ],
   "attempts": {
