@@ -1,21 +1,28 @@
 """Candidate stories for Agent Field Notes: English, dated, recent, not yet covered.
 
 Theme: changes to the GitHub Copilot app (each edition compares one with Claude Code, see claude_docs.py).
-Feeds are read in priority order (GitHub Changelog's Copilot label first); only posts that mention the
+Feeds are read in priority order (the GitHub Changelog's Copilot items first); only posts that mention the
 Copilot app are kept. Each candidate carries the article text with its section headings and anchors, so
 the writer can quote it and cite a section.
+
+GitHub moved its blog from github.blog to blog.github.com, and the old Copilot label and category feeds now
+redirect to the site-wide feeds, which hold only the latest 10 posts of every topic. So each site-wide feed
+is paged back over the whole window and filtered by the Copilot categories its items carry.
 """
 import html
 import re
+import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 import xml.etree.ElementTree as ET
 
 FEEDS = [
-    ("GitHub Changelog", "https://github.blog/changelog/label/copilot/feed/"),
-    ("GitHub Blog", "https://github.blog/ai-and-ml/github-copilot/feed/"),
+    ("GitHub Changelog", "https://blog.github.com/changelog/feed/"),
+    ("GitHub Blog", "https://blog.github.com/feed/"),
 ]
+TOPIC = re.compile(r"\bCopilot\b", re.I)  # an item is kept when one of its feed categories names Copilot
+MAX_PAGES = 15  # 10 items a page; the changelog posts about 90 items in 30 days
 FOCUS = re.compile(r"\bCopilot app\b")  # the theme; set to None to take every Copilot story
 UA = "Mozilla/5.0 (compatible; agent-field-notes/1.0; +https://github.com/hgovrs/linkedin-post)"
 END_MARKERS = ("Related Posts", "Related posts", "Subscribe to our developer newsletter", "Back to top",
@@ -34,17 +41,37 @@ def clean(fragment):
     return re.sub(r"[ \t\r\f\v]+", " ", text).strip()
 
 
-def feed_items(name, url):
-    root = ET.fromstring(get(url))
-    for it in root.iter("item"):
+def canonical(url):
+    """One spelling per page, so a story is "covered" whether it was saved under github.blog or blog.github.com."""
+    page, hash_, anchor = url.strip().partition("#")
+    page = re.sub(r"^https?://(?:www\.)?(?:github\.blog|blog\.github\.com)(?=/|$)", "https://blog.github.com", page)
+    return page.rstrip("/") + hash_ + anchor
+
+
+def feed_items(name, url, since, errors, max_pages=MAX_PAGES):
+    """Copilot items published since `since`, paging back through a site-wide feed until it is older than that."""
+    for page in range(1, max_pages + 1):
         try:
-            when = parsedate_to_datetime(it.findtext("pubDate") or "")
-        except (TypeError, ValueError):
-            continue
-        link = (it.findtext("link") or "").strip().rstrip("/")
-        if link.startswith("https://"):
-            yield {"source": name, "title": html.unescape(it.findtext("title") or "").strip(),
-                   "url": link, "published": when.astimezone(timezone.utc)}
+            root = ET.fromstring(get(url if page == 1 else f"{url}?paged={page}"))
+        except Exception as exc:
+            past_the_end = page > 1 and isinstance(exc, urllib.error.HTTPError) and exc.code == 404
+            if not past_the_end:
+                errors.append(f"{name} (page {page}): {type(exc).__name__}")
+            return
+        oldest = None
+        for it in root.iter("item"):
+            try:
+                when = parsedate_to_datetime(it.findtext("pubDate") or "").astimezone(timezone.utc)
+            except (TypeError, ValueError):
+                continue
+            oldest = when if oldest is None else min(oldest, when)
+            link = canonical(it.findtext("link") or "")
+            topics = [c.text or "" for c in it.findall("category")]
+            if when >= since and link.startswith("https://") and any(TOPIC.search(t) for t in topics):
+                yield {"source": name, "title": html.unescape(it.findtext("title") or "").strip(),
+                       "url": link, "published": when}
+        if oldest is None or oldest < since:
+            return
 
 
 def article(url):
@@ -74,7 +101,7 @@ def article(url):
 
 
 def covered(state):
-    return {e.get("source_url", "") for e in state.get("editions", []) if e.get("source_url")}
+    return {canonical(e["source_url"]) for e in state.get("editions", []) if e.get("source_url")}
 
 
 def candidates(state, days=30, limit=6, max_chars=30000):
@@ -83,11 +110,7 @@ def candidates(state, days=30, limit=6, max_chars=30000):
     since = datetime.now(timezone.utc) - timedelta(days=days)
     found, errors = [], []
     for name, url in FEEDS:
-        try:
-            items = [i for i in feed_items(name, url) if i["published"] >= since]
-        except Exception as exc:  # one broken feed must not stop the others
-            errors.append(f"{name}: {type(exc).__name__}")
-            continue
+        items = list(feed_items(name, url, since, errors))  # one broken feed must not stop the others
         items.sort(key=lambda i: i["published"], reverse=True)
         found.extend(items)
     picked = []

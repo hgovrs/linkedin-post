@@ -86,7 +86,7 @@ python3 zernio.py accounts
 | `daily.py` | Orchestrator: plan, write, render, schedule, run, ping |
 | `writer.py`, `prompts/` | Isolated Copilot sessions, validation, writing and review prompts |
 | `PRODUCT.md`, `design_context.py` | Confirmed product context and explicit Impeccable criteria for daily generation/review |
-| `sources.py` | Feeds and article text (only Copilot app posts this week: `FOCUS`) |
+| `sources.py` | Feeds and article text: Copilot items from the site-wide blog.github.com feeds, paged back 30 days; only Copilot app posts (`FOCUS`) |
 | `claude_docs.py` | Claude Code docs index and pages for the comparison |
 | `gif.py`, `template/anim.*` | Deterministic animation, frame capture and GIF encoding |
 | `zernio.py`, `zernio.json` | Zernio client for this project only |
