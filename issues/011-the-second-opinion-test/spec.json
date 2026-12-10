@@ -1,0 +1,85 @@
+{
+  "title": "The Second Opinion Test",
+  "topic": "Copilot app · model picker",
+  "hook": {
+    "lines": [
+      "Is Claude",
+      "*all* you",
+      "need?"
+    ],
+    "tease": "Copilot app now has ==Gemini 4 Neon=="
+  },
+  "new": {
+    "headline": "Gemini joins *the picker.*",
+    "chips": [
+      "Generally available",
+      "Pro+, Max, org plans"
+    ],
+    "flow": {
+      "from": {
+        "icon": "i-desktop",
+        "name": "Copilot app"
+      },
+      "via": "model picker",
+      "to": {
+        "icon": "i-spark",
+        "name": "Gemini 4 Neon"
+      }
+    }
+  },
+  "setup": {
+    "headline": "Make the *switch.*",
+    "steps": [
+      "Open a scratch copy of a repo you know",
+      "Open the model picker",
+      "Select Gemini 4 Neon"
+    ]
+  },
+  "try": {
+    "headline": "Ask for *receipts.*",
+    "chips": [
+      "Gemini 4 Neon"
+    ],
+    "prompt": "Review my last commit. Name up to 3 real bugs with file and line, or say none.\n\nRead only. Don't change any code."
+  },
+  "compare": {
+    "question": "Wait, but how does Claude Code do it?",
+    "with": "Claude Code",
+    "with_icon": "i-term",
+    "rows": [
+      {
+        "icon": "i-spark",
+        "name": "Gemini",
+        "copilot": "Built in",
+        "claude": "Unsupported",
+        "edge": true
+      },
+      {
+        "icon": "i-desktop",
+        "name": "Model picker",
+        "copilot": "Yes",
+        "claude": "Yes",
+        "edge": false
+      },
+      {
+        "icon": "i-shield",
+        "name": "Admin limits",
+        "copilot": "Yes",
+        "claude": "Yes",
+        "edge": false
+      }
+    ],
+    "headline": "Same idea. *Plus Gemini.*"
+  },
+  "issue": 11,
+  "source": {
+    "name": "GitHub Changelog",
+    "date": "Nov 18, 2026",
+    "url": "https://blog.github.com/changelog/2026-11-18-gemini-4-neon-in-github-copilot"
+  },
+  "compare_source": {
+    "name": "Claude Code docs",
+    "url": "https://code.claude.com/docs/en/llm-gateway",
+    "checked": "Dec 10, 2026"
+  }
+}
