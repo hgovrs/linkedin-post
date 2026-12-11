@@ -1,0 +1,24 @@
+Copilot does it better than Claude? For this one, I think it does.
+
+Since December 10, the model in the GitHub Copilot app can write a short JavaScript program that chains tool calls and returns only the final result. GitHub says fewer round trips mean faster multi-step tasks and lower token spend on predictable workflows.
+
+It's programmatic tool calling: public preview, all GitHub Copilot plans, off by default. On app v1.7.0+, enable it under Settings → Experimental; it applies to new sessions. On Copilot Business and Copilot Enterprise, access follows your org's existing Copilot policies.
+
+Wait, but how does Claude Code do it? Its docs describe Code Mode, experimental and off by default: Claude writes JavaScript that makes several tool calls in one step. Same idea. But you need an environment variable and the CLI in a terminal. It doesn't work with the VS Code panel, the Desktop app or cloud sessions.
+
+The Copilot app gets my vote: one setting, no terminal, no env var.
+
+What I'd try first, in a test repo:
+"Count TODOs per file in this repo. Show only the top 3. Did you use run_program?
+
+Don't change any files."
+
+The GIF walks through it.
+
+Copilot app or Claude Code for this? Tell me why in the comments.
+
+#GitHubCopilot #ClaudeCode #DevTools
+
+Sources:
+GitHub Changelog: https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot
+Claude Code docs: https://code.claude.com/docs/en/code-mode
