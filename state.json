@@ -165,7 +165,7 @@
       "issue": 12,
       "slug": "012-the-todo-tally-test",
       "title": "The TODO Tally Test",
-      "status": "scheduled",
+      "status": "published",
       "format": "gif",
       "created": "2026-12-10",
       "source_url": "https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot",
@@ -173,7 +173,22 @@
       "external_id": "agent-field-notes-012",
       "post_id": "6b1b645513914ca5d156cd8c",
       "scheduled_for": "2026-12-11T10:00:00-03:00",
-      "content_hash": "5eb1881943268595"
+      "content_hash": "5eb1881943268595",
+      "platform_url": "https://www.linkedin.com/feed/update/urn:li:share:7537139825586462720/"
+    },
+    {
+      "issue": 13,
+      "slug": "013-the-second-opinion-test",
+      "title": "The Second Opinion Test",
+      "status": "scheduled",
+      "format": "gif",
+      "created": "2026-12-11",
+      "source_url": "https://blog.github.com/changelog/2026-12-11-gpt-6-3-astra-in-github-copilot",
+      "compare_url": "https://code.claude.com/docs/en/llm-gateway",
+      "external_id": "agent-field-notes-013",
+      "post_id": "6b1cb34bae34451967a09ba9",
+      "scheduled_for": "2026-12-12T10:00:00-03:00",
+      "content_hash": "111485e10cf25f34"
     }
   ],
   "skipped": [
@@ -237,6 +252,7 @@
     "2026-12-07": 2,
     "2026-12-08": 2,
     "2026-12-10": 1,
-    "2026-12-11": 1
+    "2026-12-11": 1,
+    "2026-12-12": 1
   }
 }

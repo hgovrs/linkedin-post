@@ -1,0 +1,83 @@
+{
+  "issue": 13,
+  "slug": "013-the-second-opinion-test",
+  "title": "The Second Opinion Test",
+  "document_title": "Agent Field Notes No. 013 — The Second Opinion Test",
+  "format": "gif",
+  "created": "2026-12-11",
+  "source": {
+    "name": "GitHub Changelog",
+    "title": "GPT-6.3 Astra in GitHub Copilot",
+    "url": "https://blog.github.com/changelog/2026-12-11-gpt-6-3-astra-in-github-copilot",
+    "published": "2026-12-12"
+  },
+  "compare_source": {
+    "name": "Claude Code docs",
+    "url": "https://code.claude.com/docs/en/llm-gateway",
+    "checked": "2026-12-11",
+    "pages": [
+      "https://code.claude.com/docs/en/model-config",
+      "https://code.claude.com/docs/en/desktop",
+      "https://code.claude.com/docs/en/llm-gateway"
+    ]
+  },
+  "verified_facts": [
+    {
+      "source": "copilot",
+      "claim": "GPT-6.3 Astra, OpenAI's latest Astra model, is generally available in GitHub Copilot (status chip: Generally available).",
+      "quote": "GPT-6.3 Astra, OpenAI's latest Astra model, is now generally available in GitHub Copilot."
+    },
+    {
+      "source": "copilot",
+      "claim": "It's for Copilot Pro+, Max, Business and Enterprise, and you select it in the model picker; the listed places include the GitHub Copilot app.",
+      "quote": "GPT-6.3 Astra is available to Copilot Pro+, Max, Business, and Enterprise users. You can select the model in the model picker in:"
+    },
+    {
+      "source": "copilot",
+      "claim": "Rollout is gradual (chip: Gradual rollout).",
+      "quote": "Rollout will be gradual. Check back soon if you don't see it yet."
+    },
+    {
+      "source": "copilot",
+      "claim": "It's billed at provider list pricing under usage-based billing.",
+      "quote": "This model is billed at provider list pricing under usage-based billing."
+    },
+    {
+      "source": "copilot",
+      "claim": "Business and Enterprise admins manage access through the model policy in Copilot settings (row: Admins, Can limit).",
+      "quote": "Copilot Enterprise and Copilot Business plan administrators can manage access to GPT-6.3 Astra through the model policy in Copilot settings."
+    },
+    {
+      "source": "copilot",
+      "claim": "It's on unless an admin turned off the global default or disabled this model.",
+      "quote": "Under default model enablement, new models are automatically enabled unless an administrator has turned off the global default or explicitly disables this model."
+    },
+    {
+      "source": "copilot",
+      "claim": "GitHub says GPT-6.3 Astra caught nearly twice as many real issues as GPT-6.1 Sol in code review.",
+      "quote": "In code review, it caught nearly twice as many real issues as GPT-6.1 Sol."
+    },
+    {
+      "source": "claude",
+      "claim": "Claude Code's desktop app has a model picker under the prompt box and you can switch mid-session (row: Switch model, Picker = Picker).",
+      "quote": "in Desktop, select the model from the model picker in the row under the prompt box. You can change the model mid-session from the same picker."
+    },
+    {
+      "source": "claude",
+      "claim": "Its docs say Anthropic doesn't support routing Claude Code to non-Claude models through any gateway (row: OpenAI, Unsupported).",
+      "quote": "Anthropic doesn't endorse, maintain, or audit third-party gateway products, and doesn't support routing Claude Code to non-Claude models through any gateway."
+    },
+    {
+      "source": "claude",
+      "claim": "Admins can restrict which models people run, for example on Claude Enterprise in the admin console (row: Admins, Can limit).",
+      "quote": "Organization admins on Claude Enterprise plans restrict which models members can run by disabling individual models in the claude.ai admin console."
+    }
+  ],
+  "review": {
+    "turns": 1,
+    "research": 1,
+    "reviews": 1,
+    "writer_model": "claude-opus-5.5 · effort max · 952k prompt / 48k output tokens",
+    "reviewer_model": "claude-opus-5.5 · effort max · 952k prompt / 48k output tokens"
+  }
+}

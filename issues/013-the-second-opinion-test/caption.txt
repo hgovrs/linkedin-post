@@ -1,0 +1,23 @@
+Is Claude still enough? Honestly, I want more than one lab in my picker.
+
+GPT-6.3 Astra, OpenAI's latest Astra model, is now generally available in GitHub Copilot, including the Copilot app's model picker. It's for Copilot Pro+, Max, Business and Enterprise. Rollout is gradual. It's billed at provider list pricing under usage-based billing. Business and Enterprise admins manage it through the model policy in Copilot settings; it's on unless they've turned off the global default or disabled it.
+
+Wait, but how does Claude Code do it? Its docs show a model picker under the prompt box in the desktop app, and you can switch mid-session. Admins can restrict models too. But its docs say Anthropic doesn't support routing Claude Code to non-Claude models through any gateway.
+
+That's my edge: same picker, plus a second opinion from another lab before I merge. GitHub says GPT-6.3 Astra caught nearly twice as many real issues as GPT-6.1 Sol in code review.
+
+What I'd try first, on a throwaway branch:
+
+Review this branch's diff. List only real issues, with file and line. If none, say so.
+
+Don't change any code.
+
+The GIF walks through it.
+
+Copilot app or Claude Code for your next review? Tell me why in the comments.
+
+#GitHubCopilot #ClaudeCode #CodeReview
+
+Sources:
+GitHub Changelog: https://blog.github.com/changelog/2026-12-11-gpt-6-3-astra-in-github-copilot
+Claude Code docs: https://code.claude.com/docs/en/llm-gateway
