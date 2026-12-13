@@ -1,0 +1,23 @@
+Is Copilot better in IntelliJ? For this one, I think it is.
+
+As of GitHub's Nov 30 changelog, when you open a session from the GitHub Copilot app, IntelliJ IDEA takes you directly to it, so you can pick up where you left off. You need the latest GitHub Copilot plugin and JetBrains IDEs 2025.3 or later (2025.2 is no longer supported). The post names no plan or preview label.
+
+Wait, but how does Claude Code do it? Its JetBrains plugin runs the CLI in your IDE's terminal and doesn't bundle it, so you install both. Sessions move too: a CLI session can open in the Claude Desktop app, which continues the same session rather than a copy. That's a tie.
+
+Where the Copilot app comes out ahead: in IntelliJ, GitHub's post only asks for the GitHub Copilot plugin. Honestly? One less install. I'll take it.
+
+What I'd try first, on a test repo:
+
+"List the 3 files a new dev should read first in this repo, and why.
+
+Read only. Don't change any files."
+
+Then open that session from the Copilot app and check IntelliJ IDEA lands on it. The GIF walks through it.
+
+Copilot app or Claude Code for agent work in your JetBrains IDE? Tell me why in the comments.
+
+#GitHubCopilot #JetBrains #ClaudeCode
+
+Sources:
+GitHub Changelog: https://blog.github.com/changelog/2026-11-30-automation-and-more-in-github-copilot-for-jetbrains#continue-your-github-copilot-app-sessions-in-intellij-idea
+Claude Code docs: https://code.claude.com/docs/en/jetbrains

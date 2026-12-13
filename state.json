@@ -180,7 +180,7 @@
       "issue": 13,
       "slug": "013-the-second-opinion-test",
       "title": "The Second Opinion Test",
-      "status": "scheduled",
+      "status": "published",
       "format": "gif",
       "created": "2026-12-11",
       "source_url": "https://blog.github.com/changelog/2026-12-11-gpt-6-3-astra-in-github-copilot",
@@ -188,7 +188,22 @@
       "external_id": "agent-field-notes-013",
       "post_id": "6b1cb34bae34451967a09ba9",
       "scheduled_for": "2026-12-12T10:00:00-03:00",
-      "content_hash": "111485e10cf25f34"
+      "content_hash": "111485e10cf25f34",
+      "platform_url": "https://www.linkedin.com/feed/update/urn:li:share:7537502091376881664/"
+    },
+    {
+      "issue": 14,
+      "slug": "014-the-handoff-test",
+      "title": "The Handoff Test",
+      "status": "scheduled",
+      "format": "gif",
+      "created": "2026-12-12",
+      "source_url": "https://blog.github.com/changelog/2026-11-30-automation-and-more-in-github-copilot-for-jetbrains#continue-your-github-copilot-app-sessions-in-intellij-idea",
+      "compare_url": "https://code.claude.com/docs/en/jetbrains",
+      "external_id": "agent-field-notes-014",
+      "post_id": "6b1df49d2497b04291a41c26",
+      "scheduled_for": "2026-12-13T10:00:00-03:00",
+      "content_hash": "dacb67d97f69fcb5"
     }
   ],
   "skipped": [
@@ -253,6 +268,7 @@
     "2026-12-08": 2,
     "2026-12-10": 1,
     "2026-12-11": 1,
-    "2026-12-12": 1
+    "2026-12-12": 1,
+    "2026-12-13": 1
   }
 }
