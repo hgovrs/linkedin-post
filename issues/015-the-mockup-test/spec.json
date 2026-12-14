@@ -1,0 +1,82 @@
+{
+  "title": "The Mockup Test",
+  "topic": "Copilot app · images",
+  "hook": {
+    "lines": [
+      "Did Copilot",
+      "*out-draw*",
+      "Claude?"
+    ],
+    "tease": "Copilot app now ==draws your mockups=="
+  },
+  "new": {
+    "headline": "Describe it. Get an *image.*",
+    "chips": [
+      "Generally available",
+      "Uses AI credits"
+    ],
+    "flow": {
+      "from": {
+        "icon": "i-desktop",
+        "name": "Copilot app"
+      },
+      "via": "GPT Image 2.5 Flare",
+      "to": {
+        "icon": "i-doc",
+        "name": "Your project"
+      }
+    }
+  },
+  "setup": {
+    "headline": "Start *clean.*",
+    "steps": [
+      "Use a test project, not your real repo",
+      "Open a Copilot session"
+    ]
+  },
+  "try": {
+    "headline": "Plan a *mockup.*",
+    "chips": [],
+    "prompt": "Describe the settings-screen mockup you'd make for this app and where you'd save it.\n\nDon't generate it yet."
+  },
+  "compare": {
+    "question": "Wait, but how does Claude Code do it?",
+    "with": "Claude Code",
+    "with_icon": "i-term",
+    "rows": [
+      {
+        "icon": "i-desktop",
+        "name": "Preview",
+        "copilot": "In chat",
+        "claude": "Browser",
+        "edge": true
+      },
+      {
+        "icon": "i-doc",
+        "name": "Lands in",
+        "copilot": "Project",
+        "claude": "claude.ai",
+        "edge": true
+      },
+      {
+        "icon": "i-chat",
+        "name": "Refine",
+        "copilot": "Ask again",
+        "claude": "Ask again",
+        "edge": false
+      }
+    ],
+    "headline": "Same brief. *No export.*"
+  },
+  "issue": 15,
+  "source": {
+    "name": "GitHub Changelog",
+    "date": "Dec 10, 2026",
+    "url": "https://blog.github.com/changelog/2026-12-10-image-generation-in-copilot-ga"
+  },
+  "compare_source": {
+    "name": "Claude Code docs",
+    "url": "https://code.claude.com/docs/en/artifacts",
+    "checked": "Dec 13, 2026"
+  }
+}

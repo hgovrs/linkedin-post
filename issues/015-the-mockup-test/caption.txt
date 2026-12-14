@@ -1,0 +1,25 @@
+Did Copilot out-draw Claude? For mockups that land in your project, I think it did.
+
+Image generation in the GitHub Copilot app went GA on December 10. Describe the image in chat, and Copilot makes it with GPT Image 2.5 Flare, previews it in the conversation and saves it to your project. It's for Copilot Pro, Pro+, Business and Enterprise. Org and enterprise owners can manage access; the "Made with AI" watermark is opt-in.
+
+Wait, but how does Claude Code do it? Its docs: run /design with a brief and Claude drafts artboards, published to claude.ai as a Claude Design artifact. You review it in a desktop browser, then export PNG or PDF. Artifacts need a Pro, Max, Ultra, Team or Enterprise plan and /login.
+
+Both refine when you ask. But for a README or prototype image, one chat beats a browser hop and an export.
+
+What I'd try first, in a test project:
+
+Describe the settings-screen mockup you'd make for this app and where you'd save it.
+
+Don't generate it yet.
+
+Generating it afterwards is billed separately and counts toward your AI credits.
+
+The GIF walks through it.
+
+Copilot app or Claude Code for your next mockup? Tell me why in the comments.
+
+#GitHubCopilot #ClaudeCode
+
+Sources:
+GitHub Changelog: https://blog.github.com/changelog/2026-12-10-image-generation-in-copilot-ga
+Claude Code docs: https://code.claude.com/docs/en/artifacts
