@@ -210,7 +210,7 @@
       "issue": 15,
       "slug": "015-the-mockup-test",
       "title": "The Mockup Test",
-      "status": "scheduled",
+      "status": "published",
       "format": "gif",
       "created": "2026-12-13",
       "source_url": "https://blog.github.com/changelog/2026-12-10-image-generation-in-copilot-ga",
@@ -218,7 +218,8 @@
       "external_id": "agent-field-notes-015",
       "post_id": "6b1f4163cf5874255e6c8e7a",
       "scheduled_for": "2026-12-14T10:00:00-03:00",
-      "content_hash": "ea866581bef75224"
+      "content_hash": "ea866581bef75224",
+      "platform_url": "https://www.linkedin.com/feed/update/urn:li:share:7538227039384838145/"
     }
   ],
   "skipped": [
@@ -266,6 +267,11 @@
       "date": "2026-12-10",
       "reason": "no new stories in the feeds",
       "checked_at": "2026-12-09T20:59-03:00"
+    },
+    {
+      "date": "2026-12-15",
+      "reason": "The only uncovered Copilot app change today, working with Word, Excel and PowerPoint files, is outside our editorial scope, and every other option is a leftover section of the two connectors posts we've already covered, so it would repeat news and edges we've already published.",
+      "checked_at": "2026-12-15T03:30-03:00"
     }
   ],
   "attempts": {
@@ -285,6 +291,7 @@
     "2026-12-11": 1,
     "2026-12-12": 1,
     "2026-12-13": 1,
-    "2026-12-14": 1
+    "2026-12-14": 1,
+    "2026-12-15": 1
   }
 }
