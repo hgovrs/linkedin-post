@@ -1,0 +1,117 @@
+{
+  "issue": 16,
+  "slug": "016-the-teammate-test",
+  "title": "The Teammate Test",
+  "document_title": "Agent Field Notes No. 016 — The Teammate Test",
+  "format": "gif",
+  "created": "2026-12-16",
+  "source": {
+    "name": "GitHub Changelog",
+    "title": "Copilot Automations: easier sharing and new tools",
+    "url": "https://blog.github.com/changelog/2026-12-15-copilot-automations-easier-sharing-and-new-tools#copy-and-share-automations",
+    "published": "2026-12-15"
+  },
+  "compare_source": {
+    "name": "Claude Code docs",
+    "url": "https://code.claude.com/docs/en/routines",
+    "checked": "2026-12-16",
+    "pages": [
+      "https://code.claude.com/docs/en/routines",
+      "https://code.claude.com/docs/en/desktop-scheduled-tasks"
+    ]
+  },
+  "verified_facts": [
+    {
+      "source": "copilot",
+      "claim": "Automations can now be copied between repositories and shared with others by link",
+      "quote": "You can now copy automations between repositories and share them with others using a link."
+    },
+    {
+      "source": "copilot",
+      "claim": "A copy goes to another repository you have write access to (Other repo: Copy)",
+      "quote": "Copy an automation directly to another repository you have write access to."
+    },
+    {
+      "source": "copilot",
+      "claim": "Others use the share link to import it into their own repositories (Teammates: By link; flow to Their repo; tease)",
+      "quote": "Share an automation using a link that others can use to import it into their own repositories."
+    },
+    {
+      "source": "copilot",
+      "claim": "Both keep its triggers, tools and prompt",
+      "quote": "Both options preserve the automation's triggers, tools, and prompt."
+    },
+    {
+      "source": "copilot",
+      "claim": "A share link is a snapshot, so changes need a new link",
+      "quote": "When you share an automation, the link captures a snapshot of your automation at the time you create it. If you make changes later, you'll need to generate a new link to share them."
+    },
+    {
+      "source": "copilot",
+      "claim": "Private and internal repos on all paid Copilot plans (chip: All paid plans; step: private test repo)",
+      "quote": "Automations are available in private and internal repositories on all paid Copilot plans."
+    },
+    {
+      "source": "copilot",
+      "claim": "Automations are managed from the GitHub Copilot app's Automations tab (setup step)",
+      "quote": "The Automations tab in the GitHub Copilot app."
+    },
+    {
+      "source": "copilot",
+      "claim": "You create an automation there (setup step)",
+      "quote": "You can create and manage automations from:"
+    },
+    {
+      "source": "copilot",
+      "claim": "Copilot runs automations in the cloud (Runs in: Cloud)",
+      "quote": "Copilot runs autonomously in the cloud, using only the tools you've allowed."
+    },
+    {
+      "source": "copilot",
+      "claim": "Build it once, no recreating it from scratch",
+      "quote": "Once you've built an automation, you can reuse it across repositories without recreating it from scratch."
+    },
+    {
+      "source": "claude",
+      "claim": "Claude Code's cloud scheduled tasks belong to your individual account and are not shared with teammates (Teammates: Not shared)",
+      "quote": "Scheduled tasks belong to your individual claude.ai account. They are not shared with teammates"
+    },
+    {
+      "source": "claude",
+      "claim": "They run in the cloud too (Runs in: Cloud)",
+      "quote": "Scheduled tasks execute on Anthropic-managed cloud infrastructure"
+    },
+    {
+      "source": "claude",
+      "claim": "Cloud scheduled tasks are in research preview",
+      "quote": "Cloud scheduled tasks in Claude Code, which this page covers, are in research preview, including on Enterprise plans."
+    },
+    {
+      "source": "claude",
+      "claim": "They were formerly called routines",
+      "quote": "Create scheduled tasks, formerly routines, that run in the cloud on a schedule, on API calls, or on GitHub events."
+    },
+    {
+      "source": "claude",
+      "claim": "Available on Pro, Max, Ultra, Team and Enterprise plans",
+      "quote": "Scheduled tasks are available on Pro, Max, Ultra, Team, and Enterprise plans."
+    },
+    {
+      "source": "claude",
+      "claim": "A task can work in one or more repos (Other repo: Add repo)",
+      "quote": "select one or more GitHub repositories for Claude to work in."
+    },
+    {
+      "source": "claude",
+      "claim": "A task's repositories can be changed by editing it (Other repo: Add repo)",
+      "quote": "to change the name, prompt, repositories, environment, connectors, or any of the task's triggers."
+    }
+  ],
+  "review": {
+    "turns": 1,
+    "research": 1,
+    "reviews": 1,
+    "writer_model": "claude-opus-5.5 · effort max · 952k prompt / 48k output tokens",
+    "reviewer_model": "claude-opus-5.5 · effort max · 952k prompt / 48k output tokens"
+  }
+}

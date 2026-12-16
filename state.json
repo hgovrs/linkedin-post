@@ -220,6 +220,20 @@
       "scheduled_for": "2026-12-14T10:00:00-03:00",
       "content_hash": "ea866581bef75224",
       "platform_url": "https://www.linkedin.com/feed/update/urn:li:share:7538227039384838145/"
+    },
+    {
+      "issue": 16,
+      "slug": "016-the-teammate-test",
+      "title": "The Teammate Test",
+      "status": "scheduled",
+      "format": "gif",
+      "created": "2026-12-16",
+      "source_url": "https://blog.github.com/changelog/2026-12-15-copilot-automations-easier-sharing-and-new-tools#copy-and-share-automations",
+      "compare_url": "https://code.claude.com/docs/en/routines",
+      "external_id": "agent-field-notes-016",
+      "post_id": "6b22148aae60d69b4d9422c8",
+      "scheduled_for": "2026-12-16T10:00:00-03:00",
+      "content_hash": "f99263907035260d"
     }
   ],
   "skipped": [
@@ -292,6 +306,7 @@
     "2026-12-12": 1,
     "2026-12-13": 1,
     "2026-12-14": 1,
-    "2026-12-15": 1
+    "2026-12-15": 1,
+    "2026-12-16": 1
   }
 }
