@@ -225,7 +225,7 @@
       "issue": 16,
       "slug": "016-the-teammate-test",
       "title": "The Teammate Test",
-      "status": "scheduled",
+      "status": "published",
       "format": "gif",
       "created": "2026-12-16",
       "source_url": "https://blog.github.com/changelog/2026-12-15-copilot-automations-easier-sharing-and-new-tools#copy-and-share-automations",
@@ -233,7 +233,22 @@
       "external_id": "agent-field-notes-016",
       "post_id": "6b22148aae60d69b4d9422c8",
       "scheduled_for": "2026-12-16T10:00:00-03:00",
-      "content_hash": "f99263907035260d"
+      "content_hash": "f99263907035260d",
+      "platform_url": "https://www.linkedin.com/feed/update/urn:li:share:7538951554591092736/"
+    },
+    {
+      "issue": 17,
+      "slug": "017-the-rename-test",
+      "title": "The Rename Test",
+      "status": "scheduled",
+      "format": "gif",
+      "created": "2026-12-16",
+      "source_url": "https://blog.github.com/changelog/2026-12-15-kimi-k3-1-pro-is-now-available-in-github-copilot",
+      "compare_url": "https://code.claude.com/docs/en/desktop",
+      "external_id": "agent-field-notes-017",
+      "post_id": "6b22ea03fc915769a06f5430",
+      "scheduled_for": "2026-12-17T10:00:00-03:00",
+      "content_hash": "f3b27724defd4741"
     }
   ],
   "skipped": [
@@ -307,6 +322,7 @@
     "2026-12-13": 1,
     "2026-12-14": 1,
     "2026-12-15": 1,
-    "2026-12-16": 1
+    "2026-12-16": 1,
+    "2026-12-17": 1
   }
 }
