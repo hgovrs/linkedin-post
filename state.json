@@ -307,6 +307,11 @@
       "date": "2026-12-18",
       "reason": "The Claude Code pages I received never say whether Claude Code shows MCP Apps, so any edge for the Copilot app's new interactive views would rest on silence, and the page limit leaves no way to check another candidate fairly.",
       "checked_at": "2026-12-17T12:44-03:00"
+    },
+    {
+      "date": "2026-12-18",
+      "reason": "The only strong Copilot app change today, interactive MCP Apps, has no counterpart in the Claude Code pages I received (they never mention MCP Apps), so its edge would rest on silence; the other candidates are out of scope, aren't Copilot app changes, lack a stated status or plan, or have no Claude docs to compare.",
+      "checked_at": "2026-12-17T20:48-03:00"
     }
   ],
   "attempts": {
@@ -330,6 +335,6 @@
     "2026-12-15": 1,
     "2026-12-16": 1,
     "2026-12-17": 1,
-    "2026-12-18": 1
+    "2026-12-18": 2
   }
 }
