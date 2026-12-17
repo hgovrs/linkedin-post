@@ -240,7 +240,7 @@
       "issue": 17,
       "slug": "017-the-rename-test",
       "title": "The Rename Test",
-      "status": "scheduled",
+      "status": "published",
       "format": "gif",
       "created": "2026-12-16",
       "source_url": "https://blog.github.com/changelog/2026-12-15-kimi-k3-1-pro-is-now-available-in-github-copilot",
@@ -248,7 +248,8 @@
       "external_id": "agent-field-notes-017",
       "post_id": "6b22ea03fc915769a06f5430",
       "scheduled_for": "2026-12-17T10:00:00-03:00",
-      "content_hash": "f3b27724defd4741"
+      "content_hash": "f3b27724defd4741",
+      "platform_url": "https://www.linkedin.com/feed/update/urn:li:share:7539314283747172353/"
     }
   ],
   "skipped": [
@@ -301,6 +302,11 @@
       "date": "2026-12-15",
       "reason": "The only uncovered Copilot app change today, working with Word, Excel and PowerPoint files, is outside our editorial scope, and every other option is a leftover section of the two connectors posts we've already covered, so it would repeat news and edges we've already published.",
       "checked_at": "2026-12-15T03:30-03:00"
+    },
+    {
+      "date": "2026-12-18",
+      "reason": "The Claude Code pages I received never say whether Claude Code shows MCP Apps, so any edge for the Copilot app's new interactive views would rest on silence, and the page limit leaves no way to check another candidate fairly.",
+      "checked_at": "2026-12-17T12:44-03:00"
     }
   ],
   "attempts": {
@@ -323,6 +329,7 @@
     "2026-12-14": 1,
     "2026-12-15": 1,
     "2026-12-16": 1,
-    "2026-12-17": 1
+    "2026-12-17": 1,
+    "2026-12-18": 1
   }
 }
