@@ -255,7 +255,7 @@
       "issue": 18,
       "slug": "018-the-second-opinion-test",
       "title": "The Second Opinion Test",
-      "status": "scheduled",
+      "status": "published",
       "format": "gif",
       "created": "2026-12-18",
       "source_url": "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot",
@@ -263,7 +263,22 @@
       "external_id": "agent-field-notes-018",
       "post_id": "6b25ccafc19f311b2c2df775",
       "scheduled_for": "2026-12-19T10:00:00-03:00",
-      "content_hash": "dc093c4083511f43"
+      "content_hash": "dc093c4083511f43",
+      "platform_url": "https://www.linkedin.com/feed/update/urn:li:share:7540039235148574720/"
+    },
+    {
+      "issue": 19,
+      "slug": "019-the-cloud-sandbox-test",
+      "title": "The Cloud Sandbox Test",
+      "status": "scheduled",
+      "format": "gif",
+      "created": "2026-12-19",
+      "source_url": "https://blog.github.com/changelog/2026-12-15-github-copilot-computer-use-available-on-linux-and-in-the-cloud-select-an-option",
+      "compare_url": "https://code.claude.com/docs/en/computer-use",
+      "external_id": "agent-field-notes-019",
+      "post_id": "6b26a1af9f8a18f2547d6c32",
+      "scheduled_for": "2026-12-20T10:00:00-03:00",
+      "content_hash": "c5bb93b917ed1b53"
     }
   ],
   "skipped": [
@@ -355,6 +370,7 @@
     "2026-12-16": 1,
     "2026-12-17": 1,
     "2026-12-18": 2,
-    "2026-12-19": 2
+    "2026-12-19": 2,
+    "2026-12-20": 1
   }
 }
