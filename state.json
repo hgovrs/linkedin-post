@@ -250,6 +250,20 @@
       "scheduled_for": "2026-12-17T10:00:00-03:00",
       "content_hash": "f3b27724defd4741",
       "platform_url": "https://www.linkedin.com/feed/update/urn:li:share:7539314283747172353/"
+    },
+    {
+      "issue": 18,
+      "slug": "018-the-second-opinion-test",
+      "title": "The Second Opinion Test",
+      "status": "scheduled",
+      "format": "gif",
+      "created": "2026-12-18",
+      "source_url": "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot",
+      "compare_url": "https://code.claude.com/docs/en/model-config",
+      "external_id": "agent-field-notes-018",
+      "post_id": "6b25ccafc19f311b2c2df775",
+      "scheduled_for": "2026-12-19T10:00:00-03:00",
+      "content_hash": "dc093c4083511f43"
     }
   ],
   "skipped": [
@@ -341,6 +355,6 @@
     "2026-12-16": 1,
     "2026-12-17": 1,
     "2026-12-18": 2,
-    "2026-12-19": 1
+    "2026-12-19": 2
   }
 }

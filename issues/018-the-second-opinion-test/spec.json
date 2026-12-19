@@ -1,0 +1,85 @@
+{
+  "title": "The Second Opinion Test",
+  "topic": "Copilot app · Gemini Helium",
+  "hook": {
+    "lines": [
+      "Is Claude",
+      "*enough*",
+      "anymore?"
+    ],
+    "tease": "Copilot app just got ==Gemini Helium=="
+  },
+  "new": {
+    "headline": "New pick: *Gemini Helium.*",
+    "chips": [
+      "Generally available",
+      "Usage-based billing"
+    ],
+    "flow": {
+      "from": {
+        "icon": "i-desktop",
+        "name": "Copilot app"
+      },
+      "via": "model picker",
+      "to": {
+        "icon": "i-spark",
+        "name": "Gemini Helium"
+      }
+    }
+  },
+  "setup": {
+    "headline": "Make the *switch.*",
+    "steps": [
+      "Open a repo you know well",
+      "Open the model picker",
+      "Select Gemini Helium"
+    ]
+  },
+  "try": {
+    "headline": "Get a *second take.*",
+    "chips": [
+      "Gemini Helium"
+    ],
+    "prompt": "Explain how this repo's tests are wired up. List each file you read, in order.\n\nDon't run or change anything."
+  },
+  "compare": {
+    "question": "Wait, but how does Claude Code do it?",
+    "with": "Claude Code",
+    "with_icon": "i-term",
+    "rows": [
+      {
+        "icon": "i-spark",
+        "name": "Models",
+        "copilot": "+ Gemini",
+        "claude": "Claude",
+        "edge": true
+      },
+      {
+        "icon": "i-desktop",
+        "name": "Model picker",
+        "copilot": "Yes",
+        "claude": "Yes",
+        "edge": false
+      },
+      {
+        "icon": "i-shield",
+        "name": "Admins",
+        "copilot": "Can limit",
+        "claude": "Can limit",
+        "edge": false
+      }
+    ],
+    "headline": "Same idea. *Google too.*"
+  },
+  "issue": 18,
+  "source": {
+    "name": "GitHub Changelog",
+    "date": "Dec 18, 2026",
+    "url": "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot"
+  },
+  "compare_source": {
+    "name": "Claude Code docs",
+    "url": "https://code.claude.com/docs/en/model-config",
+    "checked": "Dec 18, 2026"
+  }
+}
