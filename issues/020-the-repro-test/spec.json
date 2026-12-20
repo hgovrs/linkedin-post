@@ -1,0 +1,84 @@
+{
+  "title": "The Repro Test",
+  "topic": "Copilot app · automations",
+  "hook": {
+    "lines": [
+      "Did Copilot",
+      "*out-debug*",
+      "Claude?"
+    ],
+    "tease": "Copilot now ==attaches repro evidence=="
+  },
+  "new": {
+    "headline": "Evidence lands on the *issue.*",
+    "chips": [
+      "All paid plans"
+    ],
+    "flow": {
+      "from": {
+        "icon": "i-spark",
+        "name": "Automation"
+      },
+      "via": "attaches artifacts",
+      "to": {
+        "icon": "i-bug",
+        "name": "Issue or PR"
+      }
+    }
+  },
+  "setup": {
+    "headline": "Point it at *bugs.*",
+    "steps": [
+      "Open Automations on a private test repo",
+      "Trigger it on new issues labeled bug",
+      "Add the Write issue artifacts tool"
+    ]
+  },
+  "try": {
+    "headline": "Make it *prove* it.",
+    "chips": [
+      "Artifacts"
+    ],
+    "prompt": "Try to reproduce the bug in this issue. Attach your steps and evidence as an issue artifact.\n\nDon't change any code."
+  },
+  "compare": {
+    "question": "Wait, but how does Claude Code do it?",
+    "with": "Claude Code",
+    "with_icon": "i-term",
+    "rows": [
+      {
+        "icon": "i-globe",
+        "name": "Runs in",
+        "copilot": "Cloud",
+        "claude": "Cloud",
+        "edge": false
+      },
+      {
+        "icon": "i-bug",
+        "name": "Trigger",
+        "copilot": "Repo event",
+        "claude": "Repo event",
+        "edge": false
+      },
+      {
+        "icon": "i-shield",
+        "name": "Tools",
+        "copilot": "You allow",
+        "claude": "All included",
+        "edge": true
+      }
+    ],
+    "headline": "Same job. *Safer default.*"
+  },
+  "issue": 20,
+  "source": {
+    "name": "GitHub Changelog",
+    "date": "Dec 15, 2026",
+    "url": "https://blog.github.com/changelog/2026-12-15-copilot-automations-easier-sharing-and-new-tools#work-with-issue-and-pull-request-artifacts"
+  },
+  "compare_source": {
+    "name": "Claude Code docs",
+    "url": "https://code.claude.com/docs/en/routines",
+    "checked": "Dec 20, 2026"
+  }
+}

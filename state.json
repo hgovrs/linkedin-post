@@ -270,7 +270,7 @@
       "issue": 19,
       "slug": "019-the-cloud-sandbox-test",
       "title": "The Cloud Sandbox Test",
-      "status": "scheduled",
+      "status": "published",
       "format": "gif",
       "created": "2026-12-19",
       "source_url": "https://blog.github.com/changelog/2026-12-15-github-copilot-computer-use-available-on-linux-and-in-the-cloud-select-an-option",
@@ -278,7 +278,22 @@
       "external_id": "agent-field-notes-019",
       "post_id": "6b26a1af9f8a18f2547d6c32",
       "scheduled_for": "2026-12-20T10:00:00-03:00",
-      "content_hash": "c5bb93b917ed1b53"
+      "content_hash": "c5bb93b917ed1b53",
+      "platform_url": "https://www.linkedin.com/feed/update/urn:li:share:7540401396349739008/"
+    },
+    {
+      "issue": 20,
+      "slug": "020-the-repro-test",
+      "title": "The Repro Test",
+      "status": "scheduled",
+      "format": "gif",
+      "created": "2026-12-20",
+      "source_url": "https://blog.github.com/changelog/2026-12-15-copilot-automations-easier-sharing-and-new-tools#work-with-issue-and-pull-request-artifacts",
+      "compare_url": "https://code.claude.com/docs/en/routines",
+      "external_id": "agent-field-notes-020",
+      "post_id": "6b27f721a34be411c074d7e9",
+      "scheduled_for": "2026-12-21T10:00:00-03:00",
+      "content_hash": "66553b105ee88091"
     }
   ],
   "skipped": [
@@ -371,6 +386,7 @@
     "2026-12-17": 1,
     "2026-12-18": 2,
     "2026-12-19": 2,
-    "2026-12-20": 1
+    "2026-12-20": 1,
+    "2026-12-21": 1
   }
 }

@@ -1,0 +1,94 @@
+{
+  "issue": 20,
+  "slug": "020-the-repro-test",
+  "title": "The Repro Test",
+  "document_title": "Agent Field Notes No. 020 — The Repro Test",
+  "format": "gif",
+  "created": "2026-12-20",
+  "source": {
+    "name": "GitHub Changelog",
+    "title": "Copilot Automations: easier sharing and new tools",
+    "url": "https://blog.github.com/changelog/2026-12-15-copilot-automations-easier-sharing-and-new-tools#work-with-issue-and-pull-request-artifacts",
+    "published": "2026-12-15"
+  },
+  "compare_source": {
+    "name": "Claude Code docs",
+    "url": "https://code.claude.com/docs/en/routines",
+    "checked": "2026-12-20",
+    "pages": [
+      "https://code.claude.com/docs/en/mcp",
+      "https://code.claude.com/docs/en/desktop",
+      "https://code.claude.com/docs/en/mcp-quickstart",
+      "https://code.claude.com/docs/en/routines"
+    ]
+  },
+  "verified_facts": [
+    {
+      "source": "copilot",
+      "claim": "Automations can now read, create and manage issue and pull request artifacts, attaching outputs and findings to issues and PRs.",
+      "quote": "Automations can now read, create, and manage issue and pull request artifacts. This allows Copilot to attach its outputs and findings directly to issues and pull requests."
+    },
+    {
+      "source": "copilot",
+      "claim": "When someone opens an issue labeled bug, Copilot can try to reproduce it and attach the steps and evidence to the issue.",
+      "quote": "When someone opens an issue labeled bug , Copilot attempts to reproduce it and attaches reproduction steps and evidence to the issue as an artifact."
+    },
+    {
+      "source": "copilot",
+      "claim": "To use it, you add the artifact tools, such as Write issue artifacts, to the automation.",
+      "quote": "To get started, add one or more of the following tools to your automation: Read issue artifacts , Write issue artifacts , Read PR artifacts , or Write PR artifacts ."
+    },
+    {
+      "source": "copilot",
+      "claim": "Automations combine prompts, triggers and tools, and run in the cloud using only the tools you've allowed.",
+      "quote": "With automations, you can combine prompts, triggers, and tools to build workflows tailored to your team. Copilot runs autonomously in the cloud, using only the tools you've allowed."
+    },
+    {
+      "source": "copilot",
+      "claim": "Available in private and internal repos on all paid Copilot plans.",
+      "quote": "Automations are available in private and internal repositories on all paid Copilot plans."
+    },
+    {
+      "source": "copilot",
+      "claim": "You build them in the Automations tab of the GitHub Copilot app.",
+      "quote": "The Automations tab in the GitHub Copilot app."
+    },
+    {
+      "source": "claude",
+      "claim": "Claude Code's cloud scheduled tasks are a research preview.",
+      "quote": "Cloud scheduled tasks in Claude Code, which this page covers, are in research preview, including on Enterprise plans."
+    },
+    {
+      "source": "claude",
+      "claim": "They're available on Pro, Max, Ultra, Team and Enterprise plans.",
+      "quote": "Scheduled tasks are available on Pro, Max, Ultra, Team, and Enterprise plans."
+    },
+    {
+      "source": "claude",
+      "claim": "Claude Code's cloud scheduled tasks can react to repository events such as pull requests or releases.",
+      "quote": "run automatically in response to repository events such as pull requests or releases"
+    },
+    {
+      "source": "claude",
+      "claim": "All connected connectors are included by default, writes too, until you remove the ones a task doesn't need.",
+      "quote": "All of your connected MCP connectors are included by default. Remove any the task doesn't need: Claude can use an included connector during a run, including writes."
+    },
+    {
+      "source": "claude",
+      "claim": "A run can stop to ask you first.",
+      "quote": "For when a run stops to ask you first, see Permission prompts during a run."
+    },
+    {
+      "source": "claude",
+      "claim": "Claude Code's scheduled tasks run in the cloud.",
+      "quote": "Scheduled tasks execute on Anthropic-managed cloud infrastructure, or on your organization's self-hosted environment when routed there, so they keep working when your laptop is closed."
+    }
+  ],
+  "review": {
+    "turns": 2,
+    "research": 2,
+    "reviews": 2,
+    "writer_model": "claude-opus-5.5 · effort max · 952k prompt / 48k output tokens",
+    "reviewer_model": "claude-opus-5.5 · effort max · 952k prompt / 48k output tokens"
+  }
+}
