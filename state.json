@@ -285,7 +285,7 @@
       "issue": 20,
       "slug": "020-the-repro-test",
       "title": "The Repro Test",
-      "status": "scheduled",
+      "status": "published",
       "format": "gif",
       "created": "2026-12-20",
       "source_url": "https://blog.github.com/changelog/2026-12-15-copilot-automations-easier-sharing-and-new-tools#work-with-issue-and-pull-request-artifacts",
@@ -293,7 +293,8 @@
       "external_id": "agent-field-notes-020",
       "post_id": "6b27f721a34be411c074d7e9",
       "scheduled_for": "2026-12-21T10:00:00-03:00",
-      "content_hash": "66553b105ee88091"
+      "content_hash": "66553b105ee88091",
+      "platform_url": "https://www.linkedin.com/feed/update/urn:li:share:7540763417553477632/"
     }
   ],
   "skipped": [
@@ -361,6 +362,11 @@
       "date": "2026-12-19",
       "reason": "The Claude Code pages I received (MCP reference, desktop app and changelog) never mention MCP Apps or interactive views from MCP tools, so the Copilot app's edge would rest on silence in Claude's docs, and the other candidates either aren't Copilot app changes to try today or don't state their status.",
       "checked_at": "2026-12-18T12:41-03:00"
+    },
+    {
+      "date": "2026-12-22",
+      "reason": "The only Copilot app change readers can try today with a Claude Code counterpart is MCP Apps (public preview), but the Claude Code pages I received never say whether Claude Code shows interactive MCP App views (only that app-only tools stay hidden from the model and, since v2.1.353, a mod can call them), so any edge would rest on silence, and the other candidates are private preview, admin-only, VS Code-focused or lack a documented Claude counterpart.",
+      "checked_at": "2026-12-21T15:50-03:00"
     }
   ],
   "attempts": {
@@ -387,6 +393,7 @@
     "2026-12-18": 2,
     "2026-12-19": 2,
     "2026-12-20": 1,
-    "2026-12-21": 1
+    "2026-12-21": 1,
+    "2026-12-22": 1
   }
 }
