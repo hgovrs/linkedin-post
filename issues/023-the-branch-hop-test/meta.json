@@ -1,0 +1,103 @@
+{
+  "issue": 23,
+  "slug": "023-the-branch-hop-test",
+  "title": "The Branch Hop Test",
+  "document_title": "Agent Field Notes No. 023 — The Branch Hop Test",
+  "format": "gif",
+  "created": "2026-12-23",
+  "source": {
+    "name": "GitHub Changelog",
+    "title": "Copilot Automations: easier sharing and new tools",
+    "url": "https://blog.github.com/changelog/2026-12-15-copilot-automations-easier-sharing-and-new-tools#switch-between-branches",
+    "published": "2026-12-15"
+  },
+  "compare_source": {
+    "name": "Claude Code docs",
+    "url": "https://code.claude.com/docs/en/routines",
+    "checked": "2026-12-23",
+    "pages": [
+      "https://code.claude.com/docs/en/routines",
+      "https://code.claude.com/docs/en/claude-code-on-the-web",
+      "https://code.claude.com/docs/en/desktop-scheduled-tasks"
+    ]
+  },
+  "verified_facts": [
+    {
+      "source": "copilot",
+      "claim": "Automation runs are locked to one branch by default; runs triggered from a pull request use its branch.",
+      "quote": "By default, automation runs are locked to one branch. Automations triggered from a pull request use its branch."
+    },
+    {
+      "source": "copilot",
+      "claim": "Other runs start on a new, randomly named branch created from the default branch.",
+      "quote": "Other automations start on a new, randomly named branch created from your repository's default branch."
+    },
+    {
+      "source": "copilot",
+      "claim": "New and available now: give an automation the Change branch tool so it can switch branches (opt-in).",
+      "quote": "You can now give your automation the Change branch tool to allow it to switch between branches."
+    },
+    {
+      "source": "copilot",
+      "claim": "Example use: update one long-running PR across runs.",
+      "quote": "you can have a scheduled automation update the same long-running pull request across multiple runs"
+    },
+    {
+      "source": "copilot",
+      "claim": "Available in private and internal repositories on all paid Copilot plans.",
+      "quote": "Automations are available in private and internal repositories on all paid Copilot plans."
+    },
+    {
+      "source": "copilot",
+      "claim": "Automations are created and managed in the Automations tab of the GitHub Copilot app.",
+      "quote": "The Automations tab in the GitHub Copilot app."
+    },
+    {
+      "source": "copilot",
+      "claim": "Automations run in the cloud, using only the tools you allow.",
+      "quote": "Copilot runs autonomously in the cloud, using only the tools you've allowed."
+    },
+    {
+      "source": "claude",
+      "claim": "Claude Code cloud scheduled tasks are in research preview.",
+      "quote": "Cloud scheduled tasks in Claude Code, which this page covers, are in research preview, including on Enterprise plans."
+    },
+    {
+      "source": "claude",
+      "claim": "Scheduled tasks are available on Pro, Max, Ultra, Team and Enterprise plans.",
+      "quote": "Scheduled tasks are available on Pro, Max, Ultra, Team, and Enterprise plans."
+    },
+    {
+      "source": "claude",
+      "claim": "Claude Code cloud scheduled tasks run in the cloud.",
+      "quote": "Scheduled tasks run autonomously as full Claude Code cloud sessions."
+    },
+    {
+      "source": "claude",
+      "claim": "Runs start from the default branch unless the prompt specifies otherwise.",
+      "quote": "Claude starts from the repository's default branch unless your prompt specifies otherwise."
+    },
+    {
+      "source": "claude",
+      "claim": "A pull request trigger starts from the PR's head commit.",
+      "quote": "triggers the run and the pull request's repository is the task's first repository, that repository starts from the pull request's head commit instead."
+    },
+    {
+      "source": "claude",
+      "claim": "By default, Claude pushes its work to a claude/-prefixed branch.",
+      "quote": "Claude pushes its work to a branch prefixed with"
+    },
+    {
+      "source": "claude",
+      "claim": "The prompt can direct pushes to another branch; to control which branches a run can push to, the docs point to GitHub branch protection rules or rulesets.",
+      "quote": "unless your prompt directs it to push to another branch. To control which branches a run can push to, use branch protection rules or rulesets on GitHub."
+    }
+  ],
+  "review": {
+    "turns": 2,
+    "research": 1,
+    "reviews": 2,
+    "writer_model": "claude-opus-5.5 · effort max · 952k prompt / 48k output tokens",
+    "reviewer_model": "claude-opus-5.5 · effort max · 952k prompt / 48k output tokens"
+  }
+}

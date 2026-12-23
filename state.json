@@ -315,7 +315,7 @@
       "issue": 22,
       "slug": "022-the-diagram-test",
       "title": "The Diagram Test",
-      "status": "scheduled",
+      "status": "published",
       "format": "gif",
       "created": "2026-12-22",
       "source_url": "https://blog.github.com/changelog/2026-12-16-mcp-apps-in-ghcp-app-public-preview",
@@ -323,7 +323,22 @@
       "external_id": "agent-field-notes-022",
       "post_id": "6b2b32ddc9ac0a0decdd458e",
       "scheduled_for": "2026-12-23T10:00:00-03:00",
-      "content_hash": "d26b1000e00da39a"
+      "content_hash": "d26b1000e00da39a",
+      "platform_url": "https://www.linkedin.com/feed/update/urn:li:share:7541488951791071235/"
+    },
+    {
+      "issue": 23,
+      "slug": "023-the-branch-hop-test",
+      "title": "The Branch Hop Test",
+      "status": "scheduled",
+      "format": "gif",
+      "created": "2026-12-23",
+      "source_url": "https://blog.github.com/changelog/2026-12-15-copilot-automations-easier-sharing-and-new-tools#switch-between-branches",
+      "compare_url": "https://code.claude.com/docs/en/routines",
+      "external_id": "agent-field-notes-023",
+      "post_id": "6b2bfd1b4a88fc1731fc7ed5",
+      "scheduled_for": "2026-12-24T10:00:00-03:00",
+      "content_hash": "932b5aa929ebf207"
     }
   ],
   "skipped": [
@@ -429,6 +444,7 @@
     "2026-12-20": 1,
     "2026-12-21": 1,
     "2026-12-22": 2,
-    "2026-12-23": 2
+    "2026-12-23": 2,
+    "2026-12-24": 1
   }
 }
