@@ -330,7 +330,7 @@
       "issue": 23,
       "slug": "023-the-branch-hop-test",
       "title": "The Branch Hop Test",
-      "status": "scheduled",
+      "status": "published",
       "format": "gif",
       "created": "2026-12-23",
       "source_url": "https://blog.github.com/changelog/2026-12-15-copilot-automations-easier-sharing-and-new-tools#switch-between-branches",
@@ -338,7 +338,22 @@
       "external_id": "agent-field-notes-023",
       "post_id": "6b2bfd1b4a88fc1731fc7ed5",
       "scheduled_for": "2026-12-24T10:00:00-03:00",
-      "content_hash": "932b5aa929ebf207"
+      "content_hash": "932b5aa929ebf207",
+      "platform_url": "https://www.linkedin.com/feed/update/urn:li:share:7541850674784026626/"
+    },
+    {
+      "issue": 24,
+      "slug": "024-the-version-check-test",
+      "title": "The Version Check Test",
+      "status": "scheduled",
+      "format": "gif",
+      "created": "2026-12-24",
+      "source_url": "https://blog.github.com/changelog/2026-12-17-copilot-app-versions-now-available-in-the-usage-metrics-api-ga",
+      "compare_url": "https://code.claude.com/docs/en/monitoring-usage",
+      "external_id": "agent-field-notes-024",
+      "post_id": "6b2d4b0229c8347410efc41d",
+      "scheduled_for": "2026-12-25T10:00:00-03:00",
+      "content_hash": "d9aca4c215dff02d"
     }
   ],
   "skipped": [
@@ -445,6 +460,7 @@
     "2026-12-21": 1,
     "2026-12-22": 2,
     "2026-12-23": 2,
-    "2026-12-24": 1
+    "2026-12-24": 1,
+    "2026-12-25": 1
   }
 }

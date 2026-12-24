@@ -1,0 +1,84 @@
+{
+  "title": "The Version Check Test",
+  "topic": "Copilot app · usage metrics",
+  "hook": {
+    "lines": [
+      "Is Claude",
+      "Code *this*",
+      "easy?"
+    ],
+    "tease": "Spot who's on an ==old Copilot app=="
+  },
+  "new": {
+    "headline": "Each user's *app version.*",
+    "chips": [
+      "Now available",
+      "Metrics policy on"
+    ],
+    "flow": {
+      "from": {
+        "icon": "i-desktop",
+        "name": "Copilot app"
+      },
+      "via": "usage metrics API",
+      "to": {
+        "icon": "i-chart",
+        "name": "Per-user report"
+      }
+    }
+  },
+  "setup": {
+    "headline": "Check your *access.*",
+    "steps": [
+      "Turn on the Copilot usage metrics policy",
+      "Need owner or View Copilot Metrics role"
+    ]
+  },
+  "try": {
+    "headline": "Ask who's *behind.*",
+    "chips": [
+      "Usage metrics"
+    ],
+    "prompt": "Pull my org's latest per-user Copilot usage report. Who's on the oldest Copilot app version?\n\nDon't change anything."
+  },
+  "compare": {
+    "question": "Wait, but how does Claude Code do it?",
+    "with": "Claude Code",
+    "with_icon": "i-term",
+    "rows": [
+      {
+        "icon": "i-chart",
+        "name": "Where",
+        "copilot": "In reports",
+        "claude": "Your backend",
+        "edge": true
+      },
+      {
+        "icon": "i-key",
+        "name": "Setup",
+        "copilot": "Policy on",
+        "claude": "Env vars",
+        "edge": true
+      },
+      {
+        "icon": "i-user",
+        "name": "Per user",
+        "copilot": "Yes",
+        "claude": "Yes",
+        "edge": false
+      }
+    ],
+    "headline": "Same idea. *Less setup.*"
+  },
+  "issue": 24,
+  "source": {
+    "name": "GitHub Changelog",
+    "date": "Dec 18, 2026",
+    "url": "https://blog.github.com/changelog/2026-12-17-copilot-app-versions-now-available-in-the-usage-metrics-api-ga"
+  },
+  "compare_source": {
+    "name": "Claude Code docs",
+    "url": "https://code.claude.com/docs/en/monitoring-usage",
+    "checked": "Dec 24, 2026"
+  }
+}
