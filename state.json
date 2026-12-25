@@ -345,7 +345,7 @@
       "issue": 24,
       "slug": "024-the-version-check-test",
       "title": "The Version Check Test",
-      "status": "scheduled",
+      "status": "published",
       "format": "gif",
       "created": "2026-12-24",
       "source_url": "https://blog.github.com/changelog/2026-12-17-copilot-app-versions-now-available-in-the-usage-metrics-api-ga",
@@ -353,7 +353,8 @@
       "external_id": "agent-field-notes-024",
       "post_id": "6b2d4b0229c8347410efc41d",
       "scheduled_for": "2026-12-25T10:00:00-03:00",
-      "content_hash": "d9aca4c215dff02d"
+      "content_hash": "d9aca4c215dff02d",
+      "platform_url": "https://www.linkedin.com/feed/update/urn:li:share:7542213257613447168/"
     }
   ],
   "skipped": [
@@ -431,6 +432,11 @@
       "date": "2026-12-23",
       "reason": "MCP Apps is the only candidate a developer can try in the Copilot app today, but the Claude Code pages I received never say whether Claude Code shows interactive MCP App views, so any edge would rest on their silence; the other candidates are private-preview, admin-only, already covered or not Copilot app changes.",
       "checked_at": "2026-12-22T13:38-03:00"
+    },
+    {
+      "date": "2026-12-26",
+      "reason": "No candidate qualifies today: GPT-Ada is a private preview for a select group of Copilot Business and Enterprise customers, so most readers can't try it; the secret-scanning post's Copilot app change (on by default) only arrives on January 29, 2027, and the post doesn't give the app's setup steps; Office files are out of scope; usage reporting isn't a Copilot app feature; and the automations and connectors sections not yet covered announce no new Copilot app change or would repeat stories already published.",
+      "checked_at": "2026-12-25T13:27-03:00"
     }
   ],
   "attempts": {
@@ -461,6 +467,7 @@
     "2026-12-22": 2,
     "2026-12-23": 2,
     "2026-12-24": 1,
-    "2026-12-25": 1
+    "2026-12-25": 1,
+    "2026-12-26": 1
   }
 }
