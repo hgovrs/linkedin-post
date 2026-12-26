@@ -437,6 +437,11 @@
       "date": "2026-12-26",
       "reason": "No candidate qualifies today: GPT-Ada is a private preview for a select group of Copilot Business and Enterprise customers, so most readers can't try it; the secret-scanning post's Copilot app change (on by default) only arrives on January 29, 2027, and the post doesn't give the app's setup steps; Office files are out of scope; usage reporting isn't a Copilot app feature; and the automations and connectors sections not yet covered announce no new Copilot app change or would repeat stories already published.",
       "checked_at": "2026-12-25T13:27-03:00"
+    },
+    {
+      "date": "2026-12-26",
+      "reason": "No candidate qualifies today: GPT-Ada is a private preview for a select group of Business and Enterprise customers, the Office files post is out of scope, the secret-scanning and usage-reporting posts don't ship a Copilot app change readers can try today, and the uncovered automations and connectors sections only restate setup or availability for stories already covered.",
+      "checked_at": "2026-12-25T22:35-03:00"
     }
   ],
   "attempts": {
@@ -468,6 +473,6 @@
     "2026-12-23": 2,
     "2026-12-24": 1,
     "2026-12-25": 1,
-    "2026-12-26": 1
+    "2026-12-26": 2
   }
 }
