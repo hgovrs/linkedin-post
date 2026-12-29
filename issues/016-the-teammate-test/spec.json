@@ -1,0 +1,84 @@
+{
+  "title": "The Teammate Test",
+  "topic": "Copilot app · automations",
+  "hook": {
+    "lines": [
+      "Copilot",
+      "beats Claude",
+      "for *teams?*"
+    ],
+    "tease": "Your team ==imports your automations=="
+  },
+  "new": {
+    "headline": "Share automations by *link.*",
+    "chips": [
+      "All paid plans"
+    ],
+    "flow": {
+      "from": {
+        "icon": "i-spark",
+        "name": "Your automation"
+      },
+      "via": "one share link",
+      "to": {
+        "icon": "i-user",
+        "name": "Their repo"
+      }
+    }
+  },
+  "setup": {
+    "headline": "Build it *once.*",
+    "steps": [
+      "Open the Automations tab",
+      "Pick a private test repo",
+      "Create an automation"
+    ]
+  },
+  "try": {
+    "headline": "Share *this one.*",
+    "chips": [
+      "Automations"
+    ],
+    "prompt": "List every TODO comment in the repo, grouped by file.\n\nRead only: don't change code or open PRs."
+  },
+  "compare": {
+    "question": "Wait, but how does Claude Code do it?",
+    "with": "Claude Code",
+    "with_icon": "i-term",
+    "rows": [
+      {
+        "icon": "i-user",
+        "name": "Teammates",
+        "copilot": "By link",
+        "claude": "Not shared",
+        "edge": true
+      },
+      {
+        "icon": "i-globe",
+        "name": "Runs in",
+        "copilot": "Cloud",
+        "claude": "Cloud",
+        "edge": false
+      },
+      {
+        "icon": "i-box",
+        "name": "Other repo",
+        "copilot": "Copy",
+        "claude": "Add repo",
+        "edge": false
+      }
+    ],
+    "headline": "Same idea. *One link.*"
+  },
+  "issue": 16,
+  "source": {
+    "name": "GitHub Changelog",
+    "date": "Dec 15, 2026",
+    "url": "https://blog.github.com/changelog/2026-12-15-copilot-automations-easier-sharing-and-new-tools#copy-and-share-automations"
+  },
+  "compare_source": {
+    "name": "Claude Code docs",
+    "url": "https://code.claude.com/docs/en/routines",
+    "checked": "Dec 16, 2026"
+  }
+}

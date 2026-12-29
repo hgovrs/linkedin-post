@@ -1,0 +1,76 @@
+{
+  "title": "The Diagram Test",
+  "topic": "Copilot app · MCP Apps",
+  "hook": {
+    "lines": [
+      "Did Claude",
+      "just get",
+      "*outdrawn?*"
+    ],
+    "tease": "In the Copilot app, ==tools can draw=="
+  },
+  "new": {
+    "headline": "MCP Apps open *in the chat.*",
+    "chips": [
+      "Public preview"
+    ],
+    "flow": {
+      "from": {
+        "icon": "i-puzzle",
+        "name": "MCP server"
+      },
+      "via": "returns an MCP App",
+      "to": {
+        "icon": "i-desktop",
+        "name": "Copilot app"
+      }
+    }
+  },
+  "setup": {
+    "headline": "Connect *a server.*",
+    "steps": [
+      "Pick a server that offers an MCP App",
+      "Connect the Excalidraw MCP server"
+    ]
+  },
+  "try": {
+    "headline": "Ask for a *diagram.*",
+    "chips": [
+      "MCP Apps"
+    ],
+    "prompt": "Draw this repo's architecture as an Excalidraw diagram. Which part has the most arrows?\n\nDon't change any files."
+  },
+  "compare": {
+    "question": "Wait, but how does Claude Code do it?",
+    "with": "Claude Code",
+    "with_icon": "i-term",
+    "rows": [
+      {
+        "icon": "i-chart",
+        "name": "Who draws",
+        "copilot": "The tool",
+        "claude": "Claude",
+        "edge": true
+      },
+      {
+        "icon": "i-desktop",
+        "name": "Side view",
+        "copilot": "Yes",
+        "claude": "Yes",
+        "edge": false
+      }
+    ],
+    "headline": "Same pane. *Tool-made UI.*"
+  },
+  "issue": 22,
+  "source": {
+    "name": "GitHub Changelog",
+    "date": "Dec 16, 2026",
+    "url": "https://blog.github.com/changelog/2026-12-16-mcp-apps-in-ghcp-app-public-preview"
+  },
+  "compare_source": {
+    "name": "Claude Code docs",
+    "url": "https://code.claude.com/docs/en/artifacts",
+    "checked": "Dec 22, 2026"
+  }
+}

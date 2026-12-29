@@ -1,0 +1,113 @@
+{
+  "issue": 7,
+  "slug": "007-the-second-opinion-test",
+  "title": "The Second Opinion Test",
+  "document_title": "Agent Field Notes No. 007 — The Second Opinion Test",
+  "format": "gif",
+  "created": "2026-12-01",
+  "source": {
+    "name": "GitHub Changelog",
+    "title": "OpenAI’s GPT-6.2 Astra and GPT-6.2 Sol now available",
+    "url": "https://github.blog/changelog/2026-11-17-openais-gpt-6-2-astra-and-gpt-6-2-sol-now-available",
+    "published": "2026-11-17"
+  },
+  "compare_source": {
+    "name": "Claude Code docs",
+    "url": "https://code.claude.com/docs/en/model-config",
+    "checked": "2026-12-01",
+    "pages": [
+      "https://code.claude.com/docs/en/model-config",
+      "https://code.claude.com/docs/en/code-review-local",
+      "https://code.claude.com/docs/en/feature-availability"
+    ]
+  },
+  "verified_facts": [
+    {
+      "source": "copilot",
+      "claim": "GPT-6.2 Astra and GPT-6.2 Sol are generally available in GitHub Copilot (changelog dated November 17, 2026) and are designed for agentic coding and code review.",
+      "quote": "GPT-6.2 Astra and GPT-6.2 Sol are now generally available in GitHub Copilot. Both models are designed for agentic coding and code review"
+    },
+    {
+      "source": "copilot",
+      "claim": "In the GitHub Copilot app (one of the listed surfaces), you select the models in the model picker (flow via, setup step, Switch row).",
+      "quote": "You can select the models in the model picker in:"
+    },
+    {
+      "source": "copilot",
+      "claim": "GPT-6.2 Sol is built for in-depth code review (Reviewer row, try scene).",
+      "quote": "latest Sol model for complex agentic coding and in-depth code review"
+    },
+    {
+      "source": "copilot",
+      "claim": "Available to Copilot Pro+, Max, Business and Enterprise.",
+      "quote": "GPT-6.2 Astra and GPT-6.2 Sol are available to Copilot Pro+, Max, Business, and Enterprise users."
+    },
+    {
+      "source": "copilot",
+      "claim": "Billed at provider list pricing under usage-based billing (scene-2 chip).",
+      "quote": "These models are billed at provider list pricing under usage-based billing."
+    },
+    {
+      "source": "copilot",
+      "claim": "Rollout is gradual.",
+      "quote": "Rollout will be gradual. Check back soon if you"
+    },
+    {
+      "source": "copilot",
+      "claim": "Business and Enterprise admins control access in the model policy (Admin limits row).",
+      "quote": "Copilot Enterprise and Copilot Business plan administrators can manage access to GPT-6.2 models through the model policy in Copilot settings."
+    },
+    {
+      "source": "copilot",
+      "claim": "On by default: new models are enabled unless an admin turned off the global default or disabled them.",
+      "quote": "Under default model enablement, new models are automatically enabled unless an administrator has turned off the global default or explicitly disables these models."
+    },
+    {
+      "source": "claude",
+      "claim": "In Claude Code, running /model with no argument opens the model picker (Switch row).",
+      "quote": "with no argument to open the picker"
+    },
+    {
+      "source": "claude",
+      "claim": "Claude Code's picker offers Claude models such as Sonnet and Haiku.",
+      "quote": "This example starts users on Sonnet 5, limits the picker to Sonnet 5.x and Haiku, and ensures Default resolves to a model on the allowlist:"
+    },
+    {
+      "source": "claude",
+      "claim": "Claude Code's models include Opus and Sonnet.",
+      "quote": "This example permits Opus and Sonnet models and blocks Opus 5.5 in every spelling, including dated and provider-specific IDs:"
+    },
+    {
+      "source": "claude",
+      "claim": "/code-review is a command typed at the Claude Code prompt.",
+      "quote": "is a command you type at the Claude Code prompt, in the session where you're working."
+    },
+    {
+      "source": "claude",
+      "claim": "With /code-review, Claude reviews the changes on your branch (Reviewer row: Claude).",
+      "quote": "Claude reviews the changes on your branch, looks for correctness bugs, and reports what it found in your conversation."
+    },
+    {
+      "source": "claude",
+      "claim": "/code-review works on any plan and counts toward your usage.",
+      "quote": "The command works on any plan. The review runs in your own session, so it counts toward your plan's usage or API billing the same way the rest of the session does."
+    },
+    {
+      "source": "claude",
+      "claim": "Claude Enterprise admins can restrict which models members can run (Admin limits row).",
+      "quote": "Organization admins on Claude Enterprise plans restrict which models members can run by disabling individual models in the claude.ai admin console."
+    },
+    {
+      "source": "claude",
+      "claim": "Administrators can also restrict model selection through managed settings.",
+      "quote": "to restrict which models users can select"
+    }
+  ],
+  "review": {
+    "turns": 1,
+    "research": 1,
+    "reviews": 1,
+    "writer_model": "claude-opus-5.5 · effort max · 952k prompt / 48k output tokens",
+    "reviewer_model": "claude-opus-5.5 · effort max · 952k prompt / 48k output tokens"
+  }
+}

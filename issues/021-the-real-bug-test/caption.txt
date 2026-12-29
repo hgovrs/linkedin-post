@@ -1,0 +1,25 @@
+Is Claude better in Copilot? At work, it might be.
+
+Claude Opus 5.6 and Claude Sonnet 5.6 went generally available in GitHub Copilot on December 21, right in the GitHub Copilot app's model picker. Sonnet 5.6: Copilot Pro, Pro+, Max, Business and Enterprise. Opus 5.6: same, minus Pro. Rollout is gradual; billing is usage-based, at provider list pricing.
+
+On Business and Enterprise, Sonnet 5.6 is on unless your admin turned off the global default or disabled it. Opus 5.6 requires data retention by default; without zero data retention, it's off until an admin reviews the notice and enables it.
+
+Wait, but how does Claude Code do it? Its changelog makes both the defaults on most plans, and its default Opus also needs data retention unless your org is confirmed for zero data retention. But on Enterprise plans, both start off until an admin turns them on.
+
+Honestly? That's the edge: if your company runs Copilot, Sonnet 5.6 may already be in your picker.
+
+What I'd try first, on a test repo:
+
+"Find one real bug in this repo: file, line, how to trigger it. If you can't, say so.
+
+Read only. Don't change anything."
+
+The GIF walks through it.
+
+Sonnet 5.6 at work: Copilot app or Claude Code? Tell me why in the comments.
+
+#GitHubCopilot #ClaudeCode
+
+Sources:
+GitHub Changelog: https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot
+Claude Code docs: https://code.claude.com/docs/en/changelog

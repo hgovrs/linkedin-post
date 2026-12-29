@@ -1,0 +1,23 @@
+Did Claude just get outdrawn? On this one, I think so.
+
+Since December 16, the GitHub Copilot app supports MCP Apps, in public preview. When a tool from a connected server returns one, you can explore a chart, inspect a dashboard or fill out a form right in the conversation, or keep supported views in the side panel. You need a server that offers one.
+
+Wait, but how does Claude Code do it? Its docs describe artifacts: interactive pages Claude builds and publishes on claude.ai, with a Pro, Max, Ultra, Team or Enterprise plan and a claude.ai account, among other conditions. In Claude Desktop's local sessions, an HTML file from Claude's reply can also open in the Browser pane, beside the chat. Side views: a tie.
+
+Here's the thing: in the Copilot app, the tool brings its own UI, like Datadog's latency chart or Excalidraw's diagram. No page for the model to write first.
+
+What I'd try first, on a test repo with the Excalidraw MCP server connected:
+
+“Draw this repo's architecture as an Excalidraw diagram. Which part has the most arrows?
+
+Don't change any files.”
+
+The GIF walks through it.
+
+The tool's UI in the Copilot app, or Claude's page in Claude Code? Tell me why in the comments.
+
+#GitHubCopilot #ClaudeCode #MCP
+
+Sources:
+GitHub Changelog: https://blog.github.com/changelog/2026-12-16-mcp-apps-in-ghcp-app-public-preview
+Claude Code docs: https://code.claude.com/docs/en/artifacts

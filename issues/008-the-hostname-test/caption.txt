@@ -1,0 +1,23 @@
+Is Copilot more open than Claude? For this one, I think it is.
+
+GitHub's November 17 post on the Agent Host Protocol (AHP) hides a gem: the GitHub Copilot app can connect to an agent host you implement. It's experimental: enable Experimental > Direct Connections, then Environments > Add Agent Host Protocol Host. AHP is an open standard with libraries in six languages, and running code agent host spawns VS Code's standalone host.
+
+Wait, but how does Claude Code do it? Its docs point to Remote Control: continue a local Claude Code session from claude.ai/code or the Claude mobile app. Plans: Pro, Max, Ultra, Team and Enterprise, plus conditions like no API keys and an Owner toggle on Team and Enterprise. Org infrastructure? Self-hosted environments: public beta, Team and Enterprise, off by default.
+
+Picking a session up elsewhere? Tie. The difference: Claude Code's docs describe Claude Code sessions; the Copilot app takes a host you build, so your agents fit in.
+
+On a throwaway repo, I'd paste:
+
+"What's the hostname and working folder of this session? List its top-level files.
+
+Read-only: don't change anything."
+
+The GIF walks through it.
+
+Copilot app or Claude Code for your own agents? Tell me why in the comments.
+
+#GitHubCopilot #ClaudeCode
+
+Sources:
+GitHub Blog: https://blog.github.com/engineering/engineering-principles/building-the-agent-host-protocol-for-sessions-that-continue-across-devices#using-the-agent-host-protocol
+Claude Code docs: https://code.claude.com/docs/en/remote-control

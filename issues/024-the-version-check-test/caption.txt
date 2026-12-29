@@ -1,0 +1,23 @@
+Is Claude Code this easy? For tracking versions, I don't think it is.
+
+Last week GitHub put the GitHub Copilot app version into per-user Copilot usage metrics reports: totals_by_copilot_app.last_known_app_version, the latest one seen that day (null if none). It's in enterprise and org per-user 1-day reports and daily records in 28-day ones. Not in aggregate reports, no backfill. Access: enterprise owners, enterprise billing managers, org owners, or a custom role with View Copilot Metrics. The Copilot usage metrics policy must be enabled.
+
+Wait, but how does Claude Code do it? Its docs describe OpenTelemetry export, and every export carries the version. But that export is opt-in and needs explicit configuration: environment variables and your own backend. Fair's fair: with managed settings, it can refuse to start outside an org-approved version range.
+
+Here's the thing: with Copilot it's a policy and a role, and the version's already in the report. Handy for rollouts and "which version are you on?" bug threads.
+
+What I'd try first, read-only:
+
+Pull my org's latest per-user Copilot usage report. Who's on the oldest Copilot app version?
+
+Don't change anything.
+
+The GIF walks through it.
+
+Copilot's built-in report or Claude Code's OpenTelemetry for your rollouts? Tell me why in the comments.
+
+#GitHubCopilot #ClaudeCode
+
+Sources:
+GitHub Changelog: https://blog.github.com/changelog/2026-12-17-copilot-app-versions-now-available-in-the-usage-metrics-api-ga
+Claude Code docs: https://code.claude.com/docs/en/monitoring-usage

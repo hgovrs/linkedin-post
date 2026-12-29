@@ -1,0 +1,105 @@
+{
+  "issue": 19,
+  "slug": "019-the-cloud-sandbox-test",
+  "title": "The Cloud Sandbox Test",
+  "document_title": "Agent Field Notes No. 019 — The Cloud Sandbox Test",
+  "format": "gif",
+  "created": "2026-12-19",
+  "source": {
+    "name": "GitHub Changelog",
+    "title": "GitHub Copilot now supports computer use in cloud sessions",
+    "url": "https://blog.github.com/changelog/2026-12-15-github-copilot-computer-use-available-on-linux-and-in-the-cloud-select-an-option",
+    "published": "2026-12-15"
+  },
+  "compare_source": {
+    "name": "Claude Code docs",
+    "url": "https://code.claude.com/docs/en/computer-use",
+    "checked": "2026-12-19",
+    "pages": [
+      "https://code.claude.com/docs/en/mcp",
+      "https://code.claude.com/docs/en/desktop",
+      "https://code.claude.com/docs/en/vs-code-guide",
+      "https://code.claude.com/docs/en/computer-use",
+      "https://code.claude.com/docs/en/claude-code-on-the-web"
+    ]
+  },
+  "verified_facts": [
+    {
+      "source": "copilot",
+      "claim": "GitHub Copilot supports computer use in cloud sessions (changelog dated December 15, 2026); scene 2 headline and caption.",
+      "quote": "GitHub Copilot now supports computer use in cloud sessions"
+    },
+    {
+      "source": "copilot",
+      "claim": "Copilot runs, tests and debugs apps in the cloud without setting them up on your machine; tease, compare edge and caption.",
+      "quote": "You can now ask GitHub Copilot to run, test, and debug applications in the cloud without setting them up on your machine."
+    },
+    {
+      "source": "copilot",
+      "claim": "In its cloud sandbox Copilot works with desktop apps and a preinstalled browser; flow, 'Runs on: Cloud' and 'Desktop apps: Yes' rows.",
+      "quote": "With computer use, Copilot can interact directly with desktop applications and use the preinstalled web browser in its cloud sandbox."
+    },
+    {
+      "source": "copilot",
+      "claim": "Copilot can share screenshots and videos of its interactions; 'Screenshots: Yes' row and caption.",
+      "quote": "Copilot can also share screenshots and videos of these interactions so you can review how your changes look and behave."
+    },
+    {
+      "source": "copilot",
+      "claim": "Available on Copilot surfaces with cloud sessions, the GitHub Copilot app included; 'Cloud sessions' chip and setup step. No plan or preview label is given.",
+      "quote": "Computer use is available across Copilot surfaces that support cloud sessions, including the GitHub Copilot app, Visual Studio Code, github.com, and GitHub Mobile."
+    },
+    {
+      "source": "claude",
+      "claim": "Claude Code's computer use runs on your actual desktop; 'Runs on: Your desktop' row and caption.",
+      "quote": "computer use runs on your actual desktop with access to the apps you approve"
+    },
+    {
+      "source": "claude",
+      "claim": "Claude can open apps and control your screen; 'Desktop apps: Yes' row and the shout's premise.",
+      "quote": "Computer use lets Claude open apps, control your screen, and work on your machine the way you would."
+    },
+    {
+      "source": "claude",
+      "claim": "In the CLI, computer use needs macOS 14 or later.",
+      "quote": "In the CLI, computer use requires macOS 14 or later and an interactive session."
+    },
+    {
+      "source": "claude",
+      "claim": "In the CLI, computer use is off by default.",
+      "quote": "It's off by default until you enable it."
+    },
+    {
+      "source": "claude",
+      "claim": "The Desktop app offers computer use on macOS and Windows.",
+      "quote": "This page covers how computer use works in the CLI. For the Desktop app on macOS or Windows, see"
+    },
+    {
+      "source": "claude",
+      "claim": "Claude Code computer use is on Pro, Max and Ultra, and in public beta on Team and Enterprise.",
+      "quote": "Computer use is available for Pro, Max, and Ultra plans, and in public beta for Team and Enterprise plans."
+    },
+    {
+      "source": "claude",
+      "claim": "On Team and Enterprise it needs v2.1.336 or later and an Owner to turn it on.",
+      "quote": "On Team and Enterprise, you need Claude Code v2.1.336 or later, and an Owner must turn on computer use for your organization."
+    },
+    {
+      "source": "claude",
+      "claim": "Claude screenshots each step; 'Screenshots: Yes' row and caption.",
+      "quote": "Claude opens the app, clicks through signup, and screenshots each step."
+    },
+    {
+      "source": "claude",
+      "claim": "Claude Code's computer use is good with native apps and the iOS Simulator.",
+      "quote": "Screen control is reserved for things nothing else can reach: native apps, simulators such as the iOS Simulator, and tools without an API."
+    }
+  ],
+  "review": {
+    "turns": 2,
+    "research": 2,
+    "reviews": 2,
+    "writer_model": "claude-opus-5.5 · effort max · 952k prompt / 48k output tokens",
+    "reviewer_model": "claude-opus-5.5 · effort max · 952k prompt / 48k output tokens"
+  }
+}

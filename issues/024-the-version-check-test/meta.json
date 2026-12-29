@@ -1,0 +1,113 @@
+{
+  "issue": 24,
+  "slug": "024-the-version-check-test",
+  "title": "The Version Check Test",
+  "document_title": "Agent Field Notes No. 024 — The Version Check Test",
+  "format": "gif",
+  "created": "2026-12-24",
+  "source": {
+    "name": "GitHub Changelog",
+    "title": "GitHub Copilot app versions now available in the usage metrics API",
+    "url": "https://blog.github.com/changelog/2026-12-17-copilot-app-versions-now-available-in-the-usage-metrics-api-ga",
+    "published": "2026-12-18"
+  },
+  "compare_source": {
+    "name": "Claude Code docs",
+    "url": "https://code.claude.com/docs/en/monitoring-usage",
+    "checked": "2026-12-24",
+    "pages": [
+      "https://code.claude.com/docs/en/monitoring-usage",
+      "https://code.claude.com/docs/en/analytics",
+      "https://code.claude.com/docs/en/admin-setup"
+    ]
+  },
+  "verified_facts": [
+    {
+      "source": "copilot",
+      "claim": "Per-user Copilot usage metrics reports now show each user's latest Copilot app version (scene 2, 'In reports' and 'Per user' rows, caption)",
+      "quote": "You can now see the latest Copilot app version recorded for each user in per-user Copilot usage metrics reports."
+    },
+    {
+      "source": "copilot",
+      "claim": "Status chip 'Now available'; the data comes through the usage metrics API (flow)",
+      "quote": "GitHub Copilot app versions now available in the usage metrics API"
+    },
+    {
+      "source": "copilot",
+      "claim": "The field totals_by_copilot_app.last_known_app_version holds the latest app version seen that day",
+      "quote": "totals_by_copilot_app.last_known_app_version : The most recent Copilot app version seen for the user that day, with app_version and a sampled_at UTC timestamp."
+    },
+    {
+      "source": "copilot",
+      "claim": "Only in enterprise and org per-user 1-day reports and daily records in 28-day per-user reports, not aggregate reports",
+      "quote": "Scope: Enterprise and organization per-user 1-day reports, as well as the daily records in 28-day per-user reports. Aggregate reports don't include it."
+    },
+    {
+      "source": "copilot",
+      "claim": "Null if no version was seen that day; no backfill",
+      "quote": "Missing versions: The field is null or omitted when no app version was seen for the user that day. There is no backfill."
+    },
+    {
+      "source": "copilot",
+      "claim": "Who has access (setup step 'Need owner or View Copilot Metrics role', caption lists every role)",
+      "quote": "Available to enterprise owners, enterprise billing managers, organization owners and users with a custom organization or enterprise role that grants View Copilot Metrics"
+    },
+    {
+      "source": "copilot",
+      "claim": "The usage metrics policy must be on (chip, setup step, 'Policy on' row)",
+      "quote": "The Copilot usage metrics policy must be enabled."
+    },
+    {
+      "source": "copilot",
+      "claim": "Useful for rollouts, finding users on older versions (tease, try headline) and troubleshooting",
+      "quote": "Use it to track app rollouts, find users on older versions, and check versions when troubleshooting."
+    },
+    {
+      "source": "claude",
+      "claim": "Claude Code's docs describe OpenTelemetry export to track usage across an organization",
+      "quote": "Track Claude Code usage, costs, and tool activity across your organization by exporting telemetry data through OpenTelemetry (OTel)."
+    },
+    {
+      "source": "claude",
+      "claim": "Every export carries resource attributes, including the version",
+      "quote": "All metrics and events are exported with the following resource attributes:"
+    },
+    {
+      "source": "claude",
+      "claim": "That version attribute is the current Claude Code version (or the Desktop app version)",
+      "quote": "Current Claude Code version, or the Desktop app version for local Code tab sessions"
+    },
+    {
+      "source": "claude",
+      "claim": "The export is opt-in, needs explicit configuration and goes to your own backend ('Your backend' row)",
+      "quote": "OpenTelemetry export to your backend is opt-in and requires explicit configuration."
+    },
+    {
+      "source": "claude",
+      "claim": "It's configured with environment variables ('Env vars' row)",
+      "quote": "Set these environment variables before running"
+    },
+    {
+      "source": "claude",
+      "claim": "Those variables configure exporters and endpoints",
+      "quote": "These variables configure exporters, endpoints, and export behavior for all deployments."
+    },
+    {
+      "source": "claude",
+      "claim": "Telemetry is attributed per developer ('Per user' equal row)",
+      "quote": "In a session a developer starts, MCP tool calls, Bash commands, and file edits are therefore attributed to that developer."
+    },
+    {
+      "source": "claude",
+      "claim": "Managed settings can refuse to start outside an org-approved version range (caption)",
+      "quote": "Refuse to start at all when the running version is outside an org-approved range."
+    }
+  ],
+  "review": {
+    "turns": 2,
+    "research": 1,
+    "reviews": 2,
+    "writer_model": "claude-opus-5.5 · effort max · 952k prompt / 48k output tokens",
+    "reviewer_model": "claude-opus-5.5 · effort max · 952k prompt / 48k output tokens"
+  }
+}

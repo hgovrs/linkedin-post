@@ -1,0 +1,84 @@
+{
+  "issue": 14,
+  "slug": "014-the-handoff-test",
+  "title": "The Handoff Test",
+  "document_title": "Agent Field Notes No. 014 — The Handoff Test",
+  "format": "gif",
+  "created": "2026-12-12",
+  "source": {
+    "name": "GitHub Changelog",
+    "title": "Automation and more in GitHub Copilot for JetBrains",
+    "url": "https://blog.github.com/changelog/2026-11-30-automation-and-more-in-github-copilot-for-jetbrains#continue-your-github-copilot-app-sessions-in-intellij-idea",
+    "published": "2026-11-30"
+  },
+  "compare_source": {
+    "name": "Claude Code docs",
+    "url": "https://code.claude.com/docs/en/jetbrains",
+    "checked": "2026-12-12",
+    "pages": [
+      "https://code.claude.com/docs/en/desktop",
+      "https://code.claude.com/docs/en/jetbrains",
+      "https://code.claude.com/docs/en/sessions",
+      "https://code.claude.com/docs/en/platforms"
+    ]
+  },
+  "verified_facts": [
+    {
+      "source": "copilot",
+      "claim": "Opening a session from the Copilot app takes you directly to that session in IntelliJ IDEA, so you pick up where you left off",
+      "quote": "When you open a session from the Copilot app, IntelliJ IDEA takes you directly to that session so you can pick up where you left off."
+    },
+    {
+      "source": "copilot",
+      "claim": "The change is about GitHub Copilot app sessions in IntelliJ IDEA",
+      "quote": "Continue your GitHub Copilot app sessions in IntelliJ IDEA"
+    },
+    {
+      "source": "copilot",
+      "claim": "The only install step the post gives: the latest GitHub Copilot plugin",
+      "quote": "Install or update to the latest version of the GitHub Copilot plugin and share your feedback."
+    },
+    {
+      "source": "copilot",
+      "claim": "JetBrains IDEs 2025.3 or later; 2025.2 is no longer supported",
+      "quote": "GitHub Copilot no longer supports JetBrains IDEs 2025.2. Upgrade to 2025.3 or later to continue receiving Copilot updates."
+    },
+    {
+      "source": "claude",
+      "claim": "Claude Code has a JetBrains plugin",
+      "quote": "Claude Code integrates with JetBrains IDEs through a dedicated plugin, providing features like interactive diff viewing, selection context sharing, and more."
+    },
+    {
+      "source": "claude",
+      "claim": "In JetBrains, Claude Code runs the CLI in the IDE's terminal",
+      "quote": "which runs the CLI in your IDE's terminal"
+    },
+    {
+      "source": "claude",
+      "claim": "The plugin doesn't bundle the CLI, so you install both the CLI and the plugin",
+      "quote": "It does not bundle its own copy of the CLI, so install both pieces"
+    },
+    {
+      "source": "claude",
+      "claim": "A CLI session can move into the Claude Desktop app",
+      "quote": "To move a CLI session into Desktop, run"
+    },
+    {
+      "source": "claude",
+      "claim": "The CLI session opens in the desktop app",
+      "quote": "Claude Code saves your session, opens it in the desktop app, and exits."
+    },
+    {
+      "source": "claude",
+      "claim": "Desktop continues the same session, not a copy",
+      "quote": "Desktop continues the same session rather than a copy"
+    }
+  ],
+  "review": {
+    "turns": 1,
+    "research": 2,
+    "reviews": 1,
+    "writer_model": "claude-opus-5.5 · effort max · 952k prompt / 48k output tokens",
+    "reviewer_model": "claude-opus-5.5 · effort max · 952k prompt / 48k output tokens"
+  }
+}

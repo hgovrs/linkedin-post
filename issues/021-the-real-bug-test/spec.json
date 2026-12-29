@@ -1,0 +1,85 @@
+{
+  "title": "The Real Bug Test",
+  "topic": "Copilot app · Claude models",
+  "hook": {
+    "lines": [
+      "Is Claude",
+      "*better* in",
+      "Copilot?"
+    ],
+    "tease": "The Copilot app just got ==new Claude=="
+  },
+  "new": {
+    "headline": "New Claude, *in the picker.*",
+    "chips": [
+      "Generally available",
+      "Gradual rollout"
+    ],
+    "flow": {
+      "from": {
+        "icon": "i-spark",
+        "name": "Opus/Sonnet 5.6"
+      },
+      "via": "model picker",
+      "to": {
+        "icon": "i-desktop",
+        "name": "Copilot app"
+      }
+    }
+  },
+  "setup": {
+    "headline": "Pick *Sonnet 5.6.*",
+    "steps": [
+      "Open a test repo in the Copilot app",
+      "Open the model picker",
+      "Pick Claude Sonnet 5.6"
+    ]
+  },
+  "try": {
+    "headline": "Hunt *one real bug.*",
+    "chips": [
+      "Sonnet 5.6"
+    ],
+    "prompt": "Find one real bug in this repo: file, line, how to trigger it. If you can't, say so.\n\nRead only. Don't change anything."
+  },
+  "compare": {
+    "question": "Wait, but how does Claude Code do it?",
+    "with": "Claude Code",
+    "with_icon": "i-term",
+    "rows": [
+      {
+        "icon": "i-key",
+        "name": "Ent. Sonnet",
+        "copilot": "On",
+        "claude": "Admin on",
+        "edge": true
+      },
+      {
+        "icon": "i-lock",
+        "name": "Ent. Opus",
+        "copilot": "Admin on",
+        "claude": "Admin on",
+        "edge": false
+      },
+      {
+        "icon": "i-shield",
+        "name": "Opus data",
+        "copilot": "Retained",
+        "claude": "Retained",
+        "edge": false
+      }
+    ],
+    "headline": "Same Claude. *Less admin.*"
+  },
+  "issue": 21,
+  "source": {
+    "name": "GitHub Changelog",
+    "date": "Dec 21, 2026",
+    "url": "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot"
+  },
+  "compare_source": {
+    "name": "Claude Code docs",
+    "url": "https://code.claude.com/docs/en/changelog",
+    "checked": "Dec 21, 2026"
+  }
+}

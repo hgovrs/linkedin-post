@@ -1,0 +1,85 @@
+{
+  "title": "The Branch Hop Test",
+  "topic": "Copilot app · automations",
+  "hook": {
+    "lines": [
+      "Claude Code",
+      "*still* the",
+      "safe bet?"
+    ],
+    "tease": "Now Copilot ==hops branches==, if allowed"
+  },
+  "new": {
+    "headline": "Branch hopping, *opt-in.*",
+    "chips": [
+      "Available now",
+      "All paid plans"
+    ],
+    "flow": {
+      "from": {
+        "icon": "i-clock",
+        "name": "Automation"
+      },
+      "via": "Change branch tool",
+      "to": {
+        "icon": "i-doc",
+        "name": "Other branches"
+      }
+    }
+  },
+  "setup": {
+    "headline": "Grant *one tool.*",
+    "steps": [
+      "Open the Automations tab",
+      "Use a private test repo with 2 branches",
+      "Add the Change branch tool"
+    ]
+  },
+  "try": {
+    "headline": "Ask it to *hop.*",
+    "chips": [
+      "Change branch"
+    ],
+    "prompt": "Switch to another branch. Tell me its name and its last commit message.\n\nDon't change, commit or push anything."
+  },
+  "compare": {
+    "question": "Wait, but how does Claude Code do it?",
+    "with": "Claude Code",
+    "with_icon": "i-term",
+    "rows": [
+      {
+        "icon": "i-globe",
+        "name": "Runs in",
+        "copilot": "Cloud",
+        "claude": "Cloud",
+        "edge": false
+      },
+      {
+        "icon": "i-puzzle",
+        "name": "Switch",
+        "copilot": "Opt-in tool",
+        "claude": "Your prompt",
+        "edge": false
+      },
+      {
+        "icon": "i-lock",
+        "name": "Locked",
+        "copilot": "By default",
+        "claude": "GitHub rules",
+        "edge": true
+      }
+    ],
+    "headline": "Same job. *Tighter leash.*"
+  },
+  "issue": 23,
+  "source": {
+    "name": "GitHub Changelog",
+    "date": "Dec 15, 2026",
+    "url": "https://blog.github.com/changelog/2026-12-15-copilot-automations-easier-sharing-and-new-tools#switch-between-branches"
+  },
+  "compare_source": {
+    "name": "Claude Code docs",
+    "url": "https://code.claude.com/docs/en/routines",
+    "checked": "Dec 23, 2026"
+  }
+}

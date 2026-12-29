@@ -1,0 +1,23 @@
+Copilot beats Claude for teams? For automations, I think it does.
+
+Since December 15, you can copy a Copilot automation to another repo you have write access to, or share a link others use to import it into their own repos. Both keep its triggers, tools and prompt. You manage automations from the GitHub Copilot app's Automations tab. They work in private and internal repos on all paid Copilot plans. Catch: a share link is a snapshot, so changes need a new link.
+
+Wait, but how does Claude Code do it? Its cloud scheduled tasks (formerly routines) run in the cloud too and can work in one or more repos. They're in research preview on Pro, Max, Ultra, Team and Enterprise plans. But the docs say they belong to your individual claude.ai account and are not shared with teammates.
+
+Here's the thing. Build it once, and teammates skip recreating it from scratch.
+
+What I'd try first, in a private test repo: an automation with this prompt, shared with one teammate:
+
+List every TODO comment in the repo, grouped by file.
+
+Read only: don't change code or open PRs.
+
+Then compare their copy with yours. The GIF walks through it.
+
+Copilot or Claude Code for your team's automations? Tell me why in the comments.
+
+#GitHubCopilot #ClaudeCode #DevTools
+
+Sources:
+GitHub Changelog: https://blog.github.com/changelog/2026-12-15-copilot-automations-easier-sharing-and-new-tools#copy-and-share-automations
+Claude Code docs: https://code.claude.com/docs/en/routines

@@ -1,0 +1,78 @@
+{
+  "title": "The Hostname Test",
+  "topic": "Copilot app · agent hosts",
+  "hook": {
+    "lines": [
+      "Is Copilot",
+      "more *open*",
+      "than Claude?"
+    ],
+    "tease": "Copilot app: ==bring your own host=="
+  },
+  "new": {
+    "headline": "Connect *your agent host.*",
+    "chips": [
+      "Experimental",
+      "Opt-in"
+    ],
+    "flow": {
+      "from": {
+        "icon": "i-desktop",
+        "name": "Copilot app"
+      },
+      "via": "open protocol (AHP)",
+      "to": {
+        "icon": "i-box",
+        "name": "Your agent host"
+      }
+    }
+  },
+  "setup": {
+    "headline": "Plug it *in.*",
+    "steps": [
+      "Enable Experimental › Direct Connections",
+      "Run **code agent host** in a terminal",
+      "Add that host under Environments"
+    ]
+  },
+  "try": {
+    "headline": "Ask where it *runs.*",
+    "chips": [
+      "Agent host"
+    ],
+    "prompt": "What's the hostname and working folder of this session? List its top-level files.\n\nRead-only: don't change anything."
+  },
+  "compare": {
+    "question": "Wait, but how does Claude Code do it?",
+    "with": "Claude Code",
+    "with_icon": "i-term",
+    "rows": [
+      {
+        "icon": "i-box",
+        "name": "Talks to",
+        "copilot": "AHP hosts",
+        "claude": "Claude Code",
+        "edge": true
+      },
+      {
+        "icon": "i-globe",
+        "name": "Pick it up",
+        "copilot": "Yes",
+        "claude": "Yes",
+        "edge": false
+      }
+    ],
+    "headline": "Same idea. *Bring yours.*"
+  },
+  "issue": 8,
+  "source": {
+    "name": "GitHub Blog",
+    "date": "Nov 17, 2026",
+    "url": "https://blog.github.com/engineering/engineering-principles/building-the-agent-host-protocol-for-sessions-that-continue-across-devices#using-the-agent-host-protocol"
+  },
+  "compare_source": {
+    "name": "Claude Code docs",
+    "url": "https://code.claude.com/docs/en/remote-control",
+    "checked": "Dec 2, 2026"
+  }
+}

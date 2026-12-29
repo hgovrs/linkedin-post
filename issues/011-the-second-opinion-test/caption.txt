@@ -1,0 +1,23 @@
+Is Claude all you need? For picking models, I don't think so.
+
+Since November 18, Gemini 4 Neon has been generally available in GitHub Copilot, including the GitHub Copilot app's model picker. It's for Copilot Pro+, Max, Business and Enterprise, billed at provider list pricing under usage-based billing, and rolling out gradually. Business and Enterprise admins manage it with the model policy; it's on unless they turned off the global default or disabled it.
+
+Wait, but how does Claude Code do it? Its Desktop app has a model picker too. Admins can limit models on both sides. But its docs say Anthropic "doesn't support routing Claude Code to non-Claude models through any gateway."
+
+I switched from Claude Code to Copilot, and this is the edge: a second opinion from another lab's model before a merge, no gateway.
+
+What I'd try first, on a scratch copy of a repo I know: pick Gemini 4 Neon and paste this:
+
+Review my last commit. Name up to 3 real bugs with file and line, or say none.
+
+Read only. Don't change any code.
+
+The GIF walks through it.
+
+The Copilot app with Gemini, or Claude Code all the way? Tell me why in the comments.
+
+#GitHubCopilot #ClaudeCode #DevTools
+
+Sources:
+GitHub Changelog: https://blog.github.com/changelog/2026-11-18-gemini-4-neon-in-github-copilot
+Claude Code docs: https://code.claude.com/docs/en/llm-gateway

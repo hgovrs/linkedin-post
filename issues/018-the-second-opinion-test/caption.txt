@@ -1,0 +1,27 @@
+Is Claude enough anymore? For picking models, I don't think so.
+
+Since Dec 18, Google's Gemini Helium is generally available in GitHub Copilot, including the GitHub Copilot app's model picker.
+
+Plans: Copilot Pro, Pro+, Max, Business and Enterprise with usage-based billing, at provider list pricing. Annual subscriptions still on premium requests don't get it. Rollout is gradual. On Business and Enterprise, admins control it in Copilot policy settings: it's on by default unless they turned off the global default or this model.
+
+Wait, but how does Claude Code do it? Its Desktop app has a model picker too. Its docs talk about Claude models, like Opus, Sonnet and Haiku. Both let admins limit models.
+
+Here's the thing: the Copilot app puts a Google model right in its picker. Stuck on a task? Get a second opinion from another model family.
+
+What I'd try first: Gemini Helium, a repo I know well, and this:
+
+Explain how this repo's tests are wired up. List each file you read, in order.
+
+Don't run or change anything.
+
+Then try your usual model and compare.
+
+The GIF walks through it.
+
+Copilot app or Claude Code for your next multistep task? Tell me why in the comments.
+
+#GitHubCopilot #ClaudeCode #DevTools
+
+Sources:
+GitHub Changelog: https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot
+Claude Code docs: https://code.claude.com/docs/en/model-config

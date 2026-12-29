@@ -1,0 +1,25 @@
+Is Copilot now ahead of Claude? On who can use this one, I think so.
+
+On Dec 3, the GitHub Copilot app got 17 more connectors: GitHub-verified MCP servers for Azure DevOps, Cypress, Trello and more. Open Customize, select Connect. Public preview, all Copilot plans.
+
+On Copilot Business or Enterprise, an admin must enable the Editor preview features policy, plus add the new connectors if your MCP allowlist lists them individually. Some services add requirements: Azure DevOps needs a Microsoft Entra ID account; Cypress needs a Cypress Cloud admin to turn on the Cloud MCP integration.
+
+Wait, but how does Claude Code do it? Honestly? Much the same. Claude Code Desktop has a connectors UI, and the Anthropic Directory has verified listings. But those connectors load only with a claude.ai subscription sign-in (Pro, Max, Ultra, Team or Enterprise). On a provider like Amazon Bedrock, you add MCP servers yourself.
+
+My edge goes to Copilot: any Copilot plan works, no plan upgrade. Still a preview, sure.
+
+What I'd try first, on a test project:
+
+Find my latest failed run in Cypress Cloud. Which test failed, and why?
+
+Just explain. Don't change any code.
+
+The GIF walks through it.
+
+Copilot or Claude Code for connectors? Tell me why in the comments.
+
+#GitHubCopilot #ClaudeCode #DevTools
+
+Sources:
+GitHub Changelog: https://blog.github.com/changelog/2026-12-03-connect-azure-devops-trello-cypress-and-more-to-copilot#new-services-you-can-connect
+Claude Code docs: https://code.claude.com/docs/en/mcp

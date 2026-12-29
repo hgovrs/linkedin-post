@@ -1,0 +1,85 @@
+{
+  "title": "The Second Opinion Test",
+  "topic": "Copilot app · GPT-6.3 Astra",
+  "hook": {
+    "lines": [
+      "Is Claude",
+      "still",
+      "*enough?*"
+    ],
+    "tease": "The Copilot app got ==GPT-6.3 Astra=="
+  },
+  "new": {
+    "headline": "Pick *GPT-6.3 Astra.*",
+    "chips": [
+      "Generally available",
+      "Gradual rollout"
+    ],
+    "flow": {
+      "from": {
+        "icon": "i-desktop",
+        "name": "Copilot app"
+      },
+      "via": "model picker",
+      "to": {
+        "icon": "i-spark",
+        "name": "GPT-6.3 Astra"
+      }
+    }
+  },
+  "setup": {
+    "headline": "Make the *switch.*",
+    "steps": [
+      "Open the model picker",
+      "Choose GPT-6.3 Astra",
+      "Use a throwaway branch with a diff"
+    ]
+  },
+  "try": {
+    "headline": "Ask for *real issues.*",
+    "chips": [
+      "GPT-6.3 Astra"
+    ],
+    "prompt": "Review this branch's diff. List only real issues, with file and line. If none, say so.\n\nDon't change any code."
+  },
+  "compare": {
+    "question": "Wait, but how does Claude Code do it?",
+    "with": "Claude Code",
+    "with_icon": "i-term",
+    "rows": [
+      {
+        "icon": "i-spark",
+        "name": "OpenAI",
+        "copilot": "In picker",
+        "claude": "Unsupported",
+        "edge": true
+      },
+      {
+        "icon": "i-desktop",
+        "name": "Switch model",
+        "copilot": "Picker",
+        "claude": "Picker",
+        "edge": false
+      },
+      {
+        "icon": "i-shield",
+        "name": "Admins",
+        "copilot": "Can limit",
+        "claude": "Can limit",
+        "edge": false
+      }
+    ],
+    "headline": "Same picker. *GPT too.*"
+  },
+  "issue": 13,
+  "source": {
+    "name": "GitHub Changelog",
+    "date": "Dec 12, 2026",
+    "url": "https://blog.github.com/changelog/2026-12-11-gpt-6-3-astra-in-github-copilot"
+  },
+  "compare_source": {
+    "name": "Claude Code docs",
+    "url": "https://code.claude.com/docs/en/llm-gateway",
+    "checked": "Dec 11, 2026"
+  }
+}

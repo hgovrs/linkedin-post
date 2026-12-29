@@ -1,0 +1,77 @@
+{
+  "title": "The Rename Test",
+  "topic": "Copilot app · Kimi K3.1 Pro",
+  "hook": {
+    "lines": [
+      "Is Claude",
+      "*all* you",
+      "need?"
+    ],
+    "tease": "Copilot app just got ==Kimi K3.1 Pro=="
+  },
+  "new": {
+    "headline": "Kimi K3.1 Pro *joins the app.*",
+    "chips": [
+      "Generally available",
+      "Usage-based billing"
+    ],
+    "flow": {
+      "from": {
+        "icon": "i-desktop",
+        "name": "Copilot app"
+      },
+      "via": "hosted by GitHub",
+      "to": {
+        "icon": "i-spark",
+        "name": "Kimi K3.1 Pro"
+      }
+    }
+  },
+  "setup": {
+    "headline": "Pick the *model.*",
+    "steps": [
+      "Open a repo you know well",
+      "Select Kimi K3.1 Pro in the Copilot app"
+    ]
+  },
+  "try": {
+    "headline": "Ask for a *plan.*",
+    "chips": [
+      "Kimi K3.1 Pro"
+    ],
+    "prompt": "Pick a core function. Plan how you'd rename it everywhere and list every file you'd touch.\n\nDon't change any code."
+  },
+  "compare": {
+    "question": "Wait, but how does Claude Code do it?",
+    "with": "Claude Code",
+    "with_icon": "i-term",
+    "rows": [
+      {
+        "icon": "i-spark",
+        "name": "Non-Claude",
+        "copilot": "In app",
+        "claude": "Gateway",
+        "edge": true
+      },
+      {
+        "icon": "i-desktop",
+        "name": "Pick a model",
+        "copilot": "Yes",
+        "claude": "Yes",
+        "edge": false
+      }
+    ],
+    "headline": "Same picker. *No gateway.*"
+  },
+  "issue": 17,
+  "source": {
+    "name": "GitHub Changelog",
+    "date": "Dec 15, 2026",
+    "url": "https://blog.github.com/changelog/2026-12-15-kimi-k3-1-pro-is-now-available-in-github-copilot"
+  },
+  "compare_source": {
+    "name": "Claude Code docs",
+    "url": "https://code.claude.com/docs/en/desktop",
+    "checked": "Dec 16, 2026"
+  }
+}

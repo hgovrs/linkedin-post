@@ -1,0 +1,84 @@
+{
+  "title": "The Second Opinion Test",
+  "topic": "Copilot app · GPT-6.2",
+  "hook": {
+    "lines": [
+      "Claude",
+      "reviewing",
+      "*Claude?*"
+    ],
+    "tease": "Now the Copilot app has ==GPT-6.2 Sol=="
+  },
+  "new": {
+    "headline": "GPT-6.2 joins the *picker.*",
+    "chips": [
+      "Generally available",
+      "Usage-based billing"
+    ],
+    "flow": {
+      "from": {
+        "icon": "i-desktop",
+        "name": "Copilot app"
+      },
+      "via": "model picker",
+      "to": {
+        "icon": "i-spark",
+        "name": "GPT-6.2"
+      }
+    }
+  },
+  "setup": {
+    "headline": "Pick the *reviewer.*",
+    "steps": [
+      "Open a test repo with a small diff",
+      "Select GPT-6.2 Sol in the model picker"
+    ]
+  },
+  "try": {
+    "headline": "Ask for a *review.*",
+    "chips": [
+      "GPT-6.2 Sol"
+    ],
+    "prompt": "Review this branch's changes. List the 3 riskiest issues, each with file and line.\n\nDon't change any code."
+  },
+  "compare": {
+    "question": "Wait, but how does Claude Code do it?",
+    "with": "Claude Code",
+    "with_icon": "i-term",
+    "rows": [
+      {
+        "icon": "i-bug",
+        "name": "Reviewer",
+        "copilot": "GPT-6.2",
+        "claude": "Claude",
+        "edge": true
+      },
+      {
+        "icon": "i-spark",
+        "name": "Switch",
+        "copilot": "Picker",
+        "claude": "Picker",
+        "edge": false
+      },
+      {
+        "icon": "i-shield",
+        "name": "Admin limits",
+        "copilot": "Yes",
+        "claude": "Yes",
+        "edge": false
+      }
+    ],
+    "headline": "Same picker. *Fresh eyes.*"
+  },
+  "issue": 7,
+  "source": {
+    "name": "GitHub Changelog",
+    "date": "Nov 17, 2026",
+    "url": "https://github.blog/changelog/2026-11-17-openais-gpt-6-2-astra-and-gpt-6-2-sol-now-available"
+  },
+  "compare_source": {
+    "name": "Claude Code docs",
+    "url": "https://code.claude.com/docs/en/model-config",
+    "checked": "Dec 1, 2026"
+  }
+}

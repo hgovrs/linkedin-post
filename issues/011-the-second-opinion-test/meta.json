@@ -1,0 +1,83 @@
+{
+  "issue": 11,
+  "slug": "011-the-second-opinion-test",
+  "title": "The Second Opinion Test",
+  "document_title": "Agent Field Notes No. 011 — The Second Opinion Test",
+  "format": "gif",
+  "created": "2026-12-10",
+  "source": {
+    "name": "GitHub Changelog",
+    "title": "Gemini 4 Neon in GitHub Copilot",
+    "url": "https://blog.github.com/changelog/2026-11-18-gemini-4-neon-in-github-copilot",
+    "published": "2026-11-18"
+  },
+  "compare_source": {
+    "name": "Claude Code docs",
+    "url": "https://code.claude.com/docs/en/llm-gateway",
+    "checked": "2026-12-10",
+    "pages": [
+      "https://code.claude.com/docs/en/model-config",
+      "https://code.claude.com/docs/en/desktop",
+      "https://code.claude.com/docs/en/llm-gateway"
+    ]
+  },
+  "verified_facts": [
+    {
+      "source": "copilot",
+      "claim": "Gemini 4 Neon is generally available in GitHub Copilot (chip: Generally available).",
+      "quote": "Gemini 4 Neon is now generally available in GitHub Copilot."
+    },
+    {
+      "source": "copilot",
+      "claim": "It's for Copilot Pro+, Max, Business and Enterprise and is selected in the model picker (chip: Pro+, Max, org plans; setup steps).",
+      "quote": "Gemini 4 Neon is available to Copilot Pro+, Max, Business, and Enterprise users. You can select the model in the model picker in:"
+    },
+    {
+      "source": "copilot",
+      "claim": "The GitHub Copilot app is one of the places whose model picker offers it (flow, Model picker row, Gemini: Built in).",
+      "quote": "GitHub Copilot coding agent\n\n- GitHub Copilot app\n\n- github.com"
+    },
+    {
+      "source": "copilot",
+      "claim": "Billed at provider list pricing under usage-based billing.",
+      "quote": "This model is billed at provider list pricing under usage-based billing."
+    },
+    {
+      "source": "copilot",
+      "claim": "It's rolling out gradually.",
+      "quote": "Rollout will be gradual. Check back soon if you don’t see it yet."
+    },
+    {
+      "source": "copilot",
+      "claim": "Business and Enterprise admins manage it with the model policy (Admin limits: Yes).",
+      "quote": "Copilot Enterprise and Copilot Business plan administrators can manage access to Gemini 4 Neon through the model policy in Copilot settings."
+    },
+    {
+      "source": "copilot",
+      "claim": "It's on unless an admin turned off the global default or disabled it.",
+      "quote": "Under default model enablement, new models are automatically enabled unless an administrator has turned off the global default or explicitly disables this model."
+    },
+    {
+      "source": "claude",
+      "claim": "Claude Code's docs: Anthropic doesn't support routing Claude Code to non-Claude models through any gateway (Gemini: Unsupported).",
+      "quote": "Anthropic doesn't endorse, maintain, or audit third-party gateway products, and doesn't support routing Claude Code to non-Claude models through any gateway."
+    },
+    {
+      "source": "claude",
+      "claim": "Claude Code's Desktop app has a model picker too (Model picker: Yes).",
+      "quote": "in Desktop, select the model from the model picker in the row under the prompt box. You can change the model mid-session from the same picker."
+    },
+    {
+      "source": "claude",
+      "claim": "Admins can limit models in Claude Code too (Admin limits: Yes).",
+      "quote": "Organization admins on Claude Enterprise plans restrict which models members can run by disabling individual models in the claude.ai admin console."
+    }
+  ],
+  "review": {
+    "turns": 1,
+    "research": 1,
+    "reviews": 1,
+    "writer_model": "claude-opus-5.5 · effort max · 952k prompt / 48k output tokens",
+    "reviewer_model": "claude-opus-5.5 · effort max · 952k prompt / 48k output tokens"
+  }
+}

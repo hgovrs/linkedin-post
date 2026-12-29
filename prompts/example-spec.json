@@ -1,0 +1,30 @@
+{
+  "title": "The Refresh Test",
+  "topic": "Copilot app · browser use",
+  "hook": {
+    "lines": ["Still on", "Claude", "*Code?*"],
+    "tease": "Now the Copilot app ==tests your web app=="
+  },
+  "new": {
+    "headline": "Give Copilot a *browser tab.*",
+    "chips": ["Public preview", "Off by default"],
+    "flow": {
+      "from": {"icon": "i-desktop", "name": "Copilot app"},
+      "via": "browser extension",
+      "to": {"icon": "i-globe", "name": "Chrome or Edge"}
+    }
+  },
+  "setup": {
+    "headline": "Turn it *on.*",
+    "steps": [
+      "Install the browser extension",
+      "Turn on Computer Use and Browser Use",
+      "Open your local demo shop"
+    ]
+  },
+  "try": {
+    "headline": "Ask for *proof.*",
+    "chips": ["Browser use"],
+    "prompt": "Add a mug and a notebook to the cart. Refresh once. Tell me what's still there.\n\nDon't change the code."
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "issue": 12,
+  "slug": "012-the-todo-tally-test",
+  "title": "The TODO Tally Test",
+  "document_title": "Agent Field Notes No. 012 — The TODO Tally Test",
+  "format": "gif",
+  "created": "2026-12-10",
+  "source": {
+    "name": "GitHub Changelog",
+    "title": "Programmatic tool calling in GitHub Copilot",
+    "url": "https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot",
+    "published": "2026-12-10"
+  },
+  "compare_source": {
+    "name": "Claude Code docs",
+    "url": "https://code.claude.com/docs/en/code-mode",
+    "checked": "2026-12-10",
+    "pages": [
+      "https://code.claude.com/docs/en/code-mode",
+      "https://code.claude.com/docs/en/feature-availability",
+      "https://code.claude.com/docs/en/desktop"
+    ]
+  },
+  "verified_facts": [
+    {
+      "source": "copilot",
+      "claim": "Programmatic tool calling is new in the GitHub Copilot app and is in public preview (status chip).",
+      "quote": "You can now opt in to programmatic tool calling in GitHub Copilot CLI, the GitHub Copilot app, Visual Studio Code, and the Copilot SDK, available in public preview."
+    },
+    {
+      "source": "copilot",
+      "claim": "The model writes a short JavaScript program, run through the run_program tool, that chains tool calls and returns only the final result (flow, try chip, prompt, 'Writes JavaScript' row).",
+      "quote": "the model can write a short JavaScript program that Copilot runs through the run_program tool to chain dependent calls, loop over items, filter large outputs, and return only the final result"
+    },
+    {
+      "source": "copilot",
+      "claim": "GitHub says fewer round trips mean faster multi-step tasks and lower token spend on predictable workflows.",
+      "quote": "Fewer model round trips mean faster multi-step tasks, less noise in your context window, and lower token spend on predictable workflows."
+    },
+    {
+      "source": "copilot",
+      "claim": "On Copilot app v1.7.0+, enable Programmatic tool calling under Settings › Experimental; it applies to new sessions (setup steps, 'Turn on: Settings' and 'In the app: Yes' rows).",
+      "quote": "GitHub Copilot app (v1.7.0+): Enable Programmatic tool calling under Settings → Experimental (applies to new sessions)."
+    },
+    {
+      "source": "copilot",
+      "claim": "Public preview for all GitHub Copilot plans, off by default (chips, caption).",
+      "quote": "Programmatic tool calling is available in public preview for all GitHub Copilot plans, off by default."
+    },
+    {
+      "source": "copilot",
+      "claim": "On Copilot Business and Copilot Enterprise, access follows the organization's existing Copilot policies.",
+      "quote": "On Copilot Business and Copilot Enterprise, access follows your organization's existing Copilot policies."
+    },
+    {
+      "source": "claude",
+      "claim": "Claude Code's counterpart is Code Mode: Claude writes JavaScript that makes several tool calls in one step (equal 'Writes JavaScript' row, 'Same idea').",
+      "quote": "Try Code Mode, an experimental feature in which Claude writes JavaScript that makes several tool calls in one step."
+    },
+    {
+      "source": "claude",
+      "claim": "Code Mode is experimental and off by default.",
+      "quote": "Code Mode is experimental and off by default. It may change or be removed in any release."
+    },
+    {
+      "source": "claude",
+      "claim": "Code Mode is turned on with an environment variable (CLAUDE_CODE_EXPERIMENTAL_CODE_MODE set to 1) in the shell or user settings ('Turn on: Env var' row).",
+      "quote": "To try Code Mode, set it in your shell. To turn on Code Mode for every new session, set it in your user settings."
+    },
+    {
+      "source": "claude",
+      "claim": "Code Mode doesn't work with the VS Code panel, the Desktop app or cloud sessions ('In the app: CLI only' row).",
+      "quote": "Code Mode doesn't work with the VS Code panel, the Desktop app, or cloud sessions"
+    },
+    {
+      "source": "claude",
+      "claim": "Claude's Desktop app starts sessions without Code Mode even if it's on in settings; the docs say to run the CLI in a terminal ('CLI only', 'the CLI in a terminal').",
+      "quote": "even if you turn it on in your settings. To use it, run the CLI in a terminal."
+    }
+  ],
+  "review": {
+    "turns": 1,
+    "research": 1,
+    "reviews": 1,
+    "writer_model": "claude-opus-5.5 · effort max · 952k prompt / 48k output tokens",
+    "reviewer_model": "claude-opus-5.5 · effort max · 952k prompt / 48k output tokens"
+  }
+}

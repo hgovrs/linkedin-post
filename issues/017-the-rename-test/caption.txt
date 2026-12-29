@@ -1,0 +1,25 @@
+Is Claude all you need? Honestly? Not anymore.
+
+As of December 15, Kimi K3.1 Pro, Moonshot AI's open-weight model for multi-step coding tasks, is generally available and selectable in the GitHub Copilot app. GitHub hosts it on Fireworks AI, metered in GitHub AI Credits at Moonshot AI's per-token list rates.
+
+It's rolling out on Copilot Pro, Pro+, Max, Business and Enterprise plans with usage-based billing. Annual subscriptions still on premium requests don't get it. On Business and Enterprise it's off by default: an admin enables it in Copilot policy settings, after a security, compliance and data governance review.
+
+Wait, but how does Claude Code do it? Its docs: in Desktop you pick from the model picker under the prompt box, on Anthropic's API by default. Its release notes mention non-Claude models behind a gateway.
+
+Same picker idea. But in the Copilot app an open-weight model is just another pick. No gateway to run.
+
+What I'd try first, in a repo I know well:
+
+Pick a core function. Plan how you'd rename it everywhere and list every file you'd touch.
+
+Don't change any code.
+
+Then grep and check the list. The GIF walks through it.
+
+Kimi in the Copilot app or Claude in Claude Code for refactor plans? Tell me why in the comments.
+
+#GitHubCopilot #ClaudeCode #OpenWeights
+
+Sources:
+GitHub Changelog: https://blog.github.com/changelog/2026-12-15-kimi-k3-1-pro-is-now-available-in-github-copilot
+Claude Code docs: https://code.claude.com/docs/en/desktop

@@ -45,7 +45,7 @@
       "issue": 4,
       "slug": "004-the-hand-off-test",
       "title": "The Hand-Off Test",
-      "status": "scheduled",
+      "status": "published",
       "format": "gif",
       "created": "2026-11-28",
       "source_url": "https://github.blog/changelog/2026-11-17-github-copilot-app-microsoft-ignite-releases#work-with-azure-devops-repositories-in-the-github-copilot-app",
@@ -53,13 +53,465 @@
       "external_id": "agent-field-notes-004",
       "post_id": "6b0a4e4ef7491173ee4c0066",
       "scheduled_for": "2026-11-29T10:00:00-03:00",
-      "content_hash": "412e5d351222654c"
+      "content_hash": "ee5374126f81d36c",
+      "platform_url": "https://www.linkedin.com/feed/update/urn:li:share:7532790924503023616/"
+    },
+    {
+      "issue": 5,
+      "slug": "005-the-second-opinion-test",
+      "title": "The Second Opinion Test",
+      "status": "published",
+      "format": "gif",
+      "created": "2026-11-29",
+      "source_url": "https://github.blog/changelog/2026-11-17-mai-code-2-and-mai-code-2-flash-in-github-copilot",
+      "compare_url": "https://code.claude.com/docs/en/model-config",
+      "external_id": "agent-field-notes-005",
+      "post_id": "6b0b9ec5f919a299964c7dbf",
+      "scheduled_for": "2026-11-30T10:00:00-03:00",
+      "content_hash": "fd2687098b6736fb",
+      "platform_url": "https://www.linkedin.com/feed/update/urn:li:share:7533153342752116737/"
+    },
+    {
+      "issue": 6,
+      "slug": "006-the-self-hosted-test",
+      "title": "The Self-Hosted Test",
+      "status": "published",
+      "format": "gif",
+      "created": "2026-11-30",
+      "source_url": "https://github.blog/changelog/2026-11-17-github-copilot-app-microsoft-ignite-releases#bring-your-github-enterprise-server-work-into-the-app",
+      "compare_url": "https://code.claude.com/docs/en/github-enterprise-server",
+      "external_id": "agent-field-notes-006",
+      "post_id": "6b0dfbac7058002cd960378c",
+      "scheduled_for": "2026-12-01T10:00:00-03:00",
+      "content_hash": "2379da6c1630ff87",
+      "platform_url": "https://www.linkedin.com/feed/update/urn:li:share:7533515702142443520/"
+    },
+    {
+      "issue": 7,
+      "slug": "007-the-second-opinion-test",
+      "title": "The Second Opinion Test",
+      "status": "published",
+      "format": "gif",
+      "created": "2026-12-01",
+      "source_url": "https://github.blog/changelog/2026-11-17-openais-gpt-6-2-astra-and-gpt-6-2-sol-now-available",
+      "compare_url": "https://code.claude.com/docs/en/model-config",
+      "external_id": "agent-field-notes-007",
+      "post_id": "6b0eaf16141be76cf8553dac",
+      "scheduled_for": "2026-12-02T10:00:00-03:00",
+      "content_hash": "009c7d956815b8b9",
+      "platform_url": "https://www.linkedin.com/feed/update/urn:li:share:7533878064150212608/"
+    },
+    {
+      "issue": 8,
+      "slug": "008-the-hostname-test",
+      "title": "The Hostname Test",
+      "status": "published",
+      "format": "gif",
+      "created": "2026-12-02",
+      "source_url": "https://blog.github.com/engineering/engineering-principles/building-the-agent-host-protocol-for-sessions-that-continue-across-devices#using-the-agent-host-protocol",
+      "compare_url": "https://code.claude.com/docs/en/remote-control",
+      "external_id": "agent-field-notes-008",
+      "post_id": "6b0fe848e491e0ab02fbf05f",
+      "scheduled_for": "2026-12-03T10:00:00-03:00",
+      "content_hash": "2fcdb65c794d7b61",
+      "platform_url": "https://www.linkedin.com/feed/update/urn:li:share:7534240505706995712/"
+    },
+    {
+      "issue": 9,
+      "slug": "009-the-same-risk-test",
+      "title": "The Same-Risk Test",
+      "status": "published",
+      "format": "gif",
+      "created": "2026-12-03",
+      "source_url": "https://blog.github.com/security/application-security/how-do-you-build-securely-when-ai-is-writing-more-of-the-code",
+      "compare_url": "https://code.claude.com/docs/en/claude-security",
+      "external_id": "agent-field-notes-009",
+      "post_id": "6b115e91181d113caa10d566",
+      "scheduled_for": "2026-12-04T10:00:00-03:00",
+      "content_hash": "e1a71934a40ad758",
+      "platform_url": "https://www.linkedin.com/feed/update/urn:li:share:7534603010216353793/"
+    },
+    {
+      "issue": 10,
+      "slug": "010-the-why-it-failed-test",
+      "title": "The Why-It-Failed Test",
+      "status": "published",
+      "format": "gif",
+      "created": "2026-12-04",
+      "source_url": "https://blog.github.com/changelog/2026-12-03-connect-azure-devops-trello-cypress-and-more-to-copilot#new-services-you-can-connect",
+      "compare_url": "https://code.claude.com/docs/en/mcp",
+      "external_id": "agent-field-notes-010",
+      "post_id": "6b127590f2b0bf077327cebf",
+      "scheduled_for": "2026-12-05T10:00:00-03:00",
+      "content_hash": "09bb770a3e7fc617",
+      "platform_url": "https://www.linkedin.com/feed/update/urn:li:share:7534965653896675328/"
+    },
+    {
+      "issue": 11,
+      "slug": "011-the-second-opinion-test",
+      "title": "The Second Opinion Test",
+      "status": "published",
+      "format": "gif",
+      "created": "2026-12-10",
+      "source_url": "https://blog.github.com/changelog/2026-11-18-gemini-4-neon-in-github-copilot",
+      "compare_url": "https://code.claude.com/docs/en/llm-gateway",
+      "external_id": "agent-field-notes-011",
+      "post_id": "6b1a81e2302630c330f0a91d",
+      "scheduled_for": "2026-12-10T10:00:00-03:00",
+      "content_hash": "afa283273b534838",
+      "platform_url": "https://www.linkedin.com/feed/update/urn:li:share:7536777418020315136/"
+    },
+    {
+      "issue": 12,
+      "slug": "012-the-todo-tally-test",
+      "title": "The TODO Tally Test",
+      "status": "published",
+      "format": "gif",
+      "created": "2026-12-10",
+      "source_url": "https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot",
+      "compare_url": "https://code.claude.com/docs/en/code-mode",
+      "external_id": "agent-field-notes-012",
+      "post_id": "6b1b645513914ca5d156cd8c",
+      "scheduled_for": "2026-12-11T10:00:00-03:00",
+      "content_hash": "5eb1881943268595",
+      "platform_url": "https://www.linkedin.com/feed/update/urn:li:share:7537139825586462720/"
+    },
+    {
+      "issue": 13,
+      "slug": "013-the-second-opinion-test",
+      "title": "The Second Opinion Test",
+      "status": "published",
+      "format": "gif",
+      "created": "2026-12-11",
+      "source_url": "https://blog.github.com/changelog/2026-12-11-gpt-6-3-astra-in-github-copilot",
+      "compare_url": "https://code.claude.com/docs/en/llm-gateway",
+      "external_id": "agent-field-notes-013",
+      "post_id": "6b1cb34bae34451967a09ba9",
+      "scheduled_for": "2026-12-12T10:00:00-03:00",
+      "content_hash": "111485e10cf25f34",
+      "platform_url": "https://www.linkedin.com/feed/update/urn:li:share:7537502091376881664/"
+    },
+    {
+      "issue": 14,
+      "slug": "014-the-handoff-test",
+      "title": "The Handoff Test",
+      "status": "published",
+      "format": "gif",
+      "created": "2026-12-12",
+      "source_url": "https://blog.github.com/changelog/2026-11-30-automation-and-more-in-github-copilot-for-jetbrains#continue-your-github-copilot-app-sessions-in-intellij-idea",
+      "compare_url": "https://code.claude.com/docs/en/jetbrains",
+      "external_id": "agent-field-notes-014",
+      "post_id": "6b1df49d2497b04291a41c26",
+      "scheduled_for": "2026-12-13T10:00:00-03:00",
+      "content_hash": "dacb67d97f69fcb5",
+      "platform_url": "https://www.linkedin.com/feed/update/urn:li:share:7537864568870494208/"
+    },
+    {
+      "issue": 15,
+      "slug": "015-the-mockup-test",
+      "title": "The Mockup Test",
+      "status": "published",
+      "format": "gif",
+      "created": "2026-12-13",
+      "source_url": "https://blog.github.com/changelog/2026-12-10-image-generation-in-copilot-ga",
+      "compare_url": "https://code.claude.com/docs/en/artifacts",
+      "external_id": "agent-field-notes-015",
+      "post_id": "6b1f4163cf5874255e6c8e7a",
+      "scheduled_for": "2026-12-14T10:00:00-03:00",
+      "content_hash": "ea866581bef75224",
+      "platform_url": "https://www.linkedin.com/feed/update/urn:li:share:7538227039384838145/"
+    },
+    {
+      "issue": 16,
+      "slug": "016-the-teammate-test",
+      "title": "The Teammate Test",
+      "status": "published",
+      "format": "gif",
+      "created": "2026-12-16",
+      "source_url": "https://blog.github.com/changelog/2026-12-15-copilot-automations-easier-sharing-and-new-tools#copy-and-share-automations",
+      "compare_url": "https://code.claude.com/docs/en/routines",
+      "external_id": "agent-field-notes-016",
+      "post_id": "6b22148aae60d69b4d9422c8",
+      "scheduled_for": "2026-12-16T10:00:00-03:00",
+      "content_hash": "f99263907035260d",
+      "platform_url": "https://www.linkedin.com/feed/update/urn:li:share:7538951554591092736/"
+    },
+    {
+      "issue": 17,
+      "slug": "017-the-rename-test",
+      "title": "The Rename Test",
+      "status": "published",
+      "format": "gif",
+      "created": "2026-12-16",
+      "source_url": "https://blog.github.com/changelog/2026-12-15-kimi-k3-1-pro-is-now-available-in-github-copilot",
+      "compare_url": "https://code.claude.com/docs/en/desktop",
+      "external_id": "agent-field-notes-017",
+      "post_id": "6b22ea03fc915769a06f5430",
+      "scheduled_for": "2026-12-17T10:00:00-03:00",
+      "content_hash": "f3b27724defd4741",
+      "platform_url": "https://www.linkedin.com/feed/update/urn:li:share:7539314283747172353/"
+    },
+    {
+      "issue": 18,
+      "slug": "018-the-second-opinion-test",
+      "title": "The Second Opinion Test",
+      "status": "published",
+      "format": "gif",
+      "created": "2026-12-18",
+      "source_url": "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot",
+      "compare_url": "https://code.claude.com/docs/en/model-config",
+      "external_id": "agent-field-notes-018",
+      "post_id": "6b25ccafc19f311b2c2df775",
+      "scheduled_for": "2026-12-19T10:00:00-03:00",
+      "content_hash": "dc093c4083511f43",
+      "platform_url": "https://www.linkedin.com/feed/update/urn:li:share:7540039235148574720/"
+    },
+    {
+      "issue": 19,
+      "slug": "019-the-cloud-sandbox-test",
+      "title": "The Cloud Sandbox Test",
+      "status": "published",
+      "format": "gif",
+      "created": "2026-12-19",
+      "source_url": "https://blog.github.com/changelog/2026-12-15-github-copilot-computer-use-available-on-linux-and-in-the-cloud-select-an-option",
+      "compare_url": "https://code.claude.com/docs/en/computer-use",
+      "external_id": "agent-field-notes-019",
+      "post_id": "6b26a1af9f8a18f2547d6c32",
+      "scheduled_for": "2026-12-20T10:00:00-03:00",
+      "content_hash": "c5bb93b917ed1b53",
+      "platform_url": "https://www.linkedin.com/feed/update/urn:li:share:7540401396349739008/"
+    },
+    {
+      "issue": 20,
+      "slug": "020-the-repro-test",
+      "title": "The Repro Test",
+      "status": "published",
+      "format": "gif",
+      "created": "2026-12-20",
+      "source_url": "https://blog.github.com/changelog/2026-12-15-copilot-automations-easier-sharing-and-new-tools#work-with-issue-and-pull-request-artifacts",
+      "compare_url": "https://code.claude.com/docs/en/routines",
+      "external_id": "agent-field-notes-020",
+      "post_id": "6b27f721a34be411c074d7e9",
+      "scheduled_for": "2026-12-21T10:00:00-03:00",
+      "content_hash": "66553b105ee88091",
+      "platform_url": "https://www.linkedin.com/feed/update/urn:li:share:7540763417553477632/"
+    },
+    {
+      "issue": 21,
+      "slug": "021-the-real-bug-test",
+      "title": "The Real Bug Test",
+      "status": "published",
+      "format": "gif",
+      "created": "2026-12-21",
+      "source_url": "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot",
+      "compare_url": "https://code.claude.com/docs/en/changelog",
+      "external_id": "agent-field-notes-021",
+      "post_id": "6b29d4d71c6cb2ebe2a97bc7",
+      "scheduled_for": "2026-12-22T10:00:00-03:00",
+      "content_hash": "34bbadb341c8e071",
+      "platform_url": "https://www.linkedin.com/feed/update/urn:li:share:7541126081836134401/"
+    },
+    {
+      "issue": 22,
+      "slug": "022-the-diagram-test",
+      "title": "The Diagram Test",
+      "status": "published",
+      "format": "gif",
+      "created": "2026-12-22",
+      "source_url": "https://blog.github.com/changelog/2026-12-16-mcp-apps-in-ghcp-app-public-preview",
+      "compare_url": "https://code.claude.com/docs/en/artifacts",
+      "external_id": "agent-field-notes-022",
+      "post_id": "6b2b32ddc9ac0a0decdd458e",
+      "scheduled_for": "2026-12-23T10:00:00-03:00",
+      "content_hash": "d26b1000e00da39a",
+      "platform_url": "https://www.linkedin.com/feed/update/urn:li:share:7541488951791071235/"
+    },
+    {
+      "issue": 23,
+      "slug": "023-the-branch-hop-test",
+      "title": "The Branch Hop Test",
+      "status": "published",
+      "format": "gif",
+      "created": "2026-12-23",
+      "source_url": "https://blog.github.com/changelog/2026-12-15-copilot-automations-easier-sharing-and-new-tools#switch-between-branches",
+      "compare_url": "https://code.claude.com/docs/en/routines",
+      "external_id": "agent-field-notes-023",
+      "post_id": "6b2bfd1b4a88fc1731fc7ed5",
+      "scheduled_for": "2026-12-24T10:00:00-03:00",
+      "content_hash": "932b5aa929ebf207",
+      "platform_url": "https://www.linkedin.com/feed/update/urn:li:share:7541850674784026626/"
+    },
+    {
+      "issue": 24,
+      "slug": "024-the-version-check-test",
+      "title": "The Version Check Test",
+      "status": "published",
+      "format": "gif",
+      "created": "2026-12-24",
+      "source_url": "https://blog.github.com/changelog/2026-12-17-copilot-app-versions-now-available-in-the-usage-metrics-api-ga",
+      "compare_url": "https://code.claude.com/docs/en/monitoring-usage",
+      "external_id": "agent-field-notes-024",
+      "post_id": "6b2d4b0229c8347410efc41d",
+      "scheduled_for": "2026-12-25T10:00:00-03:00",
+      "content_hash": "d9aca4c215dff02d",
+      "platform_url": "https://www.linkedin.com/feed/update/urn:li:share:7542213257613447168/"
     }
   ],
-  "skipped": [],
+  "skipped": [
+    {
+      "date": "2026-12-06",
+      "reason": "The only candidate is the Agent Host Protocol post: its one hands-on Copilot app section (#using-the-agent-host-protocol, with the Experimental > Direct Connections setup) is already covered, and its other sections are engineering background that give no setup steps, plan or status for something a reader could try today or fairly compare with Claude Code.",
+      "checked_at": "2026-12-05T14:53-03:00"
+    },
+    {
+      "date": "2026-12-06",
+      "reason": "The only candidate's hands-on Copilot app section (#using-the-agent-host-protocol) is already covered, and its remaining sections are engineering background that point to a separate post for usage, giving no Copilot app steps to try and no plan, status or default, so there's no new, sourced comparison with Claude Code to make today.",
+      "checked_at": "2026-12-05T20:58-03:00"
+    },
+    {
+      "date": "2026-12-07",
+      "reason": "The only candidate's hands-on Copilot app section (connecting your own Agent Host Protocol host via Experimental > Direct Connections) is already covered, and its other sections are protocol background with no steps to try in the Copilot app and no plan, status or default saying who can use session continuity, so any new edition from it would either repeat that story or invent setup steps.",
+      "checked_at": "2026-12-06T14:46-03:00"
+    },
+    {
+      "date": "2026-12-07",
+      "reason": "The only candidate's tryable Copilot app change, adding an Agent Host Protocol host via Experimental > Direct Connections, sits in the already-covered #using-the-agent-host-protocol section, and its other sections are architecture background with no Copilot app steps, plan or status to try today, so any edition would repeat that story or invent setup.",
+      "checked_at": "2026-12-06T21:04-03:00"
+    },
+    {
+      "date": "2026-12-08",
+      "reason": "The only candidate's try-it-today section (adding an Agent Host Protocol host in the Copilot app) is already covered, and its other sections are protocol background with no Copilot app steps, plan or status to try, so there's no fresh, honest edge over Claude Code to show today.",
+      "checked_at": "2026-12-07T19:43-03:00"
+    },
+    {
+      "date": "2026-12-08",
+      "reason": "The only candidate's try-today Copilot app section (#using-the-agent-host-protocol, Experimental > Direct Connections) is already covered, and its other sections are engineering background that give no setup steps, status or plan for session continuity, so there's no sourced, fair edge over Claude Code's documented Remote Control and cloud sessions.",
+      "checked_at": "2026-12-08T05:07-03:00"
+    },
+    {
+      "date": "2026-12-09",
+      "reason": "no new stories in the feeds",
+      "checked_at": "2026-12-08T18:18-03:00"
+    },
+    {
+      "date": "2026-12-09",
+      "reason": "no new stories in the feeds",
+      "checked_at": "2026-12-09T03:04-03:00"
+    },
+    {
+      "date": "2026-12-10",
+      "reason": "no new stories in the feeds",
+      "checked_at": "2026-12-09T20:59-03:00"
+    },
+    {
+      "date": "2026-12-15",
+      "reason": "The only uncovered Copilot app change today, working with Word, Excel and PowerPoint files, is outside our editorial scope, and every other option is a leftover section of the two connectors posts we've already covered, so it would repeat news and edges we've already published.",
+      "checked_at": "2026-12-15T03:30-03:00"
+    },
+    {
+      "date": "2026-12-18",
+      "reason": "The Claude Code pages I received never say whether Claude Code shows MCP Apps, so any edge for the Copilot app's new interactive views would rest on silence, and the page limit leaves no way to check another candidate fairly.",
+      "checked_at": "2026-12-17T12:44-03:00"
+    },
+    {
+      "date": "2026-12-18",
+      "reason": "The only strong Copilot app change today, interactive MCP Apps, has no counterpart in the Claude Code pages I received (they never mention MCP Apps), so its edge would rest on silence; the other candidates are out of scope, aren't Copilot app changes, lack a stated status or plan, or have no Claude docs to compare.",
+      "checked_at": "2026-12-17T20:48-03:00"
+    },
+    {
+      "date": "2026-12-19",
+      "reason": "The Claude Code pages I received (MCP reference, desktop app and changelog) never mention MCP Apps or interactive views from MCP tools, so the Copilot app's edge would rest on silence in Claude's docs, and the other candidates either aren't Copilot app changes to try today or don't state their status.",
+      "checked_at": "2026-12-18T12:41-03:00"
+    },
+    {
+      "date": "2026-12-22",
+      "reason": "The only Copilot app change readers can try today with a Claude Code counterpart is MCP Apps (public preview), but the Claude Code pages I received never say whether Claude Code shows interactive MCP App views (only that app-only tools stay hidden from the model and, since v2.1.353, a mod can call them), so any edge would rest on silence, and the other candidates are private preview, admin-only, VS Code-focused or lack a documented Claude counterpart.",
+      "checked_at": "2026-12-21T15:50-03:00"
+    },
+    {
+      "date": "2026-12-23",
+      "reason": "MCP Apps is the only candidate a developer can try in the Copilot app today, but the Claude Code pages I received never say whether Claude Code shows interactive MCP App views, so any edge would rest on their silence; the other candidates are private-preview, admin-only, already covered or not Copilot app changes.",
+      "checked_at": "2026-12-22T13:38-03:00"
+    },
+    {
+      "date": "2026-12-26",
+      "reason": "No candidate qualifies today: GPT-Ada is a private preview for a select group of Copilot Business and Enterprise customers, so most readers can't try it; the secret-scanning post's Copilot app change (on by default) only arrives on January 29, 2027, and the post doesn't give the app's setup steps; Office files are out of scope; usage reporting isn't a Copilot app feature; and the automations and connectors sections not yet covered announce no new Copilot app change or would repeat stories already published.",
+      "checked_at": "2026-12-25T13:27-03:00"
+    },
+    {
+      "date": "2026-12-26",
+      "reason": "No candidate qualifies today: GPT-Ada is a private preview for a select group of Business and Enterprise customers, the Office files post is out of scope, the secret-scanning and usage-reporting posts don't ship a Copilot app change readers can try today, and the uncovered automations and connectors sections only restate setup or availability for stories already covered.",
+      "checked_at": "2026-12-25T22:35-03:00"
+    },
+    {
+      "date": "2026-12-27",
+      "reason": "No candidate offers a fresh GitHub Copilot app change that readers can try today: GPT-Ada is a limited private preview, the secret-scanning news is for VS Code Chat (the Copilot app already had it, only turns it on by default from January 29, 2027, and the post gives no app setup steps), Office files are out of scope, usage reporting isn't an app change, and the uncovered automations and connectors sections only restate stories already covered.",
+      "checked_at": "2026-12-26T12:37-03:00"
+    },
+    {
+      "date": "2026-12-27",
+      "reason": "No candidate qualifies today: GPT-Ada is a private preview most readers can't get into, the secret-scanning news is for VS Code Chat while the Copilot app only gets a default that starts January 29, 2027 (with no app setup steps in the post), Word/Excel/PowerPoint files are out of scope, usage reporting isn't an app change, and the remaining automations and connectors sections would only repeat stories already covered.",
+      "checked_at": "2026-12-26T20:32-03:00"
+    },
+    {
+      "date": "2026-12-28",
+      "reason": "No candidate has a new Copilot app change that most developers can try today: GPT-Ada is a private preview for a select group of Business and Enterprise customers, the secret-scanning change ships in VS Code Chat while the Copilot app's existing opt-in support only turns on by default on January 29, 2027 and the post gives no app setup steps, Office files are out of scope, the usage-reporting fix isn't something to try, and the uncovered Automations and connectors sections only repeat setup and availability for stories already covered.",
+      "checked_at": "2026-12-27T13:00-03:00"
+    },
+    {
+      "date": "2026-12-28",
+      "reason": "No candidate qualifies today: the Copilot app changes in the connectors and automations posts are already covered, and their remaining sections only repeat the connect flow or availability; GPT-Ada is a private preview for a select group of Copilot Business and Enterprise customers; the secret scanning change ships in VS Code Chat, and the Copilot app stays opt-in until January 29, 2027; the usage-reporting fix isn't something readers can try; and Office files are out of scope.",
+      "checked_at": "2026-12-27T21:10-03:00"
+    },
+    {
+      "date": "2026-12-29",
+      "reason": "No candidate offers a fresh Copilot app change that readers can try today: the automations and connectors changes are already covered, Office files are out of scope, the usage-reporting and secret-scanning posts change reporting and VS Code Chat (the app's secret-scanning default only arrives January 29, 2027), and GPT-Ada is a private preview for a select group of Business and Enterprise customers.",
+      "checked_at": "2026-12-28T16:57-03:00"
+    },
+    {
+      "date": "2026-12-29",
+      "reason": "No candidate has a fresh Copilot app change readers can try today: the connectors and automations changes are already covered and only how-to, availability or get-started sections remain, GPT-Ada is a limited private preview, the secret scanning news shipped in VS Code and the post gives no Copilot app setup, usage reporting isn't an app change, and Office files are out of scope.",
+      "checked_at": "2026-12-28T23:53-03:00"
+    },
+    {
+      "date": "2026-12-30",
+      "reason": "No uncovered candidate gives readers a newly shipped Copilot app change they can try today with a fresh, honest edge: GPT-Ada is a limited private preview, the secret-scanning post's Copilot app change only arrives on January 29, 2027 and has no app setup steps, Office files are out of scope, usage reporting isn't an app change, and the automations and connectors posts' changes are already covered.",
+      "checked_at": "2026-12-29T14:06-03:00"
+    }
+  ],
   "attempts": {
     "2026-11-27": 1,
     "2026-11-28": 1,
-    "2026-11-29": 1
+    "2026-11-29": 1,
+    "2026-11-30": 1,
+    "2026-12-01": 1,
+    "2026-12-02": 1,
+    "2026-12-03": 1,
+    "2026-12-04": 1,
+    "2026-12-05": 1,
+    "2026-12-06": 2,
+    "2026-12-07": 2,
+    "2026-12-08": 2,
+    "2026-12-10": 1,
+    "2026-12-11": 1,
+    "2026-12-12": 1,
+    "2026-12-13": 1,
+    "2026-12-14": 1,
+    "2026-12-15": 1,
+    "2026-12-16": 1,
+    "2026-12-17": 1,
+    "2026-12-18": 2,
+    "2026-12-19": 2,
+    "2026-12-20": 1,
+    "2026-12-21": 1,
+    "2026-12-22": 2,
+    "2026-12-23": 2,
+    "2026-12-24": 1,
+    "2026-12-25": 1,
+    "2026-12-26": 2,
+    "2026-12-27": 2,
+    "2026-12-28": 2,
+    "2026-12-29": 2,
+    "2026-12-30": 1
   }
 }

@@ -90,7 +90,7 @@ class DesignGateTests(unittest.TestCase):
             daily.schedule_new(zernio, {"issue_dir": self.rel}, {}, daily.now(), False)
         zernio.create_post.assert_not_called()
 
-    def test_failed_refresh_review_clears_approval_and_blocks_upload(self):
+    def test_rejected_refresh_keeps_approved_post_and_is_not_reviewed_again(self):
         plan = self.approved_plan()
         plan["action"] = "none"
         plan["refresh"] = [self.rel]
@@ -98,10 +98,17 @@ class DesignGateTests(unittest.TestCase):
                 patch.object(writer, "review_design", new=AsyncMock(return_value=({"ok": False}, ["bad layout"]))):
             daily.ensure_rendered()
         self.assertNotIn(self.rel, plan["design_approved"])
-        self.assertEqual(plan["render_failed"][self.rel], ["bad layout"])
+        self.assertEqual(plan["design_rejected"][self.rel]["problems"], ["bad layout"])
+        edition = {"slug": "001-example", "status": "scheduled", "format": "gif", "post_id": "p", "content_hash": "old",
+                   "scheduled_for": (daily.now() + daily.timedelta(days=1)).isoformat()}
+        self.assertTrue(daily.needs_refresh(edition, daily.now()))
         zernio = Mock()
-        self.assertTrue(daily.refresh(zernio, plan, {}, daily.now(), False))
+        with patch.object(daily, "save_state"):
+            self.assertEqual(daily.refresh(zernio, plan, {"editions": [edition]}, daily.now(), False), [])
         zernio.update_post.assert_not_called()
+        self.assertFalse(daily.needs_refresh(edition, daily.now()))
+        (self.issue / "caption.txt").write_text("fixed caption")
+        self.assertTrue(daily.needs_refresh(edition, daily.now()))
 
     def test_valid_review_approves_refresh_and_current_new_edition_is_not_repeated(self):
         plan = self.approved_plan()
@@ -159,6 +166,84 @@ class IsolatedReviewTests(unittest.TestCase):
     def test_malformed_rejections_never_become_approval(self):
         with self.assertRaisesRegex(RuntimeError, "valid verdict"):
             self.run_review(['{"ok": false}', '{"ok": false, "problems": []}'])
+
+    def test_template_findings_are_advice_not_blockers(self):
+        template = {"kind": "design", "scope": "template", "where": "footer", "text": "sources",
+                    "issue": "chrome is small", "fix": "raise it"}
+        edition = {**template, "scope": "edition", "issue": "chip wraps alone", "fix": "shorten it"}
+        report, problems = self.run_review([json.dumps({"ok": False, "problems": [template]})])
+        self.assertEqual(problems, [])
+        self.assertIn("chrome is small", report["advice"][0])
+        report, problems = self.run_review([json.dumps({"ok": False, "problems": [template, edition]})])
+        self.assertEqual(len(problems), 1)
+        self.assertIn("chip wraps alone", problems[0])
+
+
+class HookQuestionTests(unittest.TestCase):
+    def problems(self, lines, caption):
+        cand = {"id": 1, "url": "https://github.blog/changelog/x", "sections": [], "text": "article"}
+        reply = {"status": "ok", "candidate": 1, "caption": caption,
+                 "spec": {"hook": {"lines": lines, "tease": "Now the Copilot app ==does this=="}}}
+        return " | ".join(writer.validate(reply, [cand], set(), {"https://code.claude.com/docs/en/x": "doc"}))
+
+    def test_shout_and_caption_must_ask_and_end_with_a_question(self):
+        found = self.problems(["Copilot app", "got *serious*"],
+                              "Copilot app got serious.\n\nBody text.\n\nThe GIF walks you through it.\n\n#GitHubCopilot")
+        self.assertIn("hook.lines: the shout is a provocative question", found)
+        self.assertIn("caption: the first line asks", found)
+        self.assertIn("caption: end with a question", found)
+
+    def test_provocative_questions_pass_and_hashtags_are_not_the_closing_line(self):
+        found = self.problems(["Is Claude", "*really* all", "that?"],
+                              "Is Claude really all that? Not for this one.\n\nBody text.\n\n"
+                              "Copilot or Claude Code for your PRs? Tell me why in the comments.\n\n#GitHubCopilot #DevTools")
+        self.assertNotIn("question", found)
+
+
+class GlanceRuleTests(unittest.TestCase):
+    """The GIF is read at a glance: short labels on screen, the details (and the prompt to copy) in the caption."""
+
+    def edition(self):
+        spec = json.loads((writer.HERE / "prompts/example-spec.json").read_text())
+        spec["compare"] = {"question": "Wait, but how does Claude Code do it?", "with": "Claude Code", "with_icon": "i-term",
+                           "rows": [{"icon": "i-globe", "name": "Apps", "copilot": "Chrome+Edge", "claude": "Chrome", "edge": True},
+                                    {"icon": "i-desktop", "name": "Setup", "copilot": "Built in", "claude": "Built in", "edge": False}],
+                           "headline": "Same idea. *More browsers.*"}
+        prompt = spec["try"]["prompt"].replace("\n\n", " ")
+        caption = (f"Still on Claude Code? Hear me out.\n\n{'word ' * 120}\n\nWhat I'd try first: \"{prompt}\"\n\n"
+                   "Copilot or Claude Code for testing? Tell me why in the comments.\n\n#GitHubCopilot")
+        article = "Browser use: the Copilot app can now drive Chrome or Edge for you. It is in public preview and off by default."
+        claude = "Claude Code connects to Chrome with the /chrome command. It can read the page you have open."
+        facts = [{"source": "copilot", "claim": "a", "quote": "the Copilot app can now drive Chrome or Edge for you"},
+                 {"source": "copilot", "claim": "b", "quote": "It is in public preview and off by default"},
+                 {"source": "claude", "claim": "c", "quote": "Claude Code connects to Chrome with the /chrome command"},
+                 {"source": "claude", "claim": "d", "quote": "It can read the page you have open"}]
+        cand = {"id": 1, "url": "https://github.blog/changelog/x", "sections": [], "text": article}
+        reply = {"status": "ok", "candidate": 1, "source_url": cand["url"], "claude_url": "https://code.claude.com/docs/en/chrome",
+                 "slug": "the-refresh-test", "spec": spec, "caption": caption, "facts": facts}
+        return reply, [cand], set(), {"https://code.claude.com/docs/en/chrome.md": claude}
+
+    def test_example_spec_passes_the_glance_rule(self):
+        self.assertEqual(writer.validate(*self.edition()), [])
+
+    def test_dates_links_full_names_and_explanations_stay_off_screen(self):
+        reply, *rest = self.edition()
+        s = reply["spec"]
+        s["topic"] = "GitHub Copilot app · browser"
+        s["new"]["chips"][1] = "Nov 17, 2026"
+        s["new"]["summary"] = "The Copilot app can now click through a web app."
+        s["setup"]["steps"][0] = "Get it at github.com/features/copilot"
+        s["try"]["prompt"] = "x" * 121
+        s["compare"]["takeaway"] = "**Fewer steps.** Everything stays in one app."
+        found = " | ".join(writer.validate(reply, *rest))
+        for message in ('topic: on screen, say "Copilot app"', "new.chips[1]: no dates", "new.summary: remove it",
+                        "setup.steps[0]: no links", "try.prompt has 121 chars", "compare.takeaway: remove it"):
+            self.assertIn(message, found)
+
+    def test_caption_quotes_the_prompt_word_for_word(self):
+        reply, *rest = self.edition()
+        reply["caption"] = reply["caption"].replace("Refresh once.", "Reload it.")
+        self.assertIn("caption: quote try.prompt word for word", " | ".join(writer.validate(reply, *rest)))
 
 
 if __name__ == "__main__":

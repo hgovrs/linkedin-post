@@ -1,0 +1,85 @@
+{
+  "title": "The Second Opinion Test",
+  "topic": "Copilot app · model picker",
+  "hook": {
+    "lines": [
+      "Is Claude",
+      "still your",
+      "*only* pick?"
+    ],
+    "tease": "The Copilot app just got ==MAI Code 2=="
+  },
+  "new": {
+    "headline": "Two new picks from *Microsoft.*",
+    "chips": [
+      "In the picker",
+      "Annual plans"
+    ],
+    "flow": {
+      "from": {
+        "icon": "i-desktop",
+        "name": "Copilot app"
+      },
+      "via": "model picker",
+      "to": {
+        "icon": "i-spark",
+        "name": "MAI Code 2"
+      }
+    }
+  },
+  "setup": {
+    "headline": "Stage a *model duel.*",
+    "steps": [
+      "Open the model picker",
+      "Run the prompt on MAI Code 2 Flash",
+      "Run it again on MAI Code 2"
+    ]
+  },
+  "try": {
+    "headline": "Run this *twice.*",
+    "chips": [
+      "Model picker"
+    ],
+    "prompt": "Find the code that validates user input. List 3 inputs that break it, with line numbers.\n\nDon't change anything."
+  },
+  "compare": {
+    "question": "Wait, but how does Claude Code do it?",
+    "with": "Claude Code",
+    "with_icon": "i-term",
+    "rows": [
+      {
+        "icon": "i-globe",
+        "name": "Labs",
+        "copilot": "+Microsoft",
+        "claude": "Anthropic",
+        "edge": true
+      },
+      {
+        "icon": "i-desktop",
+        "name": "Picker",
+        "copilot": "Built in",
+        "claude": "Built in",
+        "edge": false
+      },
+      {
+        "icon": "i-card",
+        "name": "Budget model",
+        "copilot": "Yes",
+        "claude": "Yes",
+        "edge": false
+      }
+    ],
+    "headline": "Same picker. *Another lab.*"
+  },
+  "issue": 5,
+  "source": {
+    "name": "GitHub Changelog",
+    "date": "Nov 17, 2026",
+    "url": "https://github.blog/changelog/2026-11-17-mai-code-2-and-mai-code-2-flash-in-github-copilot"
+  },
+  "compare_source": {
+    "name": "Claude Code docs",
+    "url": "https://code.claude.com/docs/en/model-config",
+    "checked": "Nov 29, 2026"
+  }
+}

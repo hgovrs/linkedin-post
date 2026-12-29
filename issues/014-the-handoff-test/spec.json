@@ -1,0 +1,73 @@
+{
+  "title": "The Handoff Test",
+  "topic": "Copilot app · IntelliJ IDEA",
+  "hook": {
+    "lines": [
+      "Is Copilot",
+      "*better* in",
+      "IntelliJ?"
+    ],
+    "tease": "Copilot app ==hands off to IntelliJ=="
+  },
+  "new": {
+    "headline": "Pick up where you *left off.*",
+    "chips": [
+      "Latest plugin"
+    ],
+    "flow": {
+      "from": {
+        "icon": "i-desktop",
+        "name": "Copilot app"
+      },
+      "via": "your session",
+      "to": {
+        "icon": "i-doc",
+        "name": "IntelliJ IDEA"
+      }
+    }
+  },
+  "setup": {
+    "headline": "Prep the *handoff.*",
+    "steps": [
+      "Update the Copilot plugin in IntelliJ",
+      "Open a test repo in the Copilot app"
+    ]
+  },
+  "try": {
+    "headline": "Ask, then *switch.*",
+    "prompt": "List the 3 files a new dev should read first in this repo, and why.\n\nRead only. Don't change any files."
+  },
+  "compare": {
+    "question": "Wait, but how does Claude Code do it?",
+    "with": "Claude Code",
+    "with_icon": "i-term",
+    "rows": [
+      {
+        "icon": "i-puzzle",
+        "name": "IDE setup",
+        "copilot": "Plugin",
+        "claude": "CLI+plugin",
+        "edge": true
+      },
+      {
+        "icon": "i-chat",
+        "name": "Same session",
+        "copilot": "Yes",
+        "claude": "Yes",
+        "edge": false
+      }
+    ],
+    "headline": "Same idea. *One plugin.*"
+  },
+  "issue": 14,
+  "source": {
+    "name": "GitHub Changelog",
+    "date": "Nov 30, 2026",
+    "url": "https://blog.github.com/changelog/2026-11-30-automation-and-more-in-github-copilot-for-jetbrains#continue-your-github-copilot-app-sessions-in-intellij-idea"
+  },
+  "compare_source": {
+    "name": "Claude Code docs",
+    "url": "https://code.claude.com/docs/en/jetbrains",
+    "checked": "Dec 12, 2026"
+  }
+}

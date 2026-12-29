@@ -1,0 +1,23 @@
+Did Copilot out-debug Claude? I think it did, just not how you'd guess.
+
+Since December 15, Copilot automations can read, create and manage issue and pull request artifacts. When someone opens an issue labeled bug, Copilot can try to reproduce it and attach the steps and evidence to the issue. Build them in the GitHub Copilot app's Automations tab. Private and internal repos, all paid Copilot plans.
+
+Wait, but how does Claude Code do it? Its cloud scheduled tasks, a research preview on Pro, Max, Ultra, Team and Enterprise plans, can react to repository events such as pull requests or releases.
+
+Here's my edge: Copilot uses only the tools you've allowed. Claude Code's docs say all your connected connectors are included by default, writes too, until you remove them, though a run can stop to ask you first. For something that fires on every new bug, I'll take opt-in.
+
+What I'd try first, on a private test repo: trigger on new issues labeled bug, add the Write issue artifacts tool, and use:
+
+"Try to reproduce the bug in this issue. Attach your steps and evidence as an issue artifact.
+
+Don't change any code."
+
+The GIF walks through it.
+
+Copilot or Claude Code for your bug triage? Tell me why in the comments.
+
+#GitHubCopilot #ClaudeCode #DevTools
+
+Sources:
+GitHub Changelog: https://blog.github.com/changelog/2026-12-15-copilot-automations-easier-sharing-and-new-tools#work-with-issue-and-pull-request-artifacts
+Claude Code docs: https://code.claude.com/docs/en/routines

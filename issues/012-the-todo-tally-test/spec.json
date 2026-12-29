@@ -1,0 +1,85 @@
+{
+  "title": "The TODO Tally Test",
+  "topic": "Copilot app · tool calling",
+  "hook": {
+    "lines": [
+      "Copilot does",
+      "it *better*",
+      "than Claude?"
+    ],
+    "tease": "Copilot app now ==scripts tool calls=="
+  },
+  "new": {
+    "headline": "Tool calls in *one program.*",
+    "chips": [
+      "Public preview",
+      "Off by default"
+    ],
+    "flow": {
+      "from": {
+        "icon": "i-desktop",
+        "name": "Copilot app"
+      },
+      "via": "run_program",
+      "to": {
+        "icon": "i-puzzle",
+        "name": "Many tool calls"
+      }
+    }
+  },
+  "setup": {
+    "headline": "It's *opt-in.*",
+    "steps": [
+      "Open Settings › Experimental",
+      "Enable Programmatic tool calling",
+      "Start a new session in a test repo"
+    ]
+  },
+  "try": {
+    "headline": "Make it *count.*",
+    "chips": [
+      "run_program"
+    ],
+    "prompt": "Count TODOs per file in this repo. Show only the top 3. Did you use run_program?\n\nDon't change any files."
+  },
+  "compare": {
+    "question": "Wait, but how does Claude Code do it?",
+    "with": "Claude Code",
+    "with_icon": "i-term",
+    "rows": [
+      {
+        "icon": "i-desktop",
+        "name": "In the app",
+        "copilot": "Yes",
+        "claude": "CLI only",
+        "edge": true
+      },
+      {
+        "icon": "i-key",
+        "name": "Turn on",
+        "copilot": "Settings",
+        "claude": "Env var",
+        "edge": true
+      },
+      {
+        "icon": "i-doc",
+        "name": "Writes",
+        "copilot": "JavaScript",
+        "claude": "JavaScript",
+        "edge": false
+      }
+    ],
+    "headline": "Same trick. *In the app.*"
+  },
+  "issue": 12,
+  "source": {
+    "name": "GitHub Changelog",
+    "date": "Dec 10, 2026",
+    "url": "https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot"
+  },
+  "compare_source": {
+    "name": "Claude Code docs",
+    "url": "https://code.claude.com/docs/en/code-mode",
+    "checked": "Dec 10, 2026"
+  }
+}

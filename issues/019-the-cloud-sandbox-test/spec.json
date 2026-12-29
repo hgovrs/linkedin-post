@@ -1,0 +1,83 @@
+{
+  "title": "The Cloud Sandbox Test",
+  "topic": "Copilot app · computer use",
+  "hook": {
+    "lines": [
+      "Still giving",
+      "Claude your",
+      "*screen?*"
+    ],
+    "tease": "Copilot ==tests your app in the cloud=="
+  },
+  "new": {
+    "headline": "Computer use, *in the cloud.*",
+    "chips": [
+      "Cloud sessions"
+    ],
+    "flow": {
+      "from": {
+        "icon": "i-desktop",
+        "name": "Copilot app"
+      },
+      "via": "computer use",
+      "to": {
+        "icon": "i-box",
+        "name": "Cloud sandbox"
+      }
+    }
+  },
+  "setup": {
+    "headline": "Start *small.*",
+    "steps": [
+      "Pick a repo with a demo app",
+      "Start a cloud session in the Copilot app"
+    ]
+  },
+  "try": {
+    "headline": "Make it *show you.*",
+    "chips": [
+      "Computer use"
+    ],
+    "prompt": "Run this app in your cloud sandbox, open the home page and send me a screenshot.\n\nDon't change any code or data."
+  },
+  "compare": {
+    "question": "Wait, but how does Claude Code do it?",
+    "with": "Claude Code",
+    "with_icon": "i-term",
+    "rows": [
+      {
+        "icon": "i-globe",
+        "name": "Runs on",
+        "copilot": "Cloud",
+        "claude": "Your desktop",
+        "edge": true
+      },
+      {
+        "icon": "i-desktop",
+        "name": "Desktop apps",
+        "copilot": "Yes",
+        "claude": "Yes",
+        "edge": false
+      },
+      {
+        "icon": "i-doc",
+        "name": "Screenshots",
+        "copilot": "Yes",
+        "claude": "Yes",
+        "edge": false
+      }
+    ],
+    "headline": "Same job. *Off my laptop.*"
+  },
+  "issue": 19,
+  "source": {
+    "name": "GitHub Changelog",
+    "date": "Dec 15, 2026",
+    "url": "https://blog.github.com/changelog/2026-12-15-github-copilot-computer-use-available-on-linux-and-in-the-cloud-select-an-option"
+  },
+  "compare_source": {
+    "name": "Claude Code docs",
+    "url": "https://code.claude.com/docs/en/computer-use",
+    "checked": "Dec 19, 2026"
+  }
+}

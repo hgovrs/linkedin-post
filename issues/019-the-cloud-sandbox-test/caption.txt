@@ -1,0 +1,22 @@
+Still giving Claude your screen? Copilot just took this job to the cloud.
+
+Since December 15, GitHub Copilot supports computer use in cloud sessions, the GitHub Copilot app included. Ask it to run, test and debug your app in its cloud sandbox, with desktop apps and a preinstalled browser, and it can share screenshots and videos. GitHub's post names no plan or preview label, just cloud sessions.
+
+Wait, but how does Claude Code do it? Its docs describe computer use on your actual desktop: the CLI on macOS 14 or later, off by default, and the Desktop app on macOS and Windows. It's on Pro, Max and Ultra, and in public beta on Team and Enterprise once an Owner turns it on (v2.1.336+). And it's good: native apps, the iOS Simulator, screenshots of each step.
+
+Here's the thing: my app doesn't need setting up locally, and the clicking happens in Copilot's sandbox, not on my desktop.
+
+What I'd try first, on a demo repo:
+"Run this app in your cloud sandbox, open the home page and send me a screenshot.
+
+Don't change any code or data."
+
+The GIF walks through it.
+
+Copilot in the cloud or Claude Code on your desktop: which gets to click through your app? Tell me why in the comments.
+
+#GitHubCopilot #ClaudeCode #DevTools
+
+Sources:
+GitHub Changelog: https://blog.github.com/changelog/2026-12-15-github-copilot-computer-use-available-on-linux-and-in-the-cloud-select-an-option
+Claude Code docs: https://code.claude.com/docs/en/computer-use

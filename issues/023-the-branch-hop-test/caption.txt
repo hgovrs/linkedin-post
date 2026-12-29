@@ -1,0 +1,23 @@
+Is Claude Code still the safe bet? For unattended branch work, I'm not so sure.
+
+Since December 15, GitHub Copilot app automations can switch branches with the Change branch tool, say to update one long-running PR across runs. Without it, a run stays locked to one branch: the PR's for pull request triggers, or a new, randomly named one. Available in private and internal repositories, on all paid Copilot plans.
+
+Wait, but how does Claude Code do it? Its cloud scheduled tasks, a research preview on Pro, Max, Ultra, Team and Enterprise, start from your default branch and push to a claude/ branch, unless your prompt says otherwise. PR triggers start from the PR's head commit. To limit pushes, its docs point to GitHub branch protection rules or rulesets.
+
+Here's the thing: in the Copilot app, the lock is the default, and switching is a tool you grant, not a prompt line. Unattended, that's the leash I want.
+
+On a private test repo with two branches, I'd try:
+
+“Switch to another branch. Tell me its name and its last commit message.
+
+Don't change, commit or push anything.”
+
+The GIF walks through it.
+
+Default lock or prompt steering: the Copilot app or Claude Code? Tell me why in the comments.
+
+#GitHubCopilot #ClaudeCode
+
+Sources:
+GitHub Changelog: https://blog.github.com/changelog/2026-12-15-copilot-automations-easier-sharing-and-new-tools#switch-between-branches
+Claude Code docs: https://code.claude.com/docs/en/routines
