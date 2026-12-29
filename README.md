@@ -1,4 +1,55 @@
-# Agent Field Notes
+# LinkedIn do Hugo: campanha do Caramelingo
+
+Dois carrosséis por dia, às **9h** e às **19h** de Brasília, contando em capítulos a história real do
+[Caramelingo](https://links.caramelingo.com.br/links): do primeiro prompt, escrito no celular, até o próximo prompt,
+que é de quem lê. Cada capítulo mostra uma parte do app com telas reais, dá uma missão curta e pede uma
+resposta específica nos comentários.
+
+Tudo roda no GitHub Actions (**Campanha Caramelingo**), sem depender de computador ligado. A série anterior, Agent
+Field Notes, está pausada; o código e a documentação dela seguem abaixo.
+
+## Como funciona
+
+O conteúdo é escrito antes e mora em `caramelingo/temporada-N.json` (páginas e legenda de cada capítulo). A execução
+online confere, desenha, revisa e agenda:
+
+1. **plano** (só a chave do Zernio): lê no Zernio o que saiu, falhou, foi movido ou apagado, e lista o que falta
+   agendar e o que mudou no repositório depois de agendado.
+2. **desenho** (sem segredos): monta cada página em 1080×1350, audita o layout (texto fora da margem, pequeno demais
+   ou coberto) e gera o PDF que o LinkedIn mostra como carrossel deslizável.
+3. **revisão** (só o Copilot): uma sessão nova julga as páginas e a legenda com os critérios do Impeccable, o sistema
+   visual e a lista de fatos permitidos. A aprovação vale para aquele conteúdo; mudou o texto ou o modelo, revisa de novo.
+4. **agenda** (só a chave do Zernio): agenda os capítulos novos e troca o conteúdo dos posts que mudaram, até 45 minutos
+   antes da hora. Sem aprovação, nada sobe.
+5. **avisos**: se algo ficou para trás, a execução falha e o GitHub avisa por e-mail. Os outros capítulos seguem.
+
+A temporada inteira vai para o Zernio de uma vez, porque o cron do GitHub atrasa e pula horários. O cron só acompanha.
+
+- **Começar ou pausar:** `"inicio"` em `temporada-1.json` é o dia do capítulo 1 (`"2027-01-04"`); `null` pausa. Se a
+  data já passou quando a campanha é ligada, ela começa na próxima manhã.
+- **Mudar um post:** edite o capítulo no GitHub (dá pelo celular). O post agendado é atualizado sozinho.
+- **Mudar o horário ou tirar um post:** mova ou apague no Zernio.
+- **Ver antes de publicar:** todo pull request que mexe na campanha desenha e revisa a temporada inteira, sem a chave
+  do Zernio, e deixa os carrosséis no artefato `carrosseis`.
+- **Próxima temporada:** crie `temporada-2.json`. Dois dias antes do fim, a execução avisa se ela não existe.
+
+```bash
+python3 caramelingo/render.py s1-01        # desenha um capítulo em caramelingo/dist/
+python3 -m unittest test_campanha
+```
+
+| Caminho | O que é |
+| --- | --- |
+| `caramelingo/temporada-1.json` | A história: 14 capítulos, com páginas e legendas |
+| `caramelingo/campanha.py`, `caramelingo/render.py` | Orquestração e desenho |
+| `caramelingo/template/` | Modelo das páginas e auditoria de layout |
+| `caramelingo/assets/` | Telas reais do app, Caramelo oficial, selos das lojas e Mona Sans (OFL) |
+| `caramelingo/PRODUCT.md`, `caramelingo/DESIGN.md`, `caramelingo/revisor.md` | Fatos permitidos, sistema visual e instruções da revisão |
+| `caramelingo/estado.json` | O que está agendado, publicado e aprovado (a execução escreve) |
+
+---
+
+# Agent Field Notes (paused)
 
 ![Agent Field Notes No. 001, The Refresh Test: an animated explainer](https://github.com/user-attachments/assets/a003c213-636a-4d3d-b894-fd73b7f07372)
 

@@ -1,0 +1,164 @@
+name: Campanha Caramelingo
+
+# Todos os capítulos são agendados no Zernio de uma vez. O cron só acompanha: registra o que saiu, pede nova
+# tentativa do que falhou e leva para os posts agendados o que mudou no repositório.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "caramelingo/**"
+      - "!caramelingo/estado.json"
+      - "zernio.py"
+      - "writer.py"
+      - ".github/workflows/caramelingo.yml"
+  pull_request:
+    paths:
+      - "caramelingo/**"
+      - "!caramelingo/estado.json"
+      - "test_campanha.py"
+      - ".github/workflows/caramelingo.yml"
+  schedule:
+    - cron: "23 10-23 * * *" # de hora em hora, das 7h23 às 20h23 de Brasília
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: caramelingo-${{ github.event_name == 'pull_request' && github.ref || 'producao' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  # Pull request: desenha e revisa a temporada inteira, sem a chave do Zernio e sem publicar nada.
+  previa:
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+      copilot-requests: write
+    env:
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: python -m pip install --quiet -r requirements.txt
+      - run: python -m unittest test_campanha
+      - run: python caramelingo/campanha.py previa
+      - run: python caramelingo/campanha.py desenho
+      - name: Guarda os carrosséis
+        uses: actions/upload-artifact@v4
+        with:
+          name: carrosseis
+          path: caramelingo/dist/
+          retention-days: 30
+      - name: Revisa com o Copilot e os critérios do Impeccable
+        env:
+          COPILOT_GITHUB_TOKEN: ${{ github.token }}
+        run: python caramelingo/campanha.py revisao
+      - name: Guarda a revisão e as aprovações
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: revisao
+          include-hidden-files: true
+          path: |
+            .work/caramelingo-revisao.json
+            caramelingo/estado.json
+          retention-days: 30
+      - run: python caramelingo/campanha.py avisos
+
+  producao:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.repository == 'hgovrs/linkedin-post'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    environment: linkedin
+    permissions:
+      contents: read
+      copilot-requests: write
+    env:
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      # Só biblioteca padrão: sem nada para fazer, a execução termina em segundos
+      - name: Plano (só a chave do Zernio)
+        id: plano
+        env:
+          LINKEDIN_ZERNIO_API_KEY: ${{ secrets.LINKEDIN_ZERNIO_API_KEY }}
+        run: python caramelingo/campanha.py plano
+
+      - name: Desenho (sem segredos)
+        if: steps.plano.outputs.trabalho == 'sim'
+        run: |
+          python -m pip install --quiet -r requirements.txt
+          python caramelingo/campanha.py desenho
+
+      - name: Revisão com o Copilot e os critérios do Impeccable
+        if: steps.plano.outputs.trabalho == 'sim'
+        env:
+          COPILOT_GITHUB_TOKEN: ${{ github.token }}
+        run: python caramelingo/campanha.py revisao
+
+      - name: Agenda no LinkedIn (só a chave do Zernio)
+        if: steps.plano.outputs.trabalho == 'sim'
+        env:
+          LINKEDIN_ZERNIO_API_KEY: ${{ secrets.LINKEDIN_ZERNIO_API_KEY }}
+        run: python caramelingo/campanha.py agenda
+
+      - name: Guarda os carrosséis e a revisão
+        if: always() && steps.plano.outputs.trabalho == 'sim'
+        uses: actions/upload-artifact@v4
+        with:
+          name: carrosseis
+          include-hidden-files: true
+          path: |
+            caramelingo/dist/
+            .work/caramelingo-revisao.json
+          retention-days: 30
+
+      - name: Entrega o estado para o job que salva
+        if: always() && steps.plano.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: estado
+          path: caramelingo/estado.json
+          retention-days: 3
+
+      - name: Avisa se algo precisa de atenção
+        run: python caramelingo/campanha.py avisos
+
+  # Só este job escreve no repositório, e ele não vê segredo nem chama o Copilot.
+  salva:
+    needs: producao
+    if: always() && needs.producao.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - id: estado
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: estado
+          path: caramelingo
+      - name: Salva o estado
+        if: steps.estado.outcome == 'success'
+        run: |
+          git add caramelingo/estado.json
+          if git diff --cached --quiet; then echo "estado sem mudança"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --quiet -m "Atualiza o estado da campanha"
+          git pull --rebase --quiet
+          git push --quiet
