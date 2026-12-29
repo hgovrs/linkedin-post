@@ -20,7 +20,7 @@ class CampanhaTests(unittest.TestCase):
     def setUp(self):
         self.temporada = render.temporadas()[0]
         self.temporada["inicio"] = "2027-01-04"
-        self.estado = {"inicio": {}, "aprovados": {}, "capitulos": {}}
+        self.estado = {"inicio": {}, "aprovados": {}, "recusados": {}, "capitulos": {}}
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         for nome, arquivo in (("ESTADO", "estado.json"), ("FILA", "fila.json")):
@@ -90,7 +90,7 @@ class CampanhaTests(unittest.TestCase):
         cap["legenda"][0] += " Mudou."
         self.assertEqual(ids("2027-01-03T12:00"), ["s1-01"])
         self.assertEqual(ids("2027-01-04T08:30"), [])
-        self.estado["capitulos"]["s1-01"]["recusado"] = campanha.chave_revisao(cap)
+        self.estado["recusados"]["s1-01"] = campanha.chave_revisao(cap)
         self.assertEqual(ids("2027-01-03T12:00"), [])
 
     def agenda(self, zernio, aprovado):
@@ -118,6 +118,17 @@ class CampanhaTests(unittest.TestCase):
         self.assertEqual(list(campanha.le_estado()["aprovados"]), ["s1-02"])
         with self.assertRaisesRegex(SystemExit, "ilegível"):
             campanha.avisos()
+
+    def test_capitulo_recusado_espera_correcao_e_avisa_se_perder_o_horario(self):
+        cap, avisos = self.temporada["capitulos"][0], []
+        self.estado["recusados"]["s1-01"] = campanha.chave_revisao(cap)
+        self.assertNotIn("s1-01", [i["id"] for i in self.planeja("2027-01-03T12:00", avisos)])
+        self.assertEqual(avisos, [])
+        self.planeja("2027-01-04T10:00", avisos)
+        self.assertIn("s1-01 perdeu o horário", avisos[0])
+        self.estado["capitulos"].clear()
+        cap["legenda"][0] += " Corrigida."
+        self.assertIn("s1-01", [i["id"] for i in self.planeja("2027-01-03T12:00")])
 
     def test_agenda_um_documento_no_horario_de_brasilia(self):
         zernio = Mock()

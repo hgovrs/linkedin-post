@@ -53,6 +53,7 @@ def pdf(paginas, textos, cap):
     for jpg, texto in zip(paginas, textos):
         pg = doc.new_page(width=W * 0.75, height=H * 0.75)
         pg.insert_image(pg.rect, stream=jpg)
+        texto = texto.translate(str.maketrans("“”‘’", "\"\"''"))  # a fonte padrão do PDF não tem aspas curvas
         pg.insert_textbox(pymupdf.Rect(40, 40, W * 0.75 - 40, H * 0.75 - 40), texto, fontsize=14, render_mode=3)
     doc[-1].insert_link({"kind": pymupdf.LINK_URI, "from": doc[-1].rect, "uri": cap["link"]})
     doc.set_metadata({"title": cap["documento"], "author": "Caramelingo", "subject": cap["link"]})

@@ -45,7 +45,7 @@ def agora():
 
 def le_estado():
     estado = json.loads(ESTADO.read_text()) if ESTADO.exists() else {}
-    for chave in ("inicio", "aprovados", "capitulos"):
+    for chave in ("inicio", "aprovados", "recusados", "capitulos"):
         estado.setdefault(chave, {})
     return estado
 
@@ -177,14 +177,15 @@ def planeja(temporadas, estado, t, avisos):
         inicio = comeco(temporada, estado, t)
         for cap in temporada["capitulos"]:
             e, hora = estado["capitulos"].get(cap["id"]), quando(cap, inicio)
+            recusado = estado["recusados"].get(cap["id"]) == chave_revisao(cap)  # espera uma correção no repositório
             if e is None:
                 if hora - t < FOLGA_NOVO:
                     estado["capitulos"][cap["id"]] = {"situacao": "perdido", "quando": hora.isoformat()}
                     avisos.append(f"{cap['id']} perdeu o horário de {hora:%d/%m às %Hh} e ficou de fora")
-                else:
+                elif not recusado:
                     itens.append({"id": cap["id"], "acao": "agendar", "quando": hora.isoformat()})
             elif (e["situacao"] == "agendado" and datetime.fromisoformat(e["quando"]) - t > FOLGA_TROCA
-                  and impressao(cap) != e["conteudo"] and chave_revisao(cap) != e.get("recusado")):
+                  and impressao(cap) != e["conteudo"] and not recusado):
                 itens.append({"id": cap["id"], "acao": "atualizar", "quando": e["quando"]})
         fim = quando(temporada["capitulos"][-1], inicio)
         tem_proxima = any(x["n"] > temporada["n"] and x.get("inicio") for x in temporadas)
@@ -287,10 +288,10 @@ async def revisa_todos(caps):
 
 
 def revisao():
-    """Aprova por conteúdo: capítulo já aprovado com este texto, este modelo e estes critérios não é revisado de novo."""
-    estado, itens = le_estado(), {i["id"]: i for i in fila()["itens"]}
+    """Aprova ou recusa por conteúdo: com o mesmo texto, modelo e critérios, um capítulo não é revisado duas vezes."""
+    estado = le_estado()
     caps = [c for c in da_fila() if estado["aprovados"].get(c["id"]) != chave_revisao(c)]
-    print(f"{len(itens) - len(caps)} já aprovados, {len(caps)} para revisar", flush=True)
+    print(f"{len(da_fila()) - len(caps)} já aprovados, {len(caps)} para revisar", flush=True)
     relatorio, motivos = {}, {}
     for cap, r in zip(caps, asyncio.run(revisa_todos(caps))):
         if isinstance(r, Exception):
@@ -304,8 +305,7 @@ def revisao():
             print(f"{cap['id']} aprovado ({r['modelo']})")
             continue
         motivos[cap["id"]] = "revisão: " + " | ".join(r["problemas"])
-        if itens[cap["id"]]["acao"] == "atualizar":  # a versão aprovada continua agendada e esta não volta para a fila
-            estado["capitulos"][cap["id"]]["recusado"] = chave_revisao(cap)
+        estado["recusados"][cap["id"]] = chave_revisao(cap)  # se já havia uma versão aprovada, ela continua agendada
     salva_estado(estado)
     (FILA.parent / "caramelingo-revisao.json").write_text(json.dumps(relatorio, indent=2, ensure_ascii=False) + "\n")
     retira(motivos)

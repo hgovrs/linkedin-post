@@ -54,7 +54,7 @@ base e a cena do jogo sangrada como fotografia.
   marcação à mão. Sobre ele, todo texto é tinta (7.3:1) e não há destaque de cor.
 - **Tinta** (#141137): campo das capas da noite e condutor da história. Texto em papel (#f7f2ea), frase em névoa
   (#d9d3ee).
-- **Campo da marca**: gradiente violeta com grade de pontos, só para o Caramelo de corpo inteiro e o fechamento.
+- **Campo da marca**: gradiente violeta com grade de pontos, para o Caramelo nas páginas de dentro e para o fechamento.
 
 **A Regra do Dia e da Noite.** Capítulo da manhã tem capa caramelo e um sol; capítulo da noite tem capa tinta e uma
 lua. Nas páginas de dentro os dois campos se alternam.
@@ -67,16 +67,17 @@ Uma família, a Mona Sans variável (OFL), hospedada em `assets/fontes/`. Peso e
   medida de 936px; linhas curtas e quebradas à mão.
 - **Numeral** (900, até 260px): só quando o número é a notícia ("45 dias").
 - **Frase** (480, 46px): uma por página, com piso de 44px. **Rótulo** e balão: piso de 36px.
-- Palavra apagada (32% de opacidade): só para mostrar a letra do karaokê que ainda vai acender.
+- Palavra apagada (42% de opacidade): só para mostrar a letra do karaokê que ainda vai acender.
 
 ## Layout
 
 Página fixa de 1080×1350, margem de 72px, título a 112px do topo (132px na capa, abaixo de "Capítulo N de 14"). A
 linha de percurso fica sozinha no canto superior direito, com uma estação por página. Fotos e cenas têm canto reto,
-sangram até a borda e se separam por 12px. O corte de uma tela nunca passa no meio de uma linha de texto que importa.
+sangram até a borda e se separam por 12px. Quando a cena merece abrir a página, ela sobe para o topo, o título desce
+para baixo dela e a linha de percurso ganha uma cápsula de papel para continuar legível. O corte de uma tela nunca passa no meio de uma linha de texto que importa.
 
 O fechamento é sempre igual, de propósito: pergunta, missão, selos oficiais empilhados à esquerda, endereço de
-download e o Caramelo com um balão à direita.
+download com o aviso de que o link está na legenda, e o Caramelo com um balão à direita.
 
 ## Elevation & Depth
 
@@ -91,7 +92,8 @@ cena, texto e selo são chapados.
 - **Cena:** o mapa do jogo sangrado, em pixels nítidos, sem os controles da tela quando o recorte permite.
 - **Marcação à mão**, sempre em caramelo: círculo para um erro ou uma escolha; marca-texto para a prova; rabisco para
   esconder a resposta até a página seguinte; risco para o falso amigo; cursor para o campo que espera o leitor. No
-  máximo uma ideia marcada por página.
+  máximo uma ideia marcada por página, sem atravessar as letras.
+- **Lacuna:** um traço à mão no lugar da palavra que o leitor completa nos comentários.
 - **Duelo:** duas faixas, A em caramelo e B em tinta, cada uma com uma fala do app.
 - **Balão:** uma fala curta do Caramelo, com humor, só no fechamento.
 - **Selos das lojas:** arte oficial em português, mesma altura, sem alteração.
@@ -102,4 +104,4 @@ cena, texto e selo são chapados.
 - **Do** usar a mesma tela em outro capítulo só quando ela voltar com outro sentido.
 - **Don't** pôr rótulo ou sobretítulo acima do título, emoji, itálico, seta decorativa ou lição numerada.
 - **Don't** redesenhar o Caramelo, mudar os selos ou montar tela que o app não mostra.
-- **Don't** mostrar letra de música.
+- **Don't** mostrar letra de música: no player do karaokê, só a palavra acesa fica legível.

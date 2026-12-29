@@ -12,7 +12,7 @@ Procure só defeitos concretos e visíveis, que atrapalhem quem lê:
 - legenda sem link, sem missão clara ou sem uma pergunta que dê vontade de responder.
 
 Não são defeitos: a tela cortada pela borda de baixo, a repetição do fechamento, a resposta escondida por rabisco, a
-palavra apagada do karaokê, o texto pequeno de uma tela real quando o título já diz o que importa, e gosto pessoal.
+palavra apagada do karaokê, a letra desfocada no player, a lacuna para o leitor completar, o texto pequeno de uma tela real quando o título já diz o que importa, e gosto pessoal.
 O carrossel é estático: não avalie movimento, estados de botão, links ou responsividade.
 
 Responda com um único objeto JSON e nada mais:

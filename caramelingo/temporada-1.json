@@ -9,7 +9,7 @@
           "campo": "caramelo",
           "titulos": [{ "voz": "afirmacao", "t": "12 lições em|13 minutos." }],
           "arte": [
-            { "tipo": "rotulo", "t": "A resposta do Copilot, no celular", "x": 72, "y": 472 },
+            { "tipo": "rotulo", "t": "O Copilot montou o curso de inglês do meu app", "x": 72, "y": 472 },
             { "tipo": "aparelho", "tela": "sessao-agente", "x": 72, "y": 554, "w": 936, "rola": 42,
               "marcas": [{ "tipo": "grifo", "em": [124, 200, 850, 122] }] }
           ]
@@ -18,11 +18,12 @@
           "campo": "tinta",
           "titulos": [{ "voz": "afirmacao", "t": "O app começou|*com um pedido.*" }],
           "arte": [
-            { "tipo": "aparelho", "tela": "primeira-letra", "x": 190, "y": 400, "w": 700 }
+            { "tipo": "aparelho", "tela": "primeira-letra", "x": 200, "y": 400, "w": 680,
+              "marcas": [{ "tipo": "circulo", "em": [16, 846, 104, 100] }] }
           ]
         },
         {
-          "campo": "tinta",
+          "campo": "marca",
           "titulos": [{ "voz": "afirmacao", "t": "Hoje tem até|*professor.*" }],
           "arte": [
             { "tipo": "caramelo", "pose": "rosto", "h": 500, "dir": 64, "y": 392, "z": 0 },
@@ -97,8 +98,8 @@
       },
       "legenda": [
         "A primeira versão do Caramelingo era verde, se chamava Fluent e não tinha cachorro nenhum.",
-        "Funcionava. Só faltava alguém para rir do meu “Helo”.",
-        "Aí contratei um vira-lata caramelo, de óculos e com opinião sobre o seu inglês.",
+        "Funcionava. Só faltava alguém com opinião sobre o seu inglês.",
+        "Aí contratei um vira-lata caramelo, de óculos e sem papas na língua.",
         "A primeira lição ainda é a mesma, “Um olá abre portas”. Em volta dela, quase tudo mudou: agora tem trilha, jogo, karaokê e cards. Em inglês e em espanhol, de graça e sem anúncios.",
         "Quero saber se contratei certo:",
         "1. Baixe: https://links.caramelingo.com.br/links\n2. Faça uma lição com ele.\n3. Comente o que ainda falta no Caramelo. Paciência? Outra roupa? Um sobrenome?",
@@ -129,7 +130,7 @@
           "titulos": [{ "voz": "afirmacao", "t": "Errar não|tira vida." }],
           "frase": "Nas lições é assim desde a primeira versão.",
           "arte": [
-            { "tipo": "aparelho", "tela": "fluent-v1", "x": 72, "y": 580, "w": 936, "rola": 934,
+            { "tipo": "aparelho", "tela": "fluent-v1", "x": 72, "y": 588, "w": 936, "rola": 934,
               "marcas": [{ "tipo": "grifo", "em": [340, 1572, 334, 64] }] }
           ]
         },
@@ -216,7 +217,7 @@
           "campo": "caramelo",
           "titulos": [{ "voz": "afirmacao", "t": "Perderam|a mala do|Caramelo." }],
           "arte": [
-            { "tipo": "cena", "tela": "play-desembarque", "r": [0, 508, 1170], "x": 0, "y": 584, "w": 1080, "h": 766 }
+            { "tipo": "cena", "tela": "play-desembarque", "r": [0, 620, 1170], "x": 0, "y": 584, "w": 1080, "h": 766 }
           ]
         },
         {
@@ -468,7 +469,7 @@
           "titulos": [{ "voz": "afirmacao", "t": "Diga o quanto|você lembrou." }],
           "frase": "O app marca quando a palavra volta.",
           "arte": [
-            { "tipo": "objeto", "tela": "card-actually", "r": [60, 215, 1050, 1485], "raio": 50, "x": 230, "y": 488, "w": 620 },
+            { "tipo": "objeto", "tela": "card-actually", "r": [60, 215, 1050, 1300], "raio": 50, "x": 230, "y": 488, "w": 620 },
             { "tipo": "objeto", "tela": "card-actually", "r": [30, 2120, 1110, 312], "raio": 56, "x": 40, "y": 1030, "w": 1000 }
           ]
         }
@@ -480,7 +481,7 @@
       },
       "legenda": [
         "“Actually” não é “atualmente”. É “na verdade”.",
-        "Se você já escreveu “actually I work at...” querendo dizer onde trabalha hoje, respira. Acontece. O certo ali é “currently”.",
+        "Se você já escreveu “actually I work at...” querendo dizer onde trabalha hoje, respire. Acontece. O certo ali é “currently”.",
         "Falso amigo se resolve vendo de novo até grudar. Por isso dá para criar os seus próprios cards no Caramelingo: você escreve a palavra, a tradução e, se quiser, um exemplo. Depois diz o quanto lembrou e o app marca quando ela volta.",
         "1. Baixe grátis: https://links.caramelingo.com.br/links\n2. Na aba Revisar, abra Meus cards e crie um com a palavra que sempre te derruba.\n3. Comente o que faltou na hora de criar o card.",
         "E me conte: qual palavra em inglês sempre te derruba? A do Caramelo é “push”. Ele já bateu na porta.",
@@ -588,7 +589,7 @@
             { "tipo": "rotulo", "t": "O prompt", "x": 72, "y": 532 },
             { "tipo": "rotulo", "t": "O Fluent", "x": 392, "y": 532 },
             { "tipo": "rotulo", "t": "Hoje", "x": 788, "y": 532 },
-            { "tipo": "aparelho", "tela": "primeira-letra", "x": -56, "y": 602, "w": 400 },
+            { "tipo": "aparelho", "tela": "primeira-letra", "x": -20, "y": 602, "w": 400 },
             { "tipo": "aparelho", "tela": "fluent-v1", "x": 340, "y": 602, "w": 400 },
             { "tipo": "aparelho", "tela": "trilha", "x": 736, "y": 602, "w": 400 }
           ]
@@ -608,7 +609,7 @@
             { "tipo": "cena", "liso": true, "tela": "licao-pergunta", "r": [330, 408, 520], "x": 0, "y": 430, "w": 534, "h": 454 },
             { "tipo": "cena", "tela": "play-desembarque", "r": [450, 1130, 270], "x": 546, "y": 430, "w": 534, "h": 454 },
             { "tipo": "cena", "liso": true, "tela": "karaoke", "r": [860, 205, 230], "x": 0, "y": 896, "w": 534, "h": 454 },
-            { "tipo": "cena", "liso": true, "tela": "card-bolada", "r": [446, 730, 270], "x": 546, "y": 896, "w": 534, "h": 454 }
+            { "tipo": "cena", "liso": true, "tela": "card-actually", "r": [275, 687, 620], "x": 546, "y": 896, "w": 534, "h": 454 }
           ]
         }
       ],

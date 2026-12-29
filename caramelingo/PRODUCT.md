@@ -51,13 +51,13 @@ Qualquer afirmação fora desta lista precisa de uma fonte nova antes de ir ao a
 
 ## Capabilities and Constraints
 
-- Carrossel de 4 a 6 páginas em 1080×1350, publicado como documento PDF. A legenda tem o link de download, uma
+- Carrossel de 4 ou 5 páginas em 1080×1350, publicado como documento PDF. A legenda tem o link de download, uma
   missão curta, uma pergunta que só quem testou (ou tem opinião) responde e o gancho do próximo capítulo.
 - Link único de download: https://links.caramelingo.com.br/links
-- Só telas reais do app. Letras de música não aparecem. Fotos pessoais do autor só entram com o OK dele, porque
+- Só telas reais do app. Letra de música não aparece: no player, só a palavra acesa fica legível. Fotos pessoais do autor só entram com o OK dele, porque
   este repositório é público.
-- O texto do primeiro prompt não aparece, nem em imagem nem em citação, e ninguém brinca com erro de digitação do
-  autor. Decisão dele. O campo vazio e a primeira letra podem aparecer.
+- O texto do primeiro prompt não aparece, nem em imagem nem em citação, e nenhum post brinca com erro de
+  português ou de inglês do autor. Decisão dele. O campo vazio e a primeira letra podem aparecer.
 - Nada de métricas, depoimentos, receita ou promessa de fluência. Nada de comparar com concorrentes.
 - Nada de isca mecânica ("comente SIM", "marque um amigo").
 
@@ -70,7 +70,7 @@ Qualquer afirmação fora desta lista precisa de uma fonte nova antes de ir ao a
 ## Evidence on Hand
 
 - `assets/telas/`: capturas do app em produção (sem conta), quadros da gravação de tela do autor
-  (`primeira-letra`, `prompt-vazio`) e capturas dele (`sessao-agente`, `fluent-v1`).
+  (`primeira-letra`, `prompt-vazio`, `karaoke-player`) e capturas dele (`sessao-agente`, `fluent-v1`).
 
 ## Product Principles
 

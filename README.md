@@ -18,7 +18,8 @@ online confere, desenha, revisa e agenda:
 2. **desenho** (sem segredos): monta cada página em 1080×1350, audita o layout (texto fora da margem, pequeno demais
    ou coberto) e gera o PDF que o LinkedIn mostra como carrossel deslizável.
 3. **revisão** (só o Copilot): uma sessão nova julga as páginas e a legenda com os critérios do Impeccable, o sistema
-   visual e a lista de fatos permitidos. A aprovação vale para aquele conteúdo; mudou o texto ou o modelo, revisa de novo.
+   visual e a lista de fatos permitidos. A aprovação vale para aquele conteúdo; mudou o texto ou o modelo, revisa de novo. Capítulo
+   recusado espera uma correção no repositório.
 4. **agenda** (só a chave do Zernio): agenda os capítulos novos e troca o conteúdo dos posts que mudaram, até 45 minutos
    antes da hora. Sem aprovação, nada sobe.
 5. **avisos**: se algo ficou para trás, a execução falha e o GitHub avisa por e-mail. Os outros capítulos seguem.
