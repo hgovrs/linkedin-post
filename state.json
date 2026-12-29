@@ -472,6 +472,11 @@
       "date": "2026-12-29",
       "reason": "No candidate has a fresh Copilot app change readers can try today: the connectors and automations changes are already covered and only how-to, availability or get-started sections remain, GPT-Ada is a limited private preview, the secret scanning news shipped in VS Code and the post gives no Copilot app setup, usage reporting isn't an app change, and Office files are out of scope.",
       "checked_at": "2026-12-28T23:53-03:00"
+    },
+    {
+      "date": "2026-12-30",
+      "reason": "No uncovered candidate gives readers a newly shipped Copilot app change they can try today with a fresh, honest edge: GPT-Ada is a limited private preview, the secret-scanning post's Copilot app change only arrives on January 29, 2027 and has no app setup steps, Office files are out of scope, usage reporting isn't an app change, and the automations and connectors posts' changes are already covered.",
+      "checked_at": "2026-12-29T14:06-03:00"
     }
   ],
   "attempts": {
@@ -506,6 +511,7 @@
     "2026-12-26": 2,
     "2026-12-27": 2,
     "2026-12-28": 2,
-    "2026-12-29": 2
+    "2026-12-29": 2,
+    "2026-12-30": 1
   }
 }
