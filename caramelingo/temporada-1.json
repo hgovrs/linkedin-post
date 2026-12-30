@@ -1,0 +1,690 @@
+{
+  "titulo": "Do primeiro prompt ao próximo",
+  "link": "https://links.caramelingo.com.br/links",
+  "inicio": "2026-12-30",
+  "capitulos": [
+    {
+      "fatos": [
+        "A primeira versão, Fluent, não tinha mascote: a tela inicial e a primeira lição gravadas pelo autor não mostram nenhum, e o logo era uma folha. O Caramelo entrou no app em 25/10/2026."
+      ],
+      "paginas": [
+        {
+          "campo": "caramelo",
+          "titulos": [{ "voz": "afirmacao", "t": "12 lições em|13 minutos." }],
+          "arte": [
+            { "tipo": "rotulo", "t": "O Copilot montou o curso de inglês do meu app", "x": 72, "y": 472 },
+            { "tipo": "aparelho", "tela": "sessao-agente", "x": 72, "y": 554, "w": 936, "rola": 42,
+              "marcas": [{ "tipo": "grifo", "em": [124, 200, 850, 122] }] }
+          ]
+        },
+        {
+          "campo": "tinta",
+          "titulos": [{ "voz": "afirmacao", "t": "O app começou|*com um pedido.*" }],
+          "arte": [
+            { "tipo": "aparelho", "tela": "primeira-letra", "x": 200, "y": 400, "w": 680,
+              "marcas": [{ "tipo": "circulo", "em": [16, 846, 104, 100] }] }
+          ]
+        },
+        {
+          "campo": "marca",
+          "titulos": [{ "voz": "afirmacao", "t": "Hoje tem até|*professor.*" }],
+          "arte": [
+            { "tipo": "caramelo", "pose": "rosto", "h": 500, "dir": 64, "y": 392, "z": 0 },
+            { "tipo": "folha", "tela": "helo-correcao", "r": [0, 1690, 1170, 600], "raio": 62,
+              "marcas": [{ "tipo": "circulo", "em": [34, 1918, 132, 58] }] }
+          ]
+        },
+        {
+          "campo": "caramelo",
+          "titulos": [{ "voz": "afirmacao", "t": "Agora ache|um bug." }],
+          "frase": "Faça a primeira lição. São 5 exercícios.",
+          "arte": [
+            { "tipo": "aparelho", "tela": "trilha", "x": 72, "y": 516, "w": 936, "rola": 1220 }
+          ]
+        }
+      ],
+      "fecho": {
+        "titulo": "Achou?|*Comente aqui.*",
+        "frase": "Bug, texto estranho, botão no lugar errado:|o que eu preciso melhorar?",
+        "balao": "Pode procurar. Eu ajudo a farejar."
+      },
+      "legenda": [
+        "12 lições em 13 minutos.",
+        "Foi o que o GitHub Copilot me devolveu depois do primeiro pedido, que eu escrevi no celular: um curso de inglês com 12 lições e 60 exercícios.",
+        "Depois vieram duas semanas de aula em Malta, trem, aeroporto, avião. No meio disso, aquele pedido foi virando um app de verdade: o Caramelingo.",
+        "Hoje ele tem até professor. O Caramelo é um vira-lata de óculos: você escreve “Helo”, ele mostra “Hello” e explica. Na lição, errar não tira vida.",
+        "Agora eu preciso de quem não construiu o app:",
+        "1. Baixe grátis: https://links.caramelingo.com.br/links\n2. Faça a primeira lição, “Um olá abre portas”. São 5 exercícios.\n3. Comente aqui o que achou: bug, texto estranho, botão no lugar errado.",
+        "O que eu preciso melhorar? Pode procurar sem dó.",
+        "Hoje às 19h, capítulo 2: a primeira versão era verde e não tinha cachorro nenhum.",
+        "#ingles #githubcopilot #caramelingo"
+      ]
+    },
+    {
+      "paginas": [
+        {
+          "campo": "tinta",
+          "titulos": [{ "voz": "afirmacao", "t": "Meu app|era verde.", "max": 160 }],
+          "frase": "E se chamava Fluent.",
+          "arte": [
+            { "tipo": "aparelho", "tela": "fluent-v1", "x": 72, "y": 640, "w": 936, "rola": 0 }
+          ]
+        },
+        {
+          "campo": "marca",
+          "titulos": [{ "voz": "afirmacao", "t": "Aí contratei|*um vira-lata.*" }],
+          "arte": [
+            { "tipo": "caramelo", "h": 900, "x": 206, "y": 424 }
+          ]
+        },
+        {
+          "campo": "caramelo",
+          "titulos": [{ "voz": "afirmacao", "t": "A mesma lição,|antes e hoje." }],
+          "arte": [
+            { "tipo": "objeto", "tela": "fluent-v1", "r": [55, 588, 970, 740], "raio": 56, "x": 72, "y": 392, "w": 720 },
+            { "tipo": "objeto", "tela": "trilha", "r": [40, 1420, 1000, 560], "raio": 56, "x": 288, "y": 900, "w": 720 }
+          ]
+        },
+        {
+          "campo": "tinta",
+          "titulos": [{ "voz": "afirmacao", "t": "Inglês e|*espanhol.*" }],
+          "frase": "De graça e sem anúncios.",
+          "arte": [
+            { "tipo": "aparelho", "tela": "idiomas", "x": 72, "y": 624, "w": 936, "rola": 1010 }
+          ]
+        }
+      ],
+      "fecho": {
+        "titulo": "Contratei|*certo?*",
+        "frase": "Baixe, conheça o Caramelo e comente:|o que ainda falta nele?",
+        "balao": "Cuidado. Eu leio os comentários."
+      },
+      "legenda": [
+        "A primeira versão do Caramelingo era verde, se chamava Fluent e não tinha cachorro nenhum.",
+        "Funcionava. Só faltava alguém com opinião sobre o seu inglês.",
+        "Aí contratei um vira-lata caramelo, de óculos e sem papas na língua.",
+        "A primeira lição ainda é a mesma, “Um olá abre portas”. Em volta dela, quase tudo mudou: agora tem trilha, jogo, karaokê e cards. Em inglês e em espanhol, de graça e sem anúncios.",
+        "Quero saber se contratei certo:",
+        "1. Baixe: https://links.caramelingo.com.br/links\n2. Faça uma lição com ele.\n3. Comente o que ainda falta no Caramelo. Paciência? Outra roupa? Um sobrenome?",
+        "Se você preferia o verde, pode falar também. Eu aguento.",
+        "Amanhã às 9h vou pedir uma coisa estranha: que você erre de propósito.",
+        "#ingles #espanhol #caramelingo"
+      ]
+    },
+    {
+      "paginas": [
+        {
+          "campo": "caramelo",
+          "titulos": [{ "voz": "afirmacao", "t": "Erre esta|de propósito." }],
+          "arte": [
+            { "tipo": "aparelho", "tela": "licao-pergunta", "x": 150, "y": 440, "w": 780, "rola": 410 }
+          ]
+        },
+        {
+          "campo": "tinta",
+          "titulos": [{ "voz": "afirmacao", "t": "Good night|*às 9h?*" }],
+          "arte": [
+            { "tipo": "folha", "tela": "licao-correcao", "r": [0, 1690, 1170, 842], "raio": 62,
+              "marcas": [{ "tipo": "circulo", "em": [30, 1916, 262, 62] }] }
+          ]
+        },
+        {
+          "campo": "caramelo",
+          "titulos": [{ "voz": "afirmacao", "t": "Errar não|tira vida." }],
+          "frase": "Nas lições é assim desde a primeira versão.",
+          "arte": [
+            { "tipo": "aparelho", "tela": "fluent-v1", "x": 72, "y": 588, "w": 936, "rola": 934,
+              "marcas": [{ "tipo": "grifo", "em": [340, 1572, 334, 64] }] }
+          ]
+        },
+        {
+          "campo": "tinta",
+          "titulos": [{ "voz": "afirmacao", "t": "O erro volta|*na revisão.*" }],
+          "arte": [
+            { "tipo": "aparelho", "tela": "revisar", "x": 72, "y": 446, "w": 936, "rola": 40,
+              "marcas": [{ "tipo": "circulo", "em": [424, 272, 74, 74] }] }
+          ]
+        }
+      ],
+      "fecho": {
+        "titulo": "A correção|*ajudou?*",
+        "frase": "Erre três vezes de propósito e comente:|ensinou ou te deixou na mão?",
+        "balao": "Aqui pode errar. Eu deixo."
+      },
+      "legenda": [
+        "Hoje a missão é errar.",
+        "Na primeira lição, o Caramelingo pergunta como cumprimentar alguém de manhã. Responda “Good night”. Sério, responda.",
+        "O Caramelo não tira vida. Ele mostra a resposta certa, “Good morning”, e explica: good night é despedida, à noite.",
+        "E o erro não some. Ele volta na aba Revisar, para você acertar depois.",
+        "Isso já estava escrito na primeira versão do app: “Sem pressa, sem perder vidas. Cada tentativa ensina.”",
+        "Faça o teste:",
+        "1. Baixe grátis: https://links.caramelingo.com.br/links\n2. Erre três questões de propósito.\n3. Comente aqui: a correção ensinou ou te deixou na mão?",
+        "Se alguma explicação não explicou nada, me diga qual. É essa que eu quero reescrever.",
+        "Hoje às 19h: um chefe fofo, um chefe sem paciência, e você escolhe.",
+        "#ingles #aprendizado #caramelingo"
+      ]
+    },
+    {
+      "paginas": [
+        {
+          "campo": "tinta",
+          "titulos": [{ "voz": "afirmacao", "t": "Qual chefe|você prefere?" }],
+          "arte": [
+            { "tipo": "metade", "lado": "a", "y": 460, "h": 445, "quem": "Chefe A", "t": "“Nossa, cê tá indo|muito bem!”" },
+            { "tipo": "metade", "lado": "b", "y": 905, "h": 445, "quem": "Chefe B", "t": "“Acertou? Tá, não fez|mais que a obrigação.”" }
+          ]
+        },
+        {
+          "campo": "tinta",
+          "titulos": [{ "voz": "afirmacao", "t": "E quando|você *erra?*" }],
+          "arte": [
+            { "tipo": "metade", "lado": "a", "y": 460, "h": 445, "quem": "Chefe A", "t": "“Ih, foi quase! Relaxa,|que a próxima é tua.”" },
+            { "tipo": "metade", "lado": "b", "y": 905, "h": 445, "quem": "Chefe B", "t": "“Tu é sonso, garoto?|Não estuda, não?”" }
+          ]
+        },
+        {
+          "campo": "marca",
+          "titulos": [{ "voz": "afirmacao", "t": "Os dois são|*o mesmo cão.*" }],
+          "arte": [
+            { "tipo": "caramelo", "pose": "rosto", "h": 900, "x": 92, "y": 440 }
+          ]
+        },
+        {
+          "campo": "caramelo",
+          "titulos": [{ "voz": "afirmacao", "t": "Troque quando|quiser." }],
+          "arte": [
+            { "tipo": "aparelho", "tela": "vozes", "x": 72, "y": 446, "w": 936, "rola": 1270,
+              "marcas": [{ "tipo": "circulo", "em": [226, 1872, 492, 72] }] }
+          ]
+        }
+      ],
+      "fecho": {
+        "titulo": "Time A|*ou time B?*",
+        "frase": "Faça uma lição com cada um e comente:|que frase falta no repertório dele?",
+        "balao": "Eu não disse nada disso. Foi o B."
+      },
+      "legenda": [
+        "Todo mundo já teve os dois chefes.",
+        "O A elogia: “Nossa, cê tá indo muito bem!”\nO B também, do jeito dele: “Acertou? Tá, não fez mais que a obrigação.”",
+        "No Caramelingo, os dois são o mesmo cachorro. O Doguinho do bem acolhe. O Vira-lata malvadão dá bronca, zoa cada erro e solta palavrão. Você troca quando quiser, no ícone de voz da lição.",
+        "Missão de hoje:",
+        "1. Baixe grátis: https://links.caramelingo.com.br/links\n2. Faça uma lição com cada um.\n3. Conte qual dos dois você aguenta e escreva a frase que falta no repertório dele.",
+        "Eu queria dizer que sou o A. Quem trabalha comigo que responda.",
+        "Amanhã às 9h: perderam a mala do Caramelo no aeroporto.",
+        "#ingles #lideranca #caramelingo"
+      ]
+    },
+    {
+      "fatos": [
+        "O autor chama a viagem de férias e conta que programou em aeroporto."
+      ],
+      "paginas": [
+        {
+          "campo": "caramelo",
+          "titulos": [{ "voz": "afirmacao", "t": "Perderam|a mala do|Caramelo." }],
+          "arte": [
+            { "tipo": "cena", "tela": "play-desembarque", "r": [0, 620, 1170], "x": 0, "y": 584, "w": 1080, "h": 766 }
+          ]
+        },
+        {
+          "campo": "tinta",
+          "titulos": [{ "voz": "afirmacao", "t": "A pista: azul,|*com estrela.*" }],
+          "arte": [
+            { "tipo": "objeto", "pixel": true, "plano": true, "tela": "play-chegada", "r": [27, 500, 1116, 1100], "x": 72, "y": 440, "w": 936,
+              "marcas": [{ "tipo": "grifo", "em": [748, 842, 294, 66] }, { "tipo": "grifo", "em": [310, 922, 672, 66] }] }
+          ]
+        },
+        {
+          "campo": "caramelo",
+          "titulos": [{ "voz": "afirmacao", "t": "Qual é|a dele?" }],
+          "arte": [
+            { "tipo": "objeto", "pixel": true, "plano": true, "tela": "play-mala-coracao", "r": [145, 1310, 880, 375], "x": 72, "y": 440, "w": 936,
+              "marcas": [{ "tipo": "letra", "letra": "A", "em": [262, 1448] }] },
+            { "tipo": "objeto", "pixel": true, "plano": true, "tela": "play-mala-estrela", "r": [145, 1310, 880, 375], "x": 72, "y": 851, "w": 936,
+              "marcas": [{ "tipo": "letra", "letra": "B", "em": [262, 1448] }] }
+          ]
+        },
+        {
+          "campo": "tinta",
+          "titulos": [{ "voz": "afirmacao", "t": "Agora diga|*que é sua.*" }],
+          "arte": [
+            { "tipo": "objeto", "pixel": true, "plano": true, "tela": "play-mala-frase", "r": [30, 680, 1105, 1160], "x": 72, "y": 440, "w": 936 }
+          ]
+        }
+      ],
+      "fecho": {
+        "titulo": "Achou|*a mala?*",
+        "frase": "Jogue a primeira fase na aba Play e comente:|onde você travou?",
+        "balao": "Era a B. Eu falei: azul, com estrela!"
+      },
+      "legenda": [
+        "O Caramelo pousou no Brasil e a mala dele sumiu.",
+        "A única pista: é azul e tem uma estrela. Na esteira passam uma azul com coração, uma vermelha com estrela e a dele. Para sair do aeroporto, você pede ajuda, acha a mala e diz em inglês que ela é sua.",
+        "Essa é a primeira fase da aba Play do Caramelingo. É um jogo mesmo, em pixel art, com mapa para andar e bicho para conversar.",
+        "Nas férias eu programei em aeroporto. Agora tem um aeroporto dentro do app.",
+        "1. Baixe grátis: https://links.caramelingo.com.br/links\n2. Abra a aba Play e ache a mala.\n3. Comente onde você travou: controle, dica, tamanho do texto, o que for.",
+        "Quero saber em que ponto dá vontade de desistir. É ali que eu preciso mexer.",
+        "Hoje às 19h a viagem continua, e você escolhe: Rio ou São Paulo?",
+        "#ingles #gamedev #caramelingo"
+      ]
+    },
+    {
+      "fatos": [
+        "No mapa do Rio, o lugar se chama Morro do Ipê (há uma placa) e a primeira missão na tela é “Encontre Nara”. Ela é a personagem com “!”.",
+        "No mapa de São Paulo, o jogo começa na estação da Sé e a primeira missão na tela é “Fale com Zeca”. Ele é o personagem com “!”. O pombo está na mesma cena.",
+        "No jogo, as conversas e os objetos encontrados mostram e falam a palavra no idioma estudado."
+      ],
+      "paginas": [
+        {
+          "campo": "tinta",
+          "titulos": [{ "voz": "afirmacao", "t": "Rio ou|São Paulo?", "max": 160 }],
+          "arte": [
+            { "tipo": "cena", "tela": "play-rio", "r": [180, 420, 740], "x": 0, "y": 500, "w": 534, "h": 850 },
+            { "tipo": "cena", "tela": "play-sampa", "r": [170, 262, 740], "x": 546, "y": 500, "w": 534, "h": 850 }
+          ]
+        },
+        {
+          "campo": "caramelo",
+          "titulos": [{ "voz": "afirmacao", "t": "No Rio,|ache a Nara." }],
+          "arte": [
+            { "tipo": "cena", "tela": "play-rio", "r": [0, 1060, 1170], "x": 0, "y": 440, "w": 1080, "h": 910 }
+          ]
+        },
+        {
+          "campo": "tinta", "trilhoClaro": true, "y": 886,
+          "titulos": [{ "voz": "afirmacao", "t": "Em São Paulo,|*fale com o Zeca.*" }],
+          "frase": "E cuidado com o pombo da Sé.",
+          "arte": [
+            { "tipo": "cena", "tela": "play-sampa", "r": [0, 500, 1170], "x": 0, "y": 0, "w": 1080, "h": 826 }
+          ]
+        },
+        {
+          "campo": "caramelo",
+          "titulos": [{ "voz": "afirmacao", "t": "São 11 mapas|no atlas." }],
+          "arte": [
+            { "tipo": "cena", "tela": "play-atlas", "r": [0, 430, 1170], "x": 0, "y": 440, "w": 1080, "h": 910 }
+          ]
+        }
+      ],
+      "fecho": {
+        "titulo": "Que cidade|*falta aí?*",
+        "frase": "Jogue uma fase e comente:|qual lugar do Brasil merece um mapa?",
+        "balao": "Eu voto onde tiver churrasco."
+      },
+      "legenda": [
+        "Rio ou São Paulo? Essa pergunta já acabou com amizade.",
+        "No Caramelingo ninguém briga: você carimba a saída do aeroporto e as duas cidades abrem juntas.",
+        "No Rio, você procura a Nara pelo Morro do Ipê. Em São Paulo, começa na estação da Sé, conversa com o Zeca e encontra até o pombo. O inglês entra nas conversas e nas coisas que você acha pelo caminho.",
+        "São 11 mapas no atlas. E faltou a sua cidade, eu sei.",
+        "1. Baixe grátis: https://links.caramelingo.com.br/links\n2. Passe do aeroporto e escolha uma das duas.\n3. Comente qual lugar do Brasil merece um mapa, e o que não pode faltar nele.",
+        "Vale padaria, rodoviária, feira de domingo. Quanto mais específico, melhor.",
+        "Amanhã às 9h: o dia em que levei o app para a aula de inglês.",
+        "#ingles #pixelart #caramelingo"
+      ]
+    },
+    {
+      "paginas": [
+        {
+          "campo": "caramelo",
+          "titulos": [{ "voz": "afirmacao", "t": "Levei meu app|para a aula|de inglês." }],
+          "frase": "Em Malta. E mostrei o karaokê aos professores.",
+          "arte": [
+            { "tipo": "aparelho", "tela": "karaoke", "x": 72, "y": 700, "w": 936, "rola": 190 }
+          ]
+        },
+        {
+          "campo": "tinta",
+          "titulos": [{ "voz": "afirmacao", "t": "A letra acende|*junto com a voz.*" }],
+          "arte": [
+            { "tipo": "cena", "liso": true, "tela": "karaoke-player", "r": [0, 0, 886], "x": 0, "y": 392, "w": 1080, "h": 958,
+              "marcas": [{ "tipo": "circulo", "em": [250, 432, 150, 80] }] }
+          ]
+        },
+        {
+          "campo": "caramelo",
+          "titulos": [{ "voz": "afirmacao", "t": "Adele conta|como aula?" }],
+          "arte": [
+            { "tipo": "aparelho", "tela": "karaoke-lista", "x": 72, "y": 446, "w": 936, "rola": 660,
+              "marcas": [{ "tipo": "circulo", "em": [164, 1478, 176, 72] }] }
+          ]
+        }
+      ],
+      "fecho": {
+        "titulo": "Professor,|*me ajude.*",
+        "frase": "Cante uma no app e comente:|o que falta para virar lição de casa?",
+        "balao": "Eu desafino em dois idiomas."
+      },
+      "legenda": [
+        "Levei meu app para a aula de inglês. Em Malta.",
+        "Foram duas semanas estudando lá. O Caramelingo foi junto para as aulas, e eu mostrei o karaokê aos professores.",
+        "A ideia é simples: você escolhe a música e a letra acende junto com a voz do vídeo. Dá para ler, ouvir e cantar ao mesmo tempo. Tem lista pronta. Sim, tem Adele.",
+        "Agora quero a opinião de quem ensina:",
+        "1. Baixe grátis: https://links.caramelingo.com.br/links\n2. Abra a aba Karaokê e cante uma dos “Clássicos em inglês”.\n3. Comente: isso conta como aula? O que falta para virar lição de casa?",
+        "Quem não é professor também responde: que palavra você aprendeu com música?",
+        "Hoje às 19h: um nível de inglês que ninguém põe no currículo.",
+        "#ingles #educacao #caramelingo"
+      ]
+    },
+    {
+      "paginas": [
+        {
+          "campo": "tinta",
+          "titulos": [{ "voz": "afirmacao", "t": "Inglês:|embromation|*avançado.*" }],
+          "arte": [
+            { "tipo": "caramelo", "pose": "rosto", "h": 800, "x": 142, "y": 640 }
+          ]
+        },
+        {
+          "campo": "caramelo",
+          "titulos": [{ "voz": "afirmacao", "t": "Comece por|um clássico." }],
+          "arte": [
+            { "tipo": "aparelho", "tela": "karaoke-lista", "x": 72, "y": 514, "w": 936, "rola": 0 }
+          ]
+        },
+        {
+          "campo": "tinta",
+          "titulos": [{ "voz": "afirmacao", "t": "*Cada*|*palavra*|_na hora_|_certa._", "max": 236, "alt": 960 }],
+          "frase": "A letra acende com a voz. Acabou o “nanana”."
+        }
+      ],
+      "fecho": {
+        "titulo": "Qual você|*canta errado?*",
+        "frase": "Cante uma no app e comente:|que música falta na lista?",
+        "balao": "O refrão eu sei: au, au, au."
+      },
+      "legenda": [
+        "Inglês: embromation avançado.",
+        "Se o LinkedIn tivesse essa opção, muita gente marcava. O refrão a gente canta inteiro. O resto é “nanana” com confiança.",
+        "O karaokê do Caramelingo resolve isso do jeito constrangedor: a letra acende na hora em que a palavra é cantada, e você descobre o que vinha cantando errado há anos.",
+        "Já tem duas listas prontas, “Clássicos em inglês” e “Hits de 2026”.",
+        "1. Baixe grátis: https://links.caramelingo.com.br/links\n2. Cante uma inteira, sem “nanana”.\n3. Comente a música que você canta errado até hoje, e qual falta na lista.",
+        "Fica só entre nós. E a sua rede inteira.",
+        "Amanhã às 9h: como se diz “pagar o pato” em inglês?",
+        "#ingles #karaoke #caramelingo"
+      ]
+    },
+    {
+      "fatos": [
+        "O pack Expressões do Brasil fica na aba Revisar, em “Descobrir packs”. A página dele tem o botão “Adicionar os 30 cards”."
+      ],
+      "paginas": [
+        {
+          "campo": "caramelo",
+          "titulos": [{ "voz": "afirmacao", "t": "Como se diz|“pagar o pato”|em inglês?" }],
+          "arte": [
+            { "tipo": "objeto", "tela": "card-pato", "r": [60, 215, 1050, 1485], "raio": 50, "x": 115, "y": 628, "w": 850,
+              "marcas": [{ "tipo": "rabisco", "em": [222, 536, 720, 100] }] }
+          ]
+        },
+        {
+          "campo": "tinta",
+          "titulos": [{ "voz": "afirmacao", "t": "To take|*the fall.*" }],
+          "arte": [
+            { "tipo": "objeto", "tela": "card-pato", "r": [60, 215, 1050, 1485], "raio": 50, "x": 165, "y": 446, "w": 750 }
+          ]
+        },
+        {
+          "campo": "caramelo",
+          "titulos": [{ "voz": "afirmacao", "t": "E “descascar|o abacaxi”?" }],
+          "arte": [
+            { "tipo": "objeto", "tela": "card-abacaxi", "r": [60, 215, 1050, 1485], "raio": 50, "x": 165, "y": 446, "w": 750, "gira": -3 }
+          ]
+        },
+        {
+          "campo": "tinta",
+          "titulos": [{ "voz": "afirmacao", "t": "E “*fazer*|*corpo mole*”?" }],
+          "arte": [
+            { "tipo": "objeto", "tela": "card-corpo-mole", "r": [60, 215, 1050, 1485], "raio": 50, "x": 165, "y": 446, "w": 750, "gira": 3 }
+          ]
+        }
+      ],
+      "fecho": {
+        "titulo": "Qual expressão|*da firma falta?*",
+        "frase": "Teste o pack Expressões do Brasil e comente a que não pode ficar de fora.",
+        "balao": "Eu não paguei o pato. Eu comi."
+      },
+      "legenda": [
+        "Como se diz “pagar o pato” em inglês?",
+        "Não é “pay the duck”. É “to take the fall”.",
+        "Descascar o abacaxi? “To get stuck with the mess”.\nFazer corpo mole? “To slack off”.",
+        "As três estão no pack Expressões do Brasil, com 30 cards. Cada um traz a versão em inglês, um exemplo e o áudio. É o inglês da conversa de corredor, aquele que nunca caiu na prova.",
+        "1. Baixe grátis: https://links.caramelingo.com.br/links\n2. Na aba Revisar, abra Expressões do Brasil e adicione os cards.\n3. Comente a expressão da sua firma que não pode ficar de fora.",
+        "“Alinhar” não vale. Essa já está em todas.",
+        "Hoje às 19h: uma palavra em inglês que parece português e engana muita gente.",
+        "#ingles #carreira #caramelingo"
+      ]
+    },
+    {
+      "fatos": [
+        "“Meus cards” fica na aba Revisar, em “Seus baralhos”, com um botão de + para criar um card."
+      ],
+      "paginas": [
+        {
+          "campo": "tinta",
+          "titulos": [{ "voz": "afirmacao", "t": "“Actually”|não é|~“atualmente”~." }],
+          "arte": [
+            { "tipo": "aparelho", "tela": "card-actually-form", "x": 72, "y": 640, "w": 936, "rola": 0,
+              "marcas": [{ "tipo": "rabisco", "em": [96, 506, 310, 74] }] }
+          ]
+        },
+        {
+          "campo": "caramelo",
+          "titulos": [{ "voz": "afirmacao", "t": "Actually é|“na verdade”." }],
+          "arte": [
+            { "tipo": "objeto", "tela": "card-actually", "r": [60, 215, 1050, 1485], "raio": 50, "x": 165, "y": 446, "w": 750, "gira": -3 }
+          ]
+        },
+        {
+          "campo": "tinta",
+          "titulos": [{ "voz": "afirmacao", "t": "Salve a palavra|*que te derruba.*" }],
+          "arte": [
+            { "tipo": "aparelho", "tela": "card-actually-form", "x": 150, "y": 400, "w": 780, "rola": 0 }
+          ]
+        },
+        {
+          "campo": "caramelo",
+          "titulos": [{ "voz": "afirmacao", "t": "Diga o quanto|você lembrou." }],
+          "frase": "O app marca quando a palavra volta.",
+          "arte": [
+            { "tipo": "objeto", "tela": "card-actually", "r": [60, 215, 1050, 1300], "raio": 50, "x": 230, "y": 488, "w": 620 },
+            { "tipo": "objeto", "tela": "card-actually", "r": [30, 2120, 1110, 312], "raio": 56, "x": 40, "y": 1030, "w": 1000 }
+          ]
+        }
+      ],
+      "fecho": {
+        "titulo": "Qual palavra|*te derruba?*",
+        "frase": "Crie um card com ela e comente:|o que faltou na hora de criar?",
+        "balao": "A minha é “push”. Já bati na porta."
+      },
+      "legenda": [
+        "“Actually” não é “atualmente”. É “na verdade”.",
+        "Se você já escreveu “actually I work at...” querendo dizer onde trabalha hoje, respire. Acontece. O certo ali é “currently”.",
+        "Falso amigo se resolve vendo de novo até grudar. Por isso dá para criar os seus próprios cards no Caramelingo: você escreve a palavra, a tradução e, se quiser, um exemplo. Depois diz o quanto lembrou e o app marca quando ela volta.",
+        "1. Baixe grátis: https://links.caramelingo.com.br/links\n2. Na aba Revisar, abra Meus cards e crie um com a palavra que sempre te derruba.\n3. Comente o que faltou na hora de criar o card.",
+        "E me conte: qual palavra em inglês sempre te derruba? A do Caramelo é “push”. Ele já bateu na porta.",
+        "Amanhã às 9h: como estudar inglês sem ninguém perceber.",
+        "#ingles #falsosamigos #caramelingo"
+      ]
+    },
+    {
+      "paginas": [
+        {
+          "campo": "caramelo",
+          "titulos": [{ "voz": "afirmacao", "t": "Estude inglês|sem ninguém|ouvir." }],
+          "arte": [
+            { "tipo": "aparelho", "tela": "sem-audio", "x": 72, "y": 606, "w": 936, "rola": 680,
+              "marcas": [{ "tipo": "circulo", "em": [226, 1046, 300, 92] }] }
+          ]
+        },
+        {
+          "campo": "tinta",
+          "titulos": [{ "voz": "afirmacao", "t": "No|ônibus.|Na|fila.|*Na*|*reunião.*", "max": 184, "alt": 1080 }],
+          "frase": "Aquela que podia ser um e-mail."
+        },
+        {
+          "campo": "caramelo",
+          "titulos": [{ "voz": "afirmacao", "t": "Monte a frase|em silêncio." }],
+          "arte": [
+            { "tipo": "aparelho", "tela": "silencio-monta", "x": 120, "y": 424, "w": 840, "rola": 0,
+              "marcas": [{ "tipo": "circulo", "em": [1034, 20, 150, 132] }] }
+          ]
+        },
+        {
+          "campo": "tinta",
+          "titulos": [{ "voz": "afirmacao", "t": "Ele corrige|*por escrito.*" }],
+          "arte": [
+            { "tipo": "folha", "tela": "silencio-montou", "r": [0, 1803, 1170, 729], "raio": 62 },
+            { "tipo": "objeto", "tela": "silencio-montou", "r": [1044, 20, 126, 126], "raio": 34, "x": 772, "y": 500, "w": 236, "z": 4 }
+          ]
+        }
+      ],
+      "fecho": {
+        "titulo": "Onde você|*estuda escondido?*",
+        "frase": "Faça uma lição sem áudio e comente:|o que atrapalhou?",
+        "balao": "Eu fico quieto. Prometo."
+      },
+      "legenda": [
+        "Dá para estudar inglês em silêncio. Inclusive naquela reunião que podia ser um e-mail.",
+        "Nem todo lugar combina com um cachorro comentando o seu inglês em voz alta. Por isso o Caramelo tem o modo “Sem áudio”: só a correção escrita, sem cenas e sem pronúncia. Você monta a frase, ele corrige calado.",
+        "1. Baixe grátis: https://links.caramelingo.com.br/links\n2. Na lição, toque no ícone de voz e escolha “Sem áudio”.\n3. Faça uma lição no lugar mais improvável do seu dia.",
+        "Depois comente onde foi e o que atrapalhou: letra pequena, botão longe do polegar, lição comprida?",
+        "Se foi na reunião, não precisa dizer qual.",
+        "Hoje às 19h: programei este app no avião. Será que ele funciona lá?",
+        "#ingles #produtividade #caramelingo"
+      ]
+    },
+    {
+      "paginas": [
+        {
+          "campo": "tinta", "trilhoClaro": true, "y": 806,
+          "titulos": [{ "voz": "afirmacao", "t": "Programei|*no avião.*", "max": 160 }],
+          "frase": "E o app também funciona lá.",
+          "arte": [
+            { "tipo": "cena", "tela": "play-esteira", "r": [350, 168, 500], "x": 0, "y": 0, "w": 1080, "h": 732 }
+          ]
+        },
+        {
+          "campo": "caramelo",
+          "titulos": [{ "voz": "afirmacao", "t": "Sem internet,|ainda tem|lição." }],
+          "frase": "O próprio app avisa.",
+          "arte": [
+            { "tipo": "aparelho", "tela": "offline", "x": 20, "y": 752, "w": 1040, "rola": 0,
+              "marcas": [{ "tipo": "grifo", "em": [258, 302, 546, 58] }] }
+          ]
+        },
+        {
+          "campo": "tinta",
+          "titulos": [{ "voz": "afirmacao", "t": "O karaokê|*fica em terra.*" }],
+          "frase": "Ele precisa de internet. As lições, não.",
+          "arte": [
+            { "tipo": "aparelho", "tela": "karaoke", "x": 72, "y": 520, "w": 936, "rola": 190,
+              "marcas": [{ "tipo": "circulo", "em": [818, 208, 314, 176] }] }
+          ]
+        }
+      ],
+      "fecho": {
+        "titulo": "Ligue o|*modo avião.*",
+        "frase": "Faça uma lição sem internet e comente:|o que quebrou?",
+        "balao": "Janela ou corredor? Eu vou no colo."
+      },
+      "legenda": [
+        "Parte deste app foi programada num avião. Seria estranho se ele não funcionasse em um.",
+        "No app instalado, as lições do Caramelingo já ficam no aparelho. Sem sinal, você continua estudando. O karaokê fica em terra, porque precisa de internet para tocar o vídeo.",
+        "Agora eu quero que você tente quebrar:",
+        "1. Baixe grátis: https://links.caramelingo.com.br/links\n2. Abra o app uma vez, ligue o modo avião e faça uma lição inteira.\n3. Comente: o que quebrou? Áudio, imagem, botão, progresso?",
+        "Vale no metrô, no elevador e naquele canto da casa em que o wi-fi não chega. Se nada quebrar, comente também. Eu vou desconfiar, mas vou ficar feliz.",
+        "Amanhã às 9h: 45 dias, do primeiro prompt à loja.",
+        "#ingles #flutter #caramelingo"
+      ]
+    },
+    {
+      "paginas": [
+        {
+          "campo": "caramelo",
+          "titulos": [{ "voz": "numeral", "t": "45 dias", "max": 260 }, { "t": "do primeiro prompt à loja.", "max": 90 }],
+          "arte": [
+            { "tipo": "rotulo", "t": "O prompt", "x": 72, "y": 532 },
+            { "tipo": "rotulo", "t": "O Fluent", "x": 392, "y": 532 },
+            { "tipo": "rotulo", "t": "Hoje", "x": 788, "y": 532 },
+            { "tipo": "aparelho", "tela": "primeira-letra", "x": -20, "y": 602, "w": 400 },
+            { "tipo": "aparelho", "tela": "fluent-v1", "x": 340, "y": 602, "w": 400 },
+            { "tipo": "aparelho", "tela": "trilha", "x": 736, "y": 602, "w": 400 }
+          ]
+        },
+        {
+          "campo": "tinta",
+          "titulos": [{ "voz": "afirmacao", "t": "E não parou|*na loja.*" }],
+          "frase": "Em dezembro vieram packs, lembretes e listas no karaokê.",
+          "arte": [
+            { "tipo": "aparelho", "tela": "revisar", "x": 72, "y": 600, "w": 936, "rola": 920 }
+          ]
+        },
+        {
+          "campo": "caramelo",
+          "titulos": [{ "voz": "afirmacao", "t": "Lição, jogo,|karaokê, cards." }],
+          "arte": [
+            { "tipo": "cena", "liso": true, "tela": "licao-pergunta", "r": [330, 408, 520], "x": 0, "y": 430, "w": 534, "h": 454 },
+            { "tipo": "cena", "tela": "play-desembarque", "r": [450, 1130, 270], "x": 546, "y": 430, "w": 534, "h": 454 },
+            { "tipo": "cena", "liso": true, "tela": "karaoke", "r": [860, 205, 230], "x": 0, "y": 896, "w": 534, "h": 454 },
+            { "tipo": "cena", "liso": true, "tela": "card-actually", "r": [275, 687, 620], "x": 546, "y": 896, "w": 534, "h": 454 }
+          ]
+        }
+      ],
+      "fecho": {
+        "titulo": "Qual você usaria|*todo dia?*",
+        "frase": "Teste os quatro e comente:|qual fica e qual você tiraria do app?",
+        "balao": "Tire o que quiser. Menos eu."
+      },
+      "legenda": [
+        "45 dias.",
+        "Foi o tempo entre o primeiro prompt, escrito no celular, e o Caramelingo publicado na loja.",
+        "No meio teve um app verde chamado Fluent, trem, aeroporto, avião, aula em Malta e a volta para o Brasil. E não parou na loja: em dezembro chegaram os packs de cards, os lembretes e as listas prontas do karaokê.",
+        "Hoje dá para aprender em lição, em jogo, cantando ou com cards. Eu tenho o meu preferido, mas quero saber o seu:",
+        "1. Baixe grátis: https://links.caramelingo.com.br/links\n2. Teste os quatro. Cinco minutos em cada um já dizem muito.\n3. Comente: qual você usaria todo dia, e qual tiraria do app?",
+        "A segunda resposta é a que mais me ajuda.",
+        "Hoje às 19h é o último capítulo. E quem escreve é você.",
+        "#buildinpublic #githubcopilot #caramelingo"
+      ]
+    },
+    {
+      "paginas": [
+        {
+          "campo": "tinta",
+          "titulos": [{ "voz": "afirmacao", "t": "O próximo|prompt|*é seu.*", "max": 160 }],
+          "arte": [
+            { "tipo": "aparelho", "tela": "prompt-vazio", "x": 72, "y": 670, "w": 936, "rola": 0,
+              "marcas": [{ "tipo": "cursor", "em": [18, 146, 4, 34] }] }
+          ]
+        },
+        {
+          "campo": "caramelo",
+          "titulos": [{ "voz": "afirmacao", "t": "“Quero|que o|app|[]”", "max": 250, "alt": 1000 }],
+          "frase": "Complete nos comentários."
+        },
+        {
+          "campo": "marca",
+          "titulos": [{ "voz": "afirmacao", "t": "Pode dar bronca.|*Ele também dá.*" }],
+          "arte": [
+            { "tipo": "objeto", "tela": "vozes", "r": [60, 1828, 1050, 586], "raio": 46, "x": 72, "y": 396, "w": 936 },
+            { "tipo": "caramelo", "pose": "rosto", "h": 540, "x": 273, "y": 866 }
+          ]
+        }
+      ],
+      "fecho": {
+        "titulo": "O que eu|*conserto primeiro?*",
+        "frase": "Teste o app e deixe seu pedido nos comentários, como se fosse um prompt.",
+        "balao": "“Por favor” ajuda. Petisco também."
+      },
+      "legenda": [
+        "O próximo prompt é seu.",
+        "Essa história começou com um campo vazio: “Em que você gostaria que o Copilot trabalhasse?”. Eu pedi um app para praticar idiomas. Sete dias e 14 capítulos depois, o campo está vazio de novo.",
+        "Só que agora quem escreve é você.",
+        "1. Baixe grátis: https://links.caramelingo.com.br/links\n2. Use do seu jeito: uma lição, uma fase, uma música.\n3. Deixe aqui nos comentários o próximo pedido, como se fosse um prompt: “Quero que o app...”",
+        "Vale bug, ideia ou bronca. Quanto mais específico, melhor.",
+        "Vou ler um por um. O que eu conserto primeiro?",
+        "Obrigado por acompanhar até aqui.",
+        "#buildinpublic #githubcopilot #caramelingo"
+      ]
+    }
+  ]
+}

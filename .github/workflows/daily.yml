@@ -1,8 +1,8 @@
 name: Daily edition
 
+# Paused: the Caramelingo campaign (caramelingo.yml) posts on this profile now. To resume the series, add
+# back `schedule: [{ cron: "7,37 9-23 * * *" }]`, twice an hour from 06:07 to 20:37 in São Paulo (UTC−3).
 on:
-  schedule:
-    - cron: "7,37 9-23 * * *" # twice an hour from 06:07 to 20:37 in São Paulo (UTC−3)
   workflow_dispatch:
     inputs:
       mode:
