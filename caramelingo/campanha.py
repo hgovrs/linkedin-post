@@ -33,8 +33,8 @@ ESTADO = AQUI / "estado.json"
 FILA = RAIZ / ".work" / "caramelingo.json"
 FUSO = ZoneInfo("America/Sao_Paulo")
 HORA = {"manha": time(9, 0), "noite": time(19, 0)}
-FOLGA_NOVO, FOLGA_TROCA = timedelta(minutes=20), timedelta(minutes=45)
-MAX_RETENTATIVAS, REVISOES_JUNTAS, LIMITE_LEGENDA = 3, 4, 3000
+FOLGA_NOVO, FOLGA_ESTREIA, FOLGA_TROCA = timedelta(minutes=20), timedelta(minutes=30), timedelta(minutes=45)
+MAX_RETENTATIVAS, REVISOES_JUNTAS, LIMITE_LEGENDA = 3, 8, 3000
 CONTEXTO = ("caramelingo/PRODUCT.md", "caramelingo/DESIGN.md", ".github/skills/impeccable/reference/craft-floor.md",
             ".github/skills/impeccable/reference/critique-rubric.md")
 
@@ -130,14 +130,18 @@ def quando(cap, inicio):
 
 
 def comeco(temporada, estado, t):
-    """Dia do capítulo 1. Se a data do arquivo já passou e nada foi agendado, a história começa na próxima manhã."""
+    """Dia do capítulo 1. Ligada depois das 9h, a história estreia na hora, se couber antes das 19h; senão, no dia seguinte."""
     n = str(temporada["n"])
     if n not in estado["inicio"]:
         dia = date.fromisoformat(temporada["inicio"])
-        while datetime.combine(dia, HORA["manha"], FUSO) - t < FOLGA_NOVO:
+        while datetime.combine(dia, HORA["noite"], FUSO) - t < FOLGA_ESTREIA:
             dia += timedelta(days=1)
         estado["inicio"][n] = dia.isoformat()
     return estado["inicio"][n]
+
+
+def link_do_post(post):
+    return next((p["platformPostUrl"] for p in post.get("platforms", []) if p.get("platformPostUrl")), None)
 
 
 def sincroniza(estado, zernio, avisos):
@@ -154,7 +158,7 @@ def sincroniza(estado, zernio, avisos):
             e["quando"] = datetime.fromisoformat(post["scheduledFor"].replace("Z", "+00:00")).astimezone(FUSO).isoformat()
         situacao = post.get("status")
         if situacao == "published":
-            e.update(situacao="publicado", url=next((p["platformPostUrl"] for p in post.get("platforms", []) if p.get("platformPostUrl")), None))
+            e.update(situacao="publicado", url=link_do_post(post))
         elif situacao == "cancelled":
             e["situacao"] = "cancelado"
         elif situacao in ("failed", "partial"):
@@ -179,11 +183,12 @@ def planeja(temporadas, estado, t, avisos):
             e, hora = estado["capitulos"].get(cap["id"]), quando(cap, inicio)
             recusado = estado["recusados"].get(cap["id"]) == chave_revisao(cap)  # espera uma correção no repositório
             if e is None:
-                if hora - t < FOLGA_NOVO:
+                estreia = cap["cap"] == 1 and quando(temporada["capitulos"][1], inicio) - t >= FOLGA_ESTREIA
+                if hora - t < FOLGA_NOVO and not estreia:
                     estado["capitulos"][cap["id"]] = {"situacao": "perdido", "quando": hora.isoformat()}
                     avisos.append(f"{cap['id']} perdeu o horário de {hora:%d/%m às %Hh} e ficou de fora")
                 elif not recusado:
-                    itens.append({"id": cap["id"], "acao": "agendar", "quando": hora.isoformat()})
+                    itens.append({"id": cap["id"], "acao": "agendar", "quando": max(hora, t).isoformat()})
             elif (e["situacao"] == "agendado" and datetime.fromisoformat(e["quando"]) - t > FOLGA_TROCA
                   and impressao(cap) != e["conteudo"] and not recusado):
                 itens.append({"id": cap["id"], "acao": "atualizar", "quando": e["quando"]})
@@ -260,6 +265,9 @@ async def revisa(cap):
     anexo = [{"type": "blob", "data": base64.b64encode(imagem).decode(), "mimeType": "image/jpeg", "displayName": "paginas.jpg"}]
     pedido = json.dumps({"capitulo": f"{cap['cap']} de {cap['total']}", "sai": "9h" if cap["turno"] == "manha" else "19h",
                          "paginas": textos, "legenda": legenda(cap),
+                         "fatos_confirmados_deste_capitulo": {
+                             "uso": "conferidos no app pelo autor; valem como os de 'Fatos que podem ser afirmados'",
+                             "itens": cap.get("fatos", [])},
                          "imagem": f"paginas.jpg: {len(textos)} páginas, da esquerda para a direita, três por linha"}, ensure_ascii=False)
     sistema = "\n\n".join([(AQUI / "revisor.md").read_text()] + [f"### {n}\n\n{(RAIZ / n).read_text()}" for n in CONTEXTO])
     for _ in range(2):
@@ -326,7 +334,7 @@ def publica(zernio, cap, item, conta):
         r = zernio.api("PUT", f"/posts/{existe['_id']}", corpo)
     else:
         hora = datetime.fromisoformat(item["quando"])
-        corpo.update(scheduledFor=f"{hora:%Y-%m-%d %H:%M}", timezone=str(FUSO), externalId=externo)
+        corpo.update(scheduledFor=f"{hora:%Y-%m-%d %H:%M}", timezone=str(FUSO), externalId=externo)  # hora passada: sai já
         r = zernio.api("POST", "/posts", corpo, headers={"Idempotency-Key": f"{externo}-{item['quando']}"})
     return r.get("post", r), externo
 
@@ -346,10 +354,13 @@ def agenda():
         except (zernio.ZernioError, OSError) as erro:
             motivos[cap["id"]] = f"o Zernio não aceitou ({erro})"
             continue
-        estado["capitulos"][cap["id"]] = {"situacao": "agendado", "quando": item["quando"], "externo": externo,
+        saiu = post.get("status") == "published"
+        estado["capitulos"][cap["id"]] = {"situacao": "publicado" if saiu else "agendado", "quando": item["quando"], "externo": externo,
                                           "post_id": post.get("_id"), "conteudo": impressao(cap)}
+        if saiu:
+            estado["capitulos"][cap["id"]]["url"] = link_do_post(post)
         salva_estado(estado)
-        print(f"{cap['id']} {'atualizado' if item['acao'] == 'atualizar' else 'agendado'} para {item['quando'][:16]}")
+        print(f"{cap['id']} " + (f"publicado: {link_do_post(post)}" if saiu else f"agendado para {item['quando'][:16]}"), flush=True)
     retira(motivos)
 
 

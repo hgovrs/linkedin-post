@@ -26,9 +26,11 @@ online confere, desenha, revisa e agenda:
 
 A temporada inteira vai para o Zernio de uma vez, porque o cron do GitHub atrasa e pula horários. O cron só acompanha.
 
-- **Começar ou pausar:** `"inicio"` em `temporada-1.json` é o dia do capítulo 1 (`"2027-01-04"`); `null` pausa. Se a
-  data já passou quando a campanha é ligada, ela começa na próxima manhã.
+- **Começar ou pausar:** `"inicio"` em `temporada-1.json` é o dia do capítulo 1 (`"2027-01-04"`); `null` pausa. Se for
+  ligada depois das 9h, o capítulo 1 sai na hora e o 2 às 19h; perto das 19h, a história começa no dia seguinte.
 - **Mudar um post:** edite o capítulo no GitHub (dá pelo celular). O post agendado é atualizado sozinho.
+- **Afirmar algo novo:** o que vale para um capítulo só vai em `"fatos"`, dentro dele, com o que foi conferido; o que
+  vale para todos vai em `caramelingo/PRODUCT.md`. Sem isso, a revisão barra.
 - **Mudar o horário ou tirar um post:** mova ou apague no Zernio.
 - **Ver antes de publicar:** todo pull request que mexe na campanha desenha e revisa a temporada inteira, sem a chave
   do Zernio, e deixa os carrosséis no artefato `carrosseis`.

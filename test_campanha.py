@@ -53,17 +53,21 @@ class CampanhaTests(unittest.TestCase):
         self.assertEqual([i["quando"][:16] for i in itens[:3]], ["2027-01-04T09:00", "2027-01-04T19:00", "2027-01-05T09:00"])
         self.assertEqual((len(itens), itens[-1]["quando"][:16]), (14, "2027-01-10T19:00"))
 
-    def test_data_de_inicio_vencida_comeca_na_proxima_manha_sem_pular_capitulos(self):
-        itens = self.planeja("2027-01-06T08:50")
-        self.assertEqual((len(itens), itens[0]["quando"][:16]), (14, "2027-01-07T09:00"))
+    def test_ligada_depois_das_9h_estreia_na_hora_e_segue_as_19h_sem_pular_capitulos(self):
+        for ligada, primeiro, segundo in (("2027-01-04T17:45", "2027-01-04T17:45", "2027-01-04T19:00"),
+                                          ("2027-01-06T08:50", "2027-01-06T09:00", "2027-01-06T19:00"),
+                                          ("2027-01-06T18:45", "2027-01-07T09:00", "2027-01-07T19:00")):
+            self.estado["inicio"].clear()
+            itens = self.planeja(ligada)
+            self.assertEqual((len(itens), itens[0]["quando"][:16], itens[1]["quando"][:16]), (14, primeiro, segundo))
 
     def test_capitulo_que_perdeu_o_horario_avisa_uma_vez(self):
         self.planeja("2027-01-03T12:00")
         avisos = []
-        self.assertNotIn("s1-01", [i["id"] for i in self.planeja("2027-01-04T10:00", avisos)])
-        self.assertIn("s1-01 perdeu o horário", avisos[0])
+        self.assertNotIn("s1-02", [i["id"] for i in self.planeja("2027-01-04T19:30", avisos)])
+        self.assertIn("s1-02 perdeu o horário", avisos[1])
         depois = []
-        self.planeja("2027-01-04T10:30", depois)
+        self.planeja("2027-01-04T19:40", depois)
         self.assertEqual(depois, [])
 
     def test_temporada_pausada_nao_agenda_nada(self):
@@ -124,7 +128,7 @@ class CampanhaTests(unittest.TestCase):
         self.estado["recusados"]["s1-01"] = campanha.chave_revisao(cap)
         self.assertNotIn("s1-01", [i["id"] for i in self.planeja("2027-01-03T12:00", avisos)])
         self.assertEqual(avisos, [])
-        self.planeja("2027-01-04T10:00", avisos)
+        self.planeja("2027-01-04T19:30", avisos)
         self.assertIn("s1-01 perdeu o horário", avisos[0])
         self.estado["capitulos"].clear()
         cap["legenda"][0] += " Corrigida."
@@ -139,6 +143,14 @@ class CampanhaTests(unittest.TestCase):
         self.assertEqual((metodo, rota, corpo["scheduledFor"], corpo["timezone"]), ("POST", "/posts", "2027-01-04 09:00", "America/Sao_Paulo"))
         self.assertEqual((corpo["mediaItems"][0]["type"], corpo["externalId"]), ("document", "caramelingo-s1-01"))
         self.assertEqual(campanha.le_estado()["capitulos"]["s1-01"]["post_id"], "p1")
+
+    def test_post_que_sai_na_hora_fica_registrado_como_publicado(self):
+        zernio = Mock()
+        zernio.find_post.return_value, zernio.upload.return_value = [], "https://midia/x.pdf"
+        zernio.api.return_value = {"post": {"_id": "p1", "status": "published", "platforms": [{"platformPostUrl": "https://linkedin/x"}]}}
+        self.agenda(zernio, aprovado=True)
+        salvo = campanha.le_estado()["capitulos"]["s1-01"]
+        self.assertEqual((salvo["situacao"], salvo["url"]), ("publicado", "https://linkedin/x"))
 
     def test_post_que_ja_existe_e_atualizado_e_nunca_duplicado(self):
         zernio = Mock()

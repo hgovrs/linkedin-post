@@ -1,9 +1,12 @@
 {
   "titulo": "Do primeiro prompt ao próximo",
   "link": "https://links.caramelingo.com.br/links",
-  "inicio": null,
+  "inicio": "2026-12-30",
   "capitulos": [
     {
+      "fatos": [
+        "A primeira versão, Fluent, não tinha mascote: a tela inicial e a primeira lição gravadas pelo autor não mostram nenhum, e o logo era uma folha. O Caramelo entrou no app em 25/10/2026."
+      ],
       "paginas": [
         {
           "campo": "caramelo",
@@ -212,6 +215,9 @@
       ]
     },
     {
+      "fatos": [
+        "O autor chama a viagem de férias e conta que programou em aeroporto."
+      ],
       "paginas": [
         {
           "campo": "caramelo",
@@ -263,6 +269,11 @@
       ]
     },
     {
+      "fatos": [
+        "No mapa do Rio, o lugar se chama Morro do Ipê (há uma placa) e a primeira missão na tela é “Encontre Nara”. Ela é a personagem com “!”.",
+        "No mapa de São Paulo, o jogo começa na estação da Sé e a primeira missão na tela é “Fale com Zeca”. Ele é o personagem com “!”. O pombo está na mesma cena.",
+        "No jogo, as conversas e os objetos encontrados mostram e falam a palavra no idioma estudado."
+      ],
       "paginas": [
         {
           "campo": "tinta",
@@ -393,6 +404,9 @@
       ]
     },
     {
+      "fatos": [
+        "O pack Expressões do Brasil fica na aba Revisar, em “Descobrir packs”. A página dele tem o botão “Adicionar os 30 cards”."
+      ],
       "paginas": [
         {
           "campo": "caramelo",
@@ -441,6 +455,9 @@
       ]
     },
     {
+      "fatos": [
+        "“Meus cards” fica na aba Revisar, em “Seus baralhos”, com um botão de + para criar um card."
+      ],
       "paginas": [
         {
           "campo": "tinta",
@@ -528,7 +545,7 @@
       },
       "legenda": [
         "Dá para estudar inglês em silêncio. Inclusive naquela reunião que podia ser um e-mail.",
-        "Nem todo lugar deixa você falar “good morning” em voz alta para um celular. Por isso o Caramelo tem o modo “Sem áudio”: só a correção escrita, sem cenas e sem pronúncia. Você monta a frase, ele corrige calado.",
+        "Nem todo lugar combina com um cachorro comentando o seu inglês em voz alta. Por isso o Caramelo tem o modo “Sem áudio”: só a correção escrita, sem cenas e sem pronúncia. Você monta a frase, ele corrige calado.",
         "1. Baixe grátis: https://links.caramelingo.com.br/links\n2. Na lição, toque no ícone de voz e escolha “Sem áudio”.\n3. Faça uma lição no lugar mais improvável do seu dia.",
         "Depois comente onde foi e o que atrapalhou: letra pequena, botão longe do polegar, lição comprida?",
         "Se foi na reunião, não precisa dizer qual.",
@@ -572,7 +589,7 @@
       },
       "legenda": [
         "Parte deste app foi programada num avião. Seria estranho se ele não funcionasse em um.",
-        "No app instalado, as lições do Caramelingo já ficam no aparelho. Sem sinal, você continua estudando. Só o karaokê fica em terra, porque precisa de internet para tocar o vídeo.",
+        "No app instalado, as lições do Caramelingo já ficam no aparelho. Sem sinal, você continua estudando. O karaokê fica em terra, porque precisa de internet para tocar o vídeo.",
         "Agora eu quero que você tente quebrar:",
         "1. Baixe grátis: https://links.caramelingo.com.br/links\n2. Abra o app uma vez, ligue o modo avião e faça uma lição inteira.\n3. Comente: o que quebrou? Áudio, imagem, botão, progresso?",
         "Vale no metrô, no elevador e naquele canto da casa em que o wi-fi não chega. Se nada quebrar, comente também. Eu vou desconfiar, mas vou ficar feliz.",
