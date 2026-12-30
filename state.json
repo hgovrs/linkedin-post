@@ -482,6 +482,11 @@
       "date": "2026-12-30",
       "reason": "Claude Code's docs describe the same thing for connectors (a Connectors UI with a verified directory in its desktop app, plus claude.ai connectors that carry across its surfaces), so the Copilot app has no honest edge beyond a click, and the other candidates are private preview, future-dated, out of scope, admin metrics or already-covered automations.",
       "checked_at": "2026-12-30T00:26-03:00"
+    },
+    {
+      "date": "2026-12-31",
+      "reason": "No candidate qualifies today: GPT-Ada is a limited private preview most readers can't try, the secret-scanning post's only Copilot app news is a default that starts January 29, 2027 with setup steps elsewhere, Office files are out of scope, usage reporting isn't a Copilot app feature, and the uncovered Automations and connectors sections only restate availability for stories already covered.",
+      "checked_at": "2026-12-30T13:56-03:00"
     }
   ],
   "attempts": {
@@ -517,6 +522,7 @@
     "2026-12-27": 2,
     "2026-12-28": 2,
     "2026-12-29": 2,
-    "2026-12-30": 2
+    "2026-12-30": 2,
+    "2026-12-31": 1
   }
 }
