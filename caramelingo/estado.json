@@ -1,5 +1,7 @@
 {
-  "inicio": {},
+  "inicio": {
+    "1": "2026-12-30"
+  },
   "aprovados": {
     "s1-01": "d74ded7f9f2ff23a",
     "s1-02": "2eb1f3d58bcd8ca8",
@@ -17,5 +19,105 @@
     "s1-14": "71dc7cde587d3c8a"
   },
   "recusados": {},
-  "capitulos": {}
+  "capitulos": {
+    "s1-01": {
+      "situacao": "publicado",
+      "quando": "2026-12-30T17:47:07.513134-03:00",
+      "externo": "caramelingo-s1-01",
+      "post_id": "6b356e02c8d3cf654b06c08d",
+      "conteudo": "a1d9072ac607ad6e",
+      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7544142314022273024/"
+    },
+    "s1-02": {
+      "situacao": "agendado",
+      "quando": "2026-12-30T19:00:00-03:00",
+      "externo": "caramelingo-s1-02",
+      "post_id": "6b356e0dc8d3cf654b06c0dc",
+      "conteudo": "b472b5b7aef1a7ea"
+    },
+    "s1-03": {
+      "situacao": "agendado",
+      "quando": "2026-12-31T09:00:00-03:00",
+      "externo": "caramelingo-s1-03",
+      "post_id": "6b356e11c8d3cf654b06c0e8",
+      "conteudo": "8bbf16fba67b3d4c"
+    },
+    "s1-04": {
+      "situacao": "agendado",
+      "quando": "2026-12-31T19:00:00-03:00",
+      "externo": "caramelingo-s1-04",
+      "post_id": "6b356e166a478f1232b649fa",
+      "conteudo": "ab6b9295cfb1e61f"
+    },
+    "s1-05": {
+      "situacao": "agendado",
+      "quando": "2027-01-01T09:00:00-03:00",
+      "externo": "caramelingo-s1-05",
+      "post_id": "6b356e1996f3b26b790973a9",
+      "conteudo": "7cd503ea745b8096"
+    },
+    "s1-06": {
+      "situacao": "agendado",
+      "quando": "2027-01-01T19:00:00-03:00",
+      "externo": "caramelingo-s1-06",
+      "post_id": "6b356e1dc8d3cf654b06c10d",
+      "conteudo": "9a4a9a4efd4953cb"
+    },
+    "s1-07": {
+      "situacao": "agendado",
+      "quando": "2027-01-02T09:00:00-03:00",
+      "externo": "caramelingo-s1-07",
+      "post_id": "6b356e204699cc9a989cfd65",
+      "conteudo": "1fdd2f811ec481df"
+    },
+    "s1-08": {
+      "situacao": "agendado",
+      "quando": "2027-01-02T19:00:00-03:00",
+      "externo": "caramelingo-s1-08",
+      "post_id": "6b356e234699cc9a989cfd76",
+      "conteudo": "3d5b25a911084be3"
+    },
+    "s1-09": {
+      "situacao": "agendado",
+      "quando": "2027-01-03T09:00:00-03:00",
+      "externo": "caramelingo-s1-09",
+      "post_id": "6b356e27c8d3cf654b06c14d",
+      "conteudo": "f497523b6c626cf2"
+    },
+    "s1-10": {
+      "situacao": "agendado",
+      "quando": "2027-01-03T19:00:00-03:00",
+      "externo": "caramelingo-s1-10",
+      "post_id": "6b356e2b9cf51d319bceee50",
+      "conteudo": "07343508f9529df8"
+    },
+    "s1-11": {
+      "situacao": "agendado",
+      "quando": "2027-01-04T09:00:00-03:00",
+      "externo": "caramelingo-s1-11",
+      "post_id": "6b356e2e96f3b26b79097406",
+      "conteudo": "74304897f43f8172"
+    },
+    "s1-12": {
+      "situacao": "agendado",
+      "quando": "2027-01-04T19:00:00-03:00",
+      "externo": "caramelingo-s1-12",
+      "post_id": "6b356e316a478f1232b64a8c",
+      "conteudo": "4df14e2b79053bea"
+    },
+    "s1-13": {
+      "situacao": "agendado",
+      "quando": "2027-01-05T09:00:00-03:00",
+      "externo": "caramelingo-s1-13",
+      "post_id": "6b356e344699cc9a989cfdaf",
+      "conteudo": "c48e1d0753021cb1"
+    },
+    "s1-14": {
+      "situacao": "agendado",
+      "quando": "2027-01-05T19:00:00-03:00",
+      "externo": "caramelingo-s1-14",
+      "post_id": "6b356e37c8d3cf654b06c191",
+      "conteudo": "ea6d75344f4f2c5c"
+    }
+  }
 }
