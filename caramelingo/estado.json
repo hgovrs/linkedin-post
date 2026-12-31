@@ -43,11 +43,12 @@
       "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7544372763004706816/"
     },
     "s1-04": {
-      "situacao": "agendado",
+      "situacao": "publicado",
       "quando": "2026-12-31T19:00:00-03:00",
       "externo": "caramelingo-s1-04",
       "post_id": "6b356e166a478f1232b649fa",
-      "conteudo": "691d0da45e5a8f1f"
+      "conteudo": "691d0da45e5a8f1f",
+      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7544523171878625281/"
     },
     "s1-05": {
       "situacao": "agendado",
