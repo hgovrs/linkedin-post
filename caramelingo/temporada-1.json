@@ -73,7 +73,7 @@
             {"tipo": "celular", "tela": "sessao-agente", "x": 250, "y": 650, "w": 580, "gira": -4, "rola": 60},
             {"tipo": "salta", "tela": "sessao-agente", "r": [90, 207, 900, 122], "raio": 36, "x": 50, "y": 810, "w": 980, "gira": -2},
             {"tipo": "caramelo", "cara": "riso", "h": 360, "dir": 16, "base": -30},
-            {"tipo": "balao", "lado": "dir", "t": "Mais de 100 pull requests depois, estou nas lojas.", "x": 60, "y": 1086, "w": 640, "corpo": 46, "cauda": "50%"}
+            {"tipo": "balao", "lado": "dir", "t": "Hoje já são mais de 100 pull requests.", "x": 60, "y": 1086, "w": 640, "corpo": 46, "cauda": "50%"}
           ]
         },
         {
@@ -119,7 +119,7 @@
       ],
       "legenda": [
         "Fiz um app que ensina inglês e espanhol. Acabei de publicar e preciso da ajuda de vocês para testar.",
-        "O Caramelingo começou com um pedido que eu escrevi no celular. O GitHub Copilot voltou com 12 lições em 13 minutos. Mais de 100 pull requests depois, o app está na App Store, no Google Play e no navegador.",
+        "O Caramelingo começou com um pedido que eu escrevi no celular. O GitHub Copilot voltou com 12 lições em 13 minutos. Hoje o app está na App Store, no Google Play e no navegador, e já são mais de 100 pull requests.",
         "Quem corrige você é o Caramelo, um vira-lata de óculos. Errar não tira vida: ele mostra a resposta certa e explica.",
         "Só que eu construí o app, então passo reto pelos defeitos. Procuro gente que quer aprender inglês ou espanhol e já usa algum app para estudar.",
         "1. Baixe grátis: https://links.caramelingo.com.br/links\n2. Erre três questões da primeira lição, de propósito.\n3. Comente o que achou: bug, ideia ou dúvida.",
@@ -283,7 +283,7 @@
           "tipo": "procuro",
           "titulo": "Procuro|*jogadores.*",
           "max": 150,
-          "frase": "Acabei de publicar e preciso da ajuda|de vocês para jogar a primeira fase.",
+          "frase": "Acabei de publicar e preciso da ajuda|de vocês para testar a primeira fase.",
           "quem": ["Quer aprender inglês ou espanhol", "Já usa app ou joga no celular", "Fala quando a fase irrita"],
           "arte": [
             {"tipo": "caramelo", "cara": "riso", "h": 360, "dir": 16, "base": -30},
@@ -775,7 +775,7 @@
           "tipo": "procuro",
           "titulo": "Procuro quem|*já se enganou.*",
           "max": 150,
-          "frase": "Acabei de publicar e preciso da ajuda|de vocês para criar o primeiro card.",
+          "frase": "Acabei de publicar e preciso da ajuda|de vocês: criem o primeiro card.",
           "quem": ["Quer aprender inglês ou espanhol", "Já usa app para estudar", "Já trocou uma palavra pela outra"],
           "arte": [
             {"tipo": "caramelo", "cara": "espanto", "h": 360, "dir": 16, "base": -30},
@@ -805,7 +805,7 @@
       "feature": "Modo sem áudio",
       "mundo": "mudo",
       "fatos": [
-        "O autor programou parte do app em trem, aeroporto e avião, com o Copilot, no celular e no notebook. As linhas da página 3 são commits reais do repositório, feitos durante a viagem: +0100 é o fuso da Europa. Não se afirma que esses três foram feitos no trem."
+        "O autor programou parte do app em trem, aeroporto e avião, com o Copilot, no celular e no notebook. As linhas da página 3 são commits reais do repositório, feitos durante a viagem: +0100 é o fuso da Europa Central. Não se afirma que esses três foram feitos no trem."
       ],
       "paginas": [
         {
@@ -836,7 +836,7 @@
           "tipo": "bastidor",
           "titulo": "Fiz parte do app|*no trem.*",
           "max": 150,
-          "frase": "Outra parte, em aeroporto e avião.",
+          "frase": "Estes commits são da mesma viagem.",
           "arte": [
             {
               "tipo": "codigo",
@@ -855,7 +855,7 @@
               ]
             },
             {"tipo": "caramelo", "cara": "deboche", "h": 360, "dir": 16, "base": -30},
-            {"tipo": "balao", "lado": "dir", "t": "+0100 é o fuso da Europa. Isso são férias?", "x": 60, "y": 1070, "w": 600, "corpo": 46, "cauda": "50%"}
+            {"tipo": "balao", "lado": "dir", "t": "+0100 é a Europa Central.|Isso são férias?", "x": 60, "y": 1070, "w": 620, "corpo": 46, "cauda": "50%"}
           ]
         },
         {
@@ -892,7 +892,7 @@
         }
       ],
       "legenda": [
-        "Fiz parte do meu app no trem. Outra parte, em aeroporto e avião, com o GitHub Copilot no celular e no notebook. O fuso dos commits me entrega: +0100, Europa.",
+        "Fiz parte do meu app no trem. Outra parte, em aeroporto e avião, com o GitHub Copilot no celular e no notebook. O fuso dos commits me entrega: +0100, Europa Central.",
         "O Caramelingo ensina inglês e espanhol e tem um modo sem áudio: o Caramelo para de falar e corrige por escrito. Dá para estudar no ônibus, na sala de espera ou naquela reunião que podia ser um e-mail.",
         "Acabei de publicar e preciso da ajuda de vocês. Procuro quem quer aprender um dos dois idiomas, já usa app e estuda nos minutos que sobram.",
         "1. Baixe grátis: https://links.caramelingo.com.br/links\n2. Na lição, toque no ícone de voz e escolha “Sem áudio”.\n3. Comente onde testou: “I studied English ___ and nobody noticed.” Vale on the bus, in line ou in a meeting.",
@@ -1057,7 +1057,7 @@
           "tipo": "procuro",
           "titulo": "Procuro quem|*quebra tudo.*",
           "max": 150,
-          "frase": "Acabei de publicar e preciso da ajuda|de vocês para usar por dez minutos.",
+          "frase": "Acabei de publicar e preciso da ajuda|de vocês: usem o app por dez minutos.",
           "quem": ["Quer aprender inglês ou espanhol", "Já usa app para estudar", "Acha bug sem querer"],
           "arte": [
             {"tipo": "caramelo", "cara": "deboche", "h": 360, "dir": 16, "base": -30},
@@ -1139,7 +1139,7 @@
               ]
             },
             {"tipo": "caramelo", "cara": "riso", "h": 360, "dir": 16, "base": -30},
-            {"tipo": "balao", "lado": "dir", "t": "Até hoje, só o Hugo pedia. Agora é a sua vez.", "x": 60, "y": 1090, "w": 620, "corpo": 46, "cauda": "50%"}
+            {"tipo": "balao", "lado": "dir", "t": "Esses três o Hugo pediu.|O próximo pode ser seu.", "x": 60, "y": 1090, "w": 620, "corpo": 46, "cauda": "50%"}
           ]
         },
         {
@@ -1177,7 +1177,7 @@
       ],
       "legenda": [
         "Seu comentário pode virar código.",
-        "O caminho é curto: você comenta, eu levo o pedido ao GitHub Copilot, testo e publico. O app inteiro foi feito assim, pedido por pedido. Até hoje, quem pedia era eu.",
+        "O caminho é curto: você comenta, eu levo o pedido ao GitHub Copilot, testo e publico. Foi com pedidos assim, escritos por mim, que o app inteiro nasceu.",
         "Em sete dias, mostrei um mapa escrito em texto, um sapo feito de código, 19 músicas cortadas, a voz de uma gata e um bug que foi parar na loja. Tudo isso é o Caramelingo, que ensina inglês e espanhol e que eu acabei de publicar.",
         "A próxima versão precisa da ajuda de vocês. Procuro quem quer aprender um dos dois idiomas, já usa app e sempre pensa “faltou isso”.",
         "1. Baixe grátis: https://links.caramelingo.com.br/links\n2. Use a parte que mais combina com você.\n3. Peça nos comentários: “Could you add ___?” ou “¿Podrías agregar ___?”",
