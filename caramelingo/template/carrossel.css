@@ -1,182 +1,148 @@
-/* Caramelingo Social: o sistema do carrossel da Europa, em páginas montadas a partir da temporada. */
+/* Caramelingo em cena: cada capítulo é uma fase que se joga deslizando. Uma cor por feature. */
 @font-face {
-  font-family: "Mona Sans";
-  src: url("../assets/fontes/MonaSansVF.woff2") format("woff2");
-  font-weight: 200 900;
-  font-stretch: 75% 125%;
+  font-family: "Gabarito";
+  src: url("../assets/fontes/Gabarito.woff2") format("woff2");
+  font-weight: 400 900;
   font-display: block;
 }
 
 :root {
-  --tinta: #141137;
-  --meia-noite: #0e0c27;
-  --caramelo: #f58a16;
-  --papel: #f7f2ea;
-  --nevoa: #d9d3ee;
-  --aparelho: #0b0b11;
-  --m: 72px;
-  --sombra-tinta: 0 34px 64px rgba(4, 3, 18, 0.5), 0 10px 22px rgba(4, 3, 18, 0.38);
-  --sombra-caramelo: 0 40px 70px rgba(118, 46, 0, 0.42), 0 12px 24px rgba(118, 46, 0, 0.3);
+  --creme: #fff8ec;
+  --tinta: #1c1440;
+  --en: #8ab5fb;
+  --es: #fc9a8a;
+  --certo: #38d076;
+  --errado: #ff6f5e;
+  --m: 60px;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { background: var(--meia-noite); }
-body {
-  width: 1080px;
-  font-family: "Mona Sans", system-ui, sans-serif;
-  font-optical-sizing: auto;
-  -webkit-font-smoothing: antialiased;
-}
-::selection { background: var(--caramelo); color: var(--tinta); }
+body { width: 1080px; background: #141137; font-family: "Gabarito", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+::selection { background: #f3bc58; color: var(--tinta); }
 
-/* ---------- Página e campos ---------- */
+/* ---------- Mundos: a cor diz qual é a feature ---------- */
 .pagina {
-  --sombra: var(--sombra-tinta);
+  --a: #7c5cff; --b: #4327b8; --destaque: #ffd25e; --texto: #fff; --sombra: 32, 12, 96;
   position: relative;
   width: 1080px;
   height: 1350px;
   overflow: hidden;
-  background: var(--tinta);
-  color: var(--papel);
-}
-.pagina.caramelo { --sombra: var(--sombra-caramelo); --anel: rgba(255, 255, 255, 0.09); background: var(--caramelo); color: var(--tinta); }
-.pagina.marca {
+  color: var(--texto);
   background:
-    radial-gradient(1px 1px at 24px 24px, rgba(255, 255, 255, 0.16) 1px, transparent 1.6px) 0 0 / 48px 48px,
-    radial-gradient(120% 80% at 10% 0%, #3a2c86 0%, #231b5c 38%, #141137 70%, #0e0c27 100%);
+    radial-gradient(circle at 24px 24px, rgba(255, 255, 255, 0.17) 1.6px, transparent 2.2px) 0 0 / 48px 48px,
+    radial-gradient(125% 95% at 24% 6%, var(--a), var(--b) 92%);
 }
+.pagina.noite { --a: #42359c; --b: #141137; --destaque: #f3bc58; --sombra: 6, 4, 26; }
+.pagina.jogo { --a: #13988c; --b: #0a5262; --destaque: #ffe07a; --sombra: 2, 34, 44; }
+.pagina.karaoke { --a: #f0509b; --b: #8b2a9e; --destaque: #ffe27a; --sombra: 70, 6, 66; }
+.pagina.vozes, .pagina.erro { --a: #ef5a4c; --b: #b32650; --destaque: #ffe6a3; --sombra: 84, 8, 34; }
+.pagina.cards { --a: #ffcf4a; --b: #f8a51f; --destaque: #6a2fd0; --texto: #1c1440; --sombra: 132, 66, 0; }
+.pagina.falsos { --a: #e23f6b; --b: #c92a63; --destaque: #fff0b0; --sombra: 92, 6, 40; }
+.pagina.mudo { --a: #4a86ff; --b: #2a44b8; --destaque: #ffe07a; --sombra: 8, 18, 92; }
+.pagina.aviao { --a: #1f97e4; --b: #0c5aa8; --destaque: #fff0a8; --sombra: 2, 34, 82; }
+.pagina.revisao { --a: #159a6c; --b: #0a5f58; --destaque: #fff0a0; --sombra: 0, 46, 40; }
+.pagina.bugs { --a: #3b2a78; --b: #150e30; --destaque: #ff7be0; --sombra: 6, 2, 26; }
+
+/* ---------- Trilho do alto: uma barra por página, como na lição ---------- */
+.barras { position: absolute; top: 40px; left: var(--m); right: var(--m); display: flex; gap: 12px; z-index: 9; }
+.barras i { flex: 1; height: 14px; border-radius: 7px; background: rgba(255, 255, 255, 0.36); }
+.barras i.feita { background: #fff; }
+.cards .barras i { background: rgba(28, 20, 64, 0.22); }
+.cards .barras i.feita { background: var(--tinta); }
+.rotulos { position: absolute; top: 72px; left: var(--m); right: var(--m); display: flex; justify-content: space-between; align-items: center; z-index: 9; font-size: 36px; font-weight: 700; letter-spacing: -0.005em; }
+.rotulos span { display: inline-flex; align-items: center; gap: 12px; }
+.ic { width: 1.16em; height: 1.16em; fill: currentColor; flex: none; }
+.veu { position: absolute; left: 0; right: 0; top: 0; height: 190px; z-index: 2; background: linear-gradient(rgba(20, 17, 55, 0.86) 20%, rgba(20, 17, 55, 0.62) 62%, transparent); }
 
 /* ---------- Texto ---------- */
-.texto { position: absolute; left: var(--m); width: 936px; z-index: 4; }
-.titulo { white-space: nowrap; }
+.bloco { position: absolute; left: var(--m); width: 960px; z-index: 6; }
+.titulo { font-weight: 900; line-height: 0.94; letter-spacing: -0.028em; white-space: nowrap; margin-left: -4px; }
 .titulo .l { display: block; width: max-content; }
-.titulo em { font-style: normal; color: var(--caramelo); }
-.caramelo .titulo em { color: inherit; }
-.titulo.afirmacao { font-weight: 900; font-stretch: 114%; letter-spacing: -0.03em; line-height: 0.95; margin-left: -6px; }
-.titulo i { font-style: normal; opacity: 0.42; }
-.titulo s { position: relative; display: inline-block; text-decoration: none; }
-.titulo s svg { position: absolute; left: -1.5%; top: 56%; width: 103%; height: 0.24em; overflow: visible; }
-.titulo s path { fill: none; stroke: var(--caramelo); stroke-width: 13px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-.caramelo .titulo s path { stroke: var(--tinta); }
-.titulo .lacuna { position: relative; display: inline-block; width: 2.7em; height: 0.7em; }
-.titulo .lacuna svg { position: absolute; left: 0; bottom: -0.12em; width: 100%; height: 0.2em; overflow: visible; }
-.titulo .lacuna path { fill: none; stroke: currentColor; stroke-width: 22px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-.titulo.numeral { font-weight: 900; font-stretch: 114%; letter-spacing: -0.02em; line-height: 0.86; margin-left: -10px; }
-.titulo.manchete { font-weight: 800; font-stretch: 106%; letter-spacing: -0.026em; line-height: 1; }
-.titulo.preparo { font-weight: 540; font-stretch: 100%; letter-spacing: -0.024em; line-height: 1.02; }
-.titulo + .titulo { margin-top: 14px; }
-.titulo + .frase { margin-top: 30px; }
-.frase {
-  font-size: 46px;
-  font-weight: 480;
-  line-height: 1.22;
-  letter-spacing: -0.008em;
-  color: var(--nevoa);
-  text-wrap: pretty;
-}
-.frase strong { font-weight: 760; color: var(--papel); }
-.caramelo .frase { color: var(--tinta); font-weight: 540; }
-.caramelo .frase strong { color: var(--tinta); font-weight: 820; }
+.titulo em { font-style: normal; color: var(--destaque); }
+.frase { margin-top: 26px; font-size: 50px; font-weight: 600; line-height: 1.16; letter-spacing: -0.012em; text-wrap: pretty; }
+.frase strong { font-weight: 800; color: var(--destaque); }
+.dica { position: absolute; z-index: 6; display: inline-flex; align-items: center; gap: 14px; font-size: 38px; font-weight: 700; }
 
-.rotulo {
-  position: absolute;
-  z-index: 4;
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 36px;
-  font-weight: 720;
-  font-stretch: 106%;
-  letter-spacing: -0.012em;
-  line-height: 1.1;
-  color: var(--caramelo);
-}
-.caramelo .rotulo { color: var(--tinta); }
-.rotulo.capitulo { top: 46px; left: var(--m); font-weight: 640; line-height: 1.2; color: var(--papel); }
-.caramelo .rotulo.capitulo, .trilho-claro .rotulo.capitulo { color: var(--tinta); }
-.rotulo.nota { font-weight: 520; font-stretch: 100%; color: var(--nevoa); }
-.ic { width: 1.1em; height: 1.1em; fill: currentColor; flex: none; }
-.deslize .ic { width: 48px; height: 48px; }
+.tem-cena .dica { padding: 12px 24px 14px 28px; border-radius: 30px; background: rgba(20, 17, 55, 0.86); color: #fff; }
+.faixa { position: absolute; z-index: 0; display: block; }
 
-/* ---------- Aparelho: tela real, sempre cortado por uma borda da página ---------- */
-.aparelho {
-  --b: calc(var(--w) * 0.03);
-  --r: calc(var(--w) * 0.135);
-  position: absolute;
-  width: var(--w);
-  padding: var(--b);
-  border-radius: var(--r);
-  background: var(--aparelho);
-  box-shadow: inset 0 0 0 2px var(--anel, rgba(255, 255, 255, 0.22)), var(--sombra);
-}
-.visor { position: relative; overflow: hidden; border-radius: calc(var(--r) - var(--b)); background: #0d0d0d; }
-.visor img, .objeto img, .folha img, .cena img { position: absolute; display: block; max-width: none; }
+/* Painel do jogo: cantos em degrau, na mesma escala dos pixels da cena */
+.painel { --p: 9px; position: absolute; z-index: 6; padding: 34px 44px 40px; color: var(--tinta); background: var(--creme); --destaque: #0c7f77;
+  clip-path: polygon(0 calc(2 * var(--p)), var(--p) calc(2 * var(--p)), var(--p) var(--p), calc(2 * var(--p)) var(--p), calc(2 * var(--p)) 0, calc(100% - 2 * var(--p)) 0, calc(100% - 2 * var(--p)) var(--p), calc(100% - var(--p)) var(--p), calc(100% - var(--p)) calc(2 * var(--p)), 100% calc(2 * var(--p)), 100% calc(100% - 2 * var(--p)), calc(100% - var(--p)) calc(100% - 2 * var(--p)), calc(100% - var(--p)) calc(100% - var(--p)), calc(100% - 2 * var(--p)) calc(100% - var(--p)), calc(100% - 2 * var(--p)) 100%, calc(2 * var(--p)) 100%, calc(2 * var(--p)) calc(100% - var(--p)), var(--p) calc(100% - var(--p)), var(--p) calc(100% - 2 * var(--p)), 0 calc(100% - 2 * var(--p))); }
+.painel .frase { margin-top: 18px; font-size: 46px; }
 
-/* ---------- Objeto: um pedaço contínuo da tela real, ampliado ---------- */
-.objeto { position: absolute; overflow: hidden; box-shadow: var(--sombra); }
-.objeto.plano { box-shadow: none; }
-.folha { position: absolute; left: 0; width: 1080px; bottom: 0; overflow: hidden; box-shadow: 0 -18px 60px rgba(4, 3, 18, 0.45); }
-.cena { position: absolute; overflow: hidden; }
-.pixel img { image-rendering: pixelated; }
-.camada { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; z-index: 2; }
-.aparelho > .camada { inset: var(--b); } /* a marca é feita por cima do aparelho, não dentro da tela */
-.traco { fill: none; stroke: var(--caramelo); stroke-linecap: round; stroke-linejoin: round; }
-.grifo { fill: var(--caramelo); opacity: 0.34; }
-.letra circle { fill: var(--caramelo); stroke: var(--tinta); }
-.letra text { fill: var(--tinta); font-family: "Mona Sans"; font-weight: 900; font-stretch: 114%; text-anchor: middle; dominant-baseline: central; }
+/* ---------- Teclas: as respostas do app, em tamanho de cartaz ---------- */
+.teclas { position: absolute; left: var(--m); width: 960px; z-index: 6; display: flex; flex-direction: column; gap: 32px; }
+.tecla { display: flex; align-items: center; gap: 28px; min-height: 134px; padding: 18px 34px 18px 26px; border-radius: 36px; background: var(--creme); color: var(--tinta); font-size: 62px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.02; box-shadow: 0 14px 0 color-mix(in srgb, var(--b) 58%, #fff6e6), 0 34px 44px rgba(var(--sombra), 0.42); }
+.tecla .chip { flex: none; width: 88px; height: 88px; border-radius: 26px; display: grid; place-items: center; background: var(--b); color: #fff; font-size: 52px; font-weight: 900; }
+.cards .tecla .chip { background: #6a2fd0; }
+.tecla.certa { background: #dcfbe7; box-shadow: 0 14px 0 #1f9d5a, 0 34px 44px rgba(var(--sombra), 0.42); }
+.tecla.certa .chip { background: #1f9d5a; }
+.tecla.errada { background: #ffe3de; color: #6b2a34; box-shadow: 0 14px 0 #d8503f, 0 34px 44px rgba(var(--sombra), 0.42); }
+.tecla.errada .chip { background: #d8503f; }
 
-/* ---------- Caramelo, balão e selos ---------- */
-.cao { position: absolute; display: block; width: auto; z-index: 3; }
-.balao {
-  position: absolute;
-  z-index: 5;
-  background: var(--papel);
-  color: var(--tinta);
-  font-size: 40px;
-  font-weight: 760;
-  font-stretch: 104%;
-  line-height: 1.12;
-  letter-spacing: -0.012em;
-  padding: 24px 30px;
-  border-radius: 28px;
-  box-shadow: 0 18px 36px rgba(4, 3, 18, 0.45), 0 4px 10px rgba(4, 3, 18, 0.3);
-  text-wrap: balance;
-}
-.balao::after {
-  content: "";
-  position: absolute;
-  left: var(--cauda, 70%);
-  bottom: -21px;
-  border: solid transparent;
-  border-width: 22px 14px 0;
-  border-top-color: var(--papel);
-}
-.selos { position: absolute; z-index: 4; display: flex; align-items: center; gap: 26px; }
-.selos.coluna { flex-direction: column; align-items: flex-start; }
+.figuras { flex-direction: row; gap: 24px; }
+.figuras .tecla { flex: 1; position: relative; justify-content: center; min-height: 268px; padding: 20px; }
+.figuras .tecla img { width: 180px; image-rendering: pixelated; }
+.figuras .tecla .chip { position: absolute; left: 18px; top: 18px; width: 66px; height: 66px; border-radius: 20px; font-size: 40px; }
+
+/* ---------- Kit: frases para levar embora ---------- */
+.kit { position: absolute; left: var(--m); width: 960px; z-index: 6; display: flex; flex-direction: column; gap: 24px; }
+.par { background: var(--creme); color: var(--tinta); border-radius: 36px; padding: 24px 32px 28px; box-shadow: 0 10px 0 color-mix(in srgb, var(--b) 58%, #fff6e6), 0 26px 36px rgba(var(--sombra), 0.34); }
+.par .pt { font-size: 37px; font-weight: 700; color: #6a5f92; letter-spacing: -0.005em; margin-bottom: 10px; }
+.fala { display: flex; align-items: flex-start; gap: 20px; font-size: 56px; font-weight: 800; line-height: 1.08; letter-spacing: -0.022em; }
+.fala + .fala { margin-top: 12px; }
+.par.figura { display: grid; grid-template-columns: 128px 1fr; align-items: center; gap: 26px; padding: 16px 30px 18px; }
+.par.figura img { width: 108px; justify-self: center; image-rendering: pixelated; }
+.par.figura div { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.par.figura .fala { font-size: 50px; margin: 0; }
+.idioma { flex: none; min-width: 74px; padding: 0 12px; height: 50px; border-radius: 15px; display: grid; place-items: center; font-size: 36px; font-weight: 800; letter-spacing: 0; color: var(--tinta); margin-top: 0.08em; }
+.idioma.en { background: var(--en); }
+.idioma.es { background: var(--es); }
+.nota { position: absolute; left: var(--m); width: 960px; z-index: 6; font-size: 44px; font-weight: 600; line-height: 1.18; letter-spacing: -0.01em; text-wrap: pretty; }
+.nota strong { color: var(--destaque); font-weight: 800; }
+
+/* ---------- Celular e peças que saltam da tela ---------- */
+.celular { --q: calc(var(--w) * 0.03); --r: calc(var(--w) * 0.14); position: absolute; z-index: 3; width: var(--w); padding: var(--q); border-radius: var(--r); background: #0b0a16; box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.16), 0 50px 80px rgba(var(--sombra), 0.55), 0 16px 26px rgba(var(--sombra), 0.4); }
+.visor { position: relative; overflow: hidden; border-radius: calc(var(--r) - var(--q)); background: #0d0d0d; }
+.visor img, .salta img { position: absolute; display: block; max-width: none; }
+.salta { position: absolute; z-index: 5; overflow: hidden; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2), 0 34px 54px rgba(var(--sombra), 0.6), 0 10px 18px rgba(var(--sombra), 0.45); }
+.cena { position: absolute; z-index: 0; image-rendering: pixelated; display: block; }
+.moldura { position: absolute; z-index: 3; overflow: hidden; border-radius: 40px; box-shadow: 0 0 0 10px var(--creme), 0 40px 60px rgba(var(--sombra), 0.5); }
+.moldura .cena { z-index: 0; }
+
+/* ---------- Caramelo e balão ---------- */
+.halo { position: absolute; z-index: 1; border-radius: 50%; background: rgba(255, 255, 255, 0.13); box-shadow: 0 0 0 62px rgba(255, 255, 255, 0.07); }
+.cao { position: absolute; z-index: 4; display: block; width: auto; filter: drop-shadow(0 22px 26px rgba(var(--sombra), 0.38)); }
+.balao { position: absolute; z-index: 6; padding: 28px 38px 32px; border-radius: 44px; background: var(--creme); color: var(--tinta); font-size: 52px; font-weight: 700; line-height: 1.1; letter-spacing: -0.018em; box-shadow: 0 24px 36px rgba(var(--sombra), 0.36); text-wrap: balance; }
+.balao::after { content: ""; position: absolute; border: solid transparent; }
+.balao.baixo::after { left: var(--cauda, 24%); bottom: -34px; border-width: 36px 22px 0; border-top-color: var(--creme); }
+.balao.cima::after { left: var(--cauda, 24%); top: -34px; border-width: 0 22px 36px; border-bottom-color: var(--creme); }
+.balao.esq::after { top: var(--cauda, 42%); left: -34px; border-width: 22px 36px 22px 0; border-right-color: var(--creme); }
+.balao.dir::after { top: var(--cauda, 42%); right: -34px; border-width: 22px 0 22px 36px; border-left-color: var(--creme); }
+
+/* ---------- Marcas sobre a cena ---------- */
+.pino { position: absolute; z-index: 5; display: inline-flex; align-items: center; gap: 12px; }
+.pino .aro { border-radius: 50%; border: 9px solid var(--creme); box-shadow: 0 0 0 5px var(--tinta), 0 8px 16px rgba(10, 6, 34, 0.5); }
+.etiqueta { position: absolute; z-index: 6; padding: 10px 22px 13px; border-radius: 20px; background: var(--creme); color: var(--tinta); font-size: 46px; font-weight: 800; letter-spacing: -0.018em; line-height: 1; box-shadow: 0 7px 0 rgba(28, 20, 64, 0.85); white-space: nowrap; }
+.confete { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; }
+
+/* ---------- Missão: o comentário é o treino ---------- */
+.convites { position: absolute; left: var(--m); width: 960px; z-index: 5; display: flex; align-items: center; gap: 16px; font-size: 38px; font-weight: 800; letter-spacing: -0.012em; white-space: nowrap; }
+.convites b { margin-right: 6px; }
+.convites span { display: inline-flex; align-items: center; gap: 10px; padding: 16px 20px 18px; border-radius: 26px; background: var(--creme); color: var(--tinta); font-size: 38px; }
+.comentario { position: absolute; left: var(--m); width: 960px; z-index: 5; padding: 30px 38px 40px; border-radius: 44px; background: var(--creme); color: var(--tinta); box-shadow: 0 14px 0 color-mix(in srgb, var(--b) 58%, #fff6e6), 0 40px 54px rgba(var(--sombra), 0.42); }
+.quem { display: flex; align-items: center; gap: 18px; font-size: 38px; font-weight: 800; margin-bottom: 24px; }
+.quem .avatar { width: 66px; height: 66px; border-radius: 50%; display: grid; place-items: center; background: var(--b); color: #fff; font-size: 40px; }
+.cards .quem .avatar { background: #6a2fd0; }
+.quem small { font-size: 36px; font-weight: 600; color: #6a5f92; }
+.comentario .fala { font-size: 54px; font-weight: 700; line-height: 1.14; }
+.comentario .fala + .fala { margin-top: 24px; }
+.lacuna { display: inline-block; position: relative; width: 2.3em; height: 0.8em; margin: 0 0.06em; }
+.lacuna svg { position: absolute; left: 0; bottom: -0.1em; width: 100%; height: 0.24em; overflow: visible; }
+.lacuna path { fill: none; stroke: #ef5a4c; stroke-width: 9px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.selos { position: absolute; left: var(--m); z-index: 5; display: flex; align-items: center; gap: 22px; }
 .selo-apple { height: var(--h); width: auto; display: block; }
-/* o PNG do Google traz 29 px de respiro em cima e embaixo; a margem desconta para os dois selos terem a mesma altura */
+/* o PNG do Google traz 29 px de respiro em cima e embaixo; a margem desconta para os dois terem a mesma altura */
 .selo-google { height: calc(var(--h) * 1.302); width: auto; display: block; margin: calc(var(--h) * -0.151) 0; }
-.endereco { position: absolute; z-index: 4; left: var(--m); font-size: 40px; font-weight: 700; font-stretch: 104%; color: var(--papel); }
-
-/* ---------- Duelo: dois campos, duas falas ---------- */
-.metade { position: absolute; left: 0; width: 1080px; padding: 0 var(--m); display: flex; flex-direction: column; justify-content: center; gap: 22px; }
-.metade.a { background: var(--caramelo); color: var(--tinta); }
-.metade.b { background: var(--tinta); color: var(--papel); }
-.metade .quem { font-size: 38px; font-weight: 720; font-stretch: 106%; letter-spacing: -0.012em; }
-.metade.b .quem { color: var(--caramelo); }
-.metade .fala { font-weight: 860; font-stretch: 108%; letter-spacing: -0.026em; line-height: 1.02; white-space: nowrap; }
-
-/* ---------- Linha de percurso ---------- */
-.percurso { position: absolute; top: 54px; right: 59px; overflow: visible; z-index: 6; }
-.percurso line { stroke-width: 3; stroke-linecap: round; }
-.resto { stroke: rgba(247, 242, 234, 0.3); }
-.feito, .estacao-feita { stroke: var(--caramelo); fill: var(--caramelo); }
-.estacao-atual { fill: var(--caramelo); stroke: var(--papel); stroke-width: 3.5; }
-.estacao-futura { fill: var(--tinta); stroke: rgba(247, 242, 234, 0.55); stroke-width: 2; }
-.caramelo .resto, .trilho-claro .resto { stroke: rgba(20, 17, 55, 0.28); }
-.caramelo .feito, .caramelo .estacao-feita, .trilho-claro .feito, .trilho-claro .estacao-feita { stroke: var(--tinta); fill: var(--tinta); }
-.caramelo .estacao-atual { fill: var(--tinta); }
-.caramelo .estacao-futura { fill: var(--caramelo); stroke: rgba(20, 17, 55, 0.55); }
-.trilho-claro .percurso { background: var(--papel); border-radius: 13px; box-shadow: 0 0 0 9px var(--papel); }
-.trilho-claro .estacao-atual { stroke: var(--tinta); }
-.trilho-claro .estacao-futura { fill: var(--papel); stroke: rgba(20, 17, 55, 0.6); }
+.endereco { position: absolute; left: var(--m); z-index: 5; font-size: 38px; font-weight: 700; letter-spacing: -0.01em; }

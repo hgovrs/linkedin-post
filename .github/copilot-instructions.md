@@ -6,7 +6,7 @@ em `.impeccable/surfaces/caramelingo-template-index-html.md`. Os arquivos `PRODU
 raiz são da série Agent Field Notes e não valem para a campanha.
 
 - Só entra no ar o que está em "Fatos que podem ser afirmados". Telas reais, nunca montadas. Sem letra de música.
-- Uma ideia por página: um título, uma imagem e, no máximo, uma frase curta.
+- Todo post ensina algo em inglês ou espanhol, mostra uma feature e termina com uma frase para o leitor completar.
 - Fotos pessoais do autor só com o OK dele: o repositório é público.
 - Desenho, revisão e agendamento de produção são do workflow **Campanha Caramelingo**. Não envie nada ao Zernio daqui.
 - Mudou texto, modelo ou tela? Rode `python3 caramelingo/render.py <capítulo>`, olhe o resultado e

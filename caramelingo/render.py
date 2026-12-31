@@ -20,7 +20,7 @@ W, H = 1080, 1350
 
 def limpo(texto):
     """Texto visível de um título: sem quebras de linha nem marcação."""
-    return re.sub(r"[*~_]", "", texto).replace("|", " ").strip()
+    return re.sub(r"[*]", "", texto).replace("[]", "…").replace("|", " ").strip()
 
 
 def temporadas():
@@ -30,7 +30,7 @@ def temporadas():
         t = json.loads(arquivo.read_text())
         t["n"] = int(arquivo.stem.split("-")[1])
         for i, c in enumerate(t["capitulos"], 1):
-            capa = " ".join(limpo(x["t"]) for x in c["paginas"][0]["titulos"]).rstrip(".")
+            capa = limpo(c["documento"] if "documento" in c else c["paginas"][0]["titulo"]).rstrip(".")
             c.update(id=f"s{t['n']}-{i:02d}", cap=i, total=len(t["capitulos"]), dia=(i + 1) // 2, link=t["link"],
                      turno="manha" if i % 2 else "noite", endereco=t["link"].removeprefix("https://"),
                      documento=f"Capítulo {i}: {capa}")
@@ -39,7 +39,8 @@ def temporadas():
 
 
 def capitulos():
-    return {c["id"]: c for t in temporadas() for c in t["capitulos"]}
+    """Capítulos que ainda podem ser desenhados; os arquivados já saíram, no modelo antigo."""
+    return {c["id"]: c for t in temporadas() for c in t["capitulos"] if not c.get("arquivado")}
 
 
 def arquivo_pdf(cap):

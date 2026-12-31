@@ -6,13 +6,16 @@ anexados abaixo. Preserve a identidade da série e a voz do autor.
 Procure só defeitos concretos e visíveis, que atrapalhem quem lê:
 
 - título, frase ou tela ilegível no celular; texto coberto, cortado ou fora da margem; imagem que não carregou;
-- página que não se entende em cerca de três segundos ou que quebra a Regra do Relance;
-- afirmação que não está em "Fatos que podem ser afirmados" ou que contradiz a lista;
+- página que não se entende em cerca de dois segundos;
+- inglês ou espanhol errado, artificial ou com explicação incorreta: isto é um app de idiomas, então confira cada frase,
+  cada tradução e cada regra citada, nas páginas e na legenda;
+- resposta marcada como certa que não é a certa, ou desafio sem resposta;
+- afirmação sobre o app ou o autor que não está em "Fatos que podem ser afirmados" nem nos fatos confirmados do capítulo;
 - erro de português;
-- legenda sem link, sem missão clara ou sem uma pergunta que dê vontade de responder.
+- legenda sem link, sem missão clara ou sem um convite para comentar bug, ideia ou dúvida.
 
-Não são defeitos: a tela cortada pela borda de baixo, a repetição do fechamento, a resposta escondida por rabisco, a
-palavra apagada do karaokê, a letra desfocada no player, a lacuna para o leitor completar, o texto pequeno de uma tela real quando o título já diz o que importa, e gosto pessoal.
+Não são defeitos: telas inclinadas e cortadas pela borda, a repetição da última página, a letra desfocada no player do
+karaokê, a lacuna para o leitor completar, a frase errada de propósito em um desafio, os defeitos da cena do capítulo 13, o texto pequeno de uma tela real quando o título já diz o que importa, e gosto pessoal.
 O carrossel é estático: não avalie movimento, estados de botão, links ou responsividade.
 
 Responda com um único objeto JSON e nada mais:

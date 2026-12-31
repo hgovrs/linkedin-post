@@ -15,9 +15,10 @@ celular. São brasileiros que têm alguma história com o inglês: estudaram, tr
 
 ## Product Purpose
 
-Levar quem lê a baixar o Caramelingo, testar uma parte pequena e voltar para comentar o que precisa melhorar.
-São dois posts por dia, às 9h e às 19h de Brasília, que contam uma história em capítulos. Sucesso é download
-seguido de comentário útil, não curtida.
+Ensinar uma coisa útil em inglês ou espanhol em cada post e levar quem lê a baixar o Caramelingo, testar uma parte
+pequena e voltar para comentar um bug, uma ideia ou uma dúvida, de preferência no idioma que está aprendendo. São dois
+posts por dia, às 9h e às 19h de Brasília, em capítulos. Sucesso é a pessoa sair sabendo algo e se sentindo parte da
+construção do app.
 
 ## Positioning
 
@@ -41,20 +42,26 @@ Qualquer afirmação fora desta lista precisa de uma fonte nova antes de ir ao a
   mostra a resposta certa e explica. O que foi errado volta na aba Revisar.
 - **Vozes do Caramelo:** Doguinho do bem, Vira-lata malvadão (dá bronca e solta palavrão) e Sem áudio (só correção
   escrita). Troca-se no ícone de voz, a qualquer hora.
-- **Play:** jogo em pixel art com 11 mapas. O aeroporto vem primeiro e abre Rio e São Paulo ao mesmo tempo.
+- **Play:** jogo em pixel art com 11 mapas. O aeroporto vem primeiro e abre Rio e São Paulo ao mesmo tempo. Você
+  anda pelo mapa, conversa com os personagens e quebra peças; na última batida, vê e ouve o nome no idioma da trilha. A
+  mochila guarda as palavras e frases encontradas (README do app).
 - **Karaokê:** a letra acende junto com a voz do vídeo. Listas prontas "Clássicos em inglês" (7) e "Hits de 2026" (8).
   Precisa de internet. A busca livre exige conta.
 - **Cards:** pack Expressões do Brasil com 30 cards, cada um com versão em inglês, exemplo e áudio; pack Phrasal
   verbs com get com 24; cards próprios em Meus cards. O app marca a volta de cada card pelo quanto a pessoa lembrou.
 - **Sem internet:** no app instalado, as lições funcionam. Na versão do navegador, não prometer isso.
 - **Dezembro de 2026:** chegaram packs prontos, lembretes e listas prontas do karaokê.
+- **Idiomas:** explicações corretas e verificáveis de inglês e de espanhol podem ser afirmadas sem fonte listada. Quando o
+  app já tem a tradução, vale a do app.
 
 ## Capabilities and Constraints
 
-- Carrossel de 4 ou 5 páginas em 1080×1350, publicado como documento PDF. A legenda tem o link de download, uma
-  missão curta, uma pergunta que só quem testou (ou tem opinião) responde e o gancho do próximo capítulo.
+- Carrossel de 5 páginas em 1080×1350, publicado como documento PDF: desafio, resposta, frases para levar, o app em ação
+  e missão. A legenda tem o link de download, uma missão curta com frase para completar em outro idioma, uma pergunta e o
+  gancho do próximo capítulo.
 - Link único de download: https://links.caramelingo.com.br/links
-- Só telas reais do app. Letra de música não aparece: no player, só a palavra acesa fica legível. Fotos pessoais do autor só entram com o OK dele, porque
+- Telas reais do app. As cenas do jogo são montadas com os mapas e personagens originais e não são apresentadas como
+  captura de tela. Letra de música não aparece: no player, só a palavra acesa fica legível. Fotos pessoais do autor só entram com o OK dele, porque
   este repositório é público.
 - O texto do primeiro prompt não aparece, nem em imagem nem em citação, e nenhum post brinca com erro de
   português ou de inglês do autor. Decisão dele. O campo vazio e a primeira letra podem aparecer.
@@ -63,21 +70,23 @@ Qualquer afirmação fora desta lista precisa de uma fonte nova antes de ir ao a
 
 ## Brand Commitments
 
-- O sistema visual está em `caramelingo/DESIGN.md` e nasceu do carrossel da Europa, que o autor aprovou.
+- O sistema visual está em `caramelingo/DESIGN.md` e nasce das artes da App Store do app. A versão anterior, de cartazes
+  em índigo e caramelo, foi rejeitada pelo autor por não ser atrativa nem mostrar as melhores partes do app.
 - O Caramelo aparece só com a arte oficial. Os selos das lojas não são alterados.
 - Voz: primeira pessoa, português brasileiro falado, frase curta, humor de quem ri de si mesmo. Sem emoji.
 
 ## Evidence on Hand
 
-- `assets/telas/`: capturas do app em produção (sem conta), quadros da gravação de tela do autor
-  (`primeira-letra`, `prompt-vazio`, `karaoke-player`) e capturas dele (`sessao-agente`, `fluent-v1`).
+- `assets/telas/`: capturas do app em produção, sem conta, e o player do karaokê, da gravação de tela do autor.
+- `assets/cenas/`: cenas montadas com a arte original do jogo. `assets/marca/`: o Caramelo oficial e as expressões que ele
+  faz no app.
 
 ## Product Principles
 
-1. A capa arma uma frase que parece errada ou incompleta; a página seguinte prova com material real.
-2. Uma ideia por página: um título, uma imagem e, no máximo, uma frase curta.
-3. Todo capítulo dá uma missão de poucos minutos e pede uma resposta específica.
-4. Uma lacuna de material vira tipografia, nunca ficção.
+1. A capa é uma pergunta que dá para responder em dois segundos; a página seguinte dá a resposta.
+2. Quem não baixar nada ainda sai com uma frase útil em inglês e em espanhol.
+3. O comentário é o treino: a missão entrega uma frase para completar e convida a apontar bug, ideia ou dúvida.
+4. O app aparece no que tem de mais bonito: o jogo, o Caramelo, o karaokê e os cards.
 
 ## Accessibility & Inclusion
 
