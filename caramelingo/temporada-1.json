@@ -48,7 +48,7 @@
             {
               "tipo": "balao",
               "lado": "dir",
-              "t": "Você chega na festa de Réveillon. Como diz “boa noite”?",
+              "t": "Você chega na festa de Réveillon. Qual delas é mico?",
               "x": 60,
               "y": 560,
               "w": 500,
@@ -61,7 +61,7 @@
           "tipo": "resposta",
           "mundo": "erro",
           "titulo": "“Good night”|é *tchau.*",
-          "frase": "Você deu boa-noite e já foi embora.",
+          "frase": "Era essa a errada: é para ir embora.",
           "opcoes": [["Good night!", false], ["Good evening!", true]],
           "arte": [{"tipo": "halo", "x": 540, "y": 1230, "r": 280}, {"tipo": "caramelo", "cara": "espanto", "h": 500, "x": 304, "y": 946}]
         },
@@ -89,11 +89,11 @@
         {
           "tipo": "tela",
           "titulo": "Errar não|tira *vida.*",
-          "frase": "O que você erra volta depois, para revisar.",
+          "frase": "O Caramelo mostra a certa e explica.",
           "arte": [
-            {"tipo": "celular", "tela": "trilha", "x": -70, "y": 640, "w": 540, "gira": -9},
-            {"tipo": "celular", "tela": "revisar", "x": 430, "y": 590, "w": 600, "gira": 6, "rola": 60},
-            {"tipo": "salta", "tela": "revisar", "r": [392, 232, 720, 216], "raio": 54, "x": 320, "y": 1060, "w": 690, "gira": -3}
+            {"tipo": "celular", "tela": "licao-pergunta", "x": -50, "y": 650, "w": 520, "gira": -8, "rola": 330},
+            {"tipo": "celular", "tela": "licao-errou", "x": 440, "y": 590, "w": 600, "gira": 6, "rola": 700},
+            {"tipo": "salta", "tela": "licao-errou", "r": [0, 1692, 1170, 600], "raio": 60, "x": 80, "y": 840, "w": 920, "gira": -2}
           ]
         },
         {
@@ -106,8 +106,8 @@
         }
       ],
       "legenda": [
-        "Você chega na festa de Réveillon e quer dizer “boa noite” em inglês. Good night ou good evening?",
-        "Escolha uma antes de deslizar. Uma delas quer dizer que você já está indo embora.",
+        "Você chega na festa de Réveillon e quer dizer “boa noite” em inglês. Good night ou good evening: qual das duas é mico?",
+        "Escolha a errada antes de deslizar. Dica: ela quer dizer que você já está indo embora.",
         "É assim que o Caramelingo ensina: você erra, ele explica e ninguém perde vida. O que você errou volta depois, na aba Revisar.",
         "Hoje eu quero que você erre de propósito:",
         "1. Baixe grátis: https://links.caramelingo.com.br/links\n2. Erre três questões da primeira lição.\n3. Volte e comente em inglês ou espanhol: “I got ___ wrong, and now I know why.”",
@@ -228,8 +228,8 @@
           "titulo": "Aprenda|*jogando.*",
           "frase": "São 11 mapas. Você anda, conversa e ouve as palavras.",
           "arte": [
-            {"tipo": "moldura", "cena": "mercadao", "x": 36, "y": 640, "w": 500, "h": 560, "k": 2.4, "rx": 40, "gira": -6},
-            {"tipo": "celular", "tela": "play-rio-tela", "x": 450, "y": 610, "w": 590, "gira": 5, "rola": 0}
+            {"tipo": "celular", "tela": "play-aeroporto-tela", "x": -40, "y": 650, "w": 560, "gira": -6},
+            {"tipo": "celular", "tela": "play-mala-certa", "x": 440, "y": 610, "w": 600, "gira": 5, "rola": 330}
           ]
         },
         {
@@ -263,10 +263,11 @@
           "titulo": "Ache os|*5 bichos.*",
           "painel": {"x": 60, "y": 968, "w": 680},
           "max": 120,
-          "frase": "E diga cada um em inglês.",
+          "frase": "Qual o nome deles em inglês?",
           "dica": "Respostas",
           "yDica": 1236,
-          "arte": [{"tipo": "cena", "cena": "bichos"}]
+          "arte": [{"tipo": "cena", "cena": "bichos"}],
+          "corpo": 43
         },
         {
           "tipo": "tela",
@@ -291,7 +292,7 @@
         {
           "tipo": "vocabulario",
           "titulo": "Agora com|*espanhol.*",
-          "max": 140,
+          "max": 118,
           "linhas": [
             {"figura": "bicho-sapo", "pt": "sapo", "en": "frog", "es": "rana"},
             {"figura": "bicho-gaivota", "pt": "gaivota", "en": "seagull", "es": "gaviota"},
@@ -300,8 +301,8 @@
             {"figura": "bicho-papagaio", "pt": "papagaio", "en": "parrot", "es": "loro"}
           ],
           "arte": [
-            {"tipo": "caramelo", "cara": "riso", "h": 250, "dir": 16, "base": -30},
-            {"tipo": "balao", "lado": "dir", "t": "Quantos você já sabia? Conte nos comentários.", "x": 60, "y": 1186, "w": 620, "corpo": 44, "cauda": "50%"}
+            {"tipo": "caramelo", "cara": "riso", "h": 280, "dir": 16, "base": -30},
+            {"tipo": "balao", "lado": "dir", "t": "Quantos você já sabia? Conte nos comentários.", "x": 60, "y": 1150, "w": 620, "corpo": 44, "cauda": "50%"}
           ]
         },
         {
@@ -358,8 +359,10 @@
           "arte": [
             {"tipo": "confete", "n": 80, "evita": [[0, 0, 1080, 890]]},
             {"tipo": "halo", "x": 540, "y": 1200, "r": 290},
-            {"tipo": "caramelo", "cara": "riso", "h": 540, "x": 282, "y": 902}
-          ]
+            {"tipo": "caramelo", "cara": "fala", "h": 540, "x": 282, "y": 902, "gira": 5}
+          ],
+          "y": 158,
+          "max": 150
         },
         {
           "tipo": "kit",
@@ -377,7 +380,7 @@
           "arte": [
             {"tipo": "celular", "tela": "karaoke", "x": -50, "y": 640, "w": 560, "gira": -7, "rola": 170},
             {"tipo": "celular", "tela": "karaoke-lista", "x": 470, "y": 600, "w": 560, "gira": 6, "rola": 60},
-            {"tipo": "salta", "tela": "karaoke-player", "r": [24, 396, 838, 170], "raio": 30, "x": 70, "y": 1110, "w": 940, "gira": -2}
+            {"tipo": "salta", "tela": "karaoke-player", "r": [0, 0, 886, 556], "raio": 40, "x": 100, "y": 770, "w": 880, "gira": -2}
           ]
         },
         {
@@ -392,7 +395,7 @@
       "legenda": [
         "Gonna. Você já cantou, já ouviu, já fingiu que entendeu. O que é?",
         "É “going to” com pressa. E tem parente: wanna, gotta. Em espanhol, o “pa’” das músicas é “para”.",
-        "Foi por isso que eu coloquei karaokê no Caramelingo. A letra acende junto com a voz, e você lê a palavra na hora em que ela é cantada. Em Malta, levei o app para a aula de inglês e mostrei essa parte aos professores.",
+        "No karaokê do Caramelingo, a letra acende junto com a voz, e você lê a palavra na hora em que ela é cantada. Em Malta, levei o app para a aula de inglês e mostrei essa parte aos professores.",
         "1. Baixe grátis: https://links.caramelingo.com.br/links\n2. Abra a aba Karaokê e cante uma dos “Clássicos em inglês”.\n3. Peça a próxima nos comentários: “Please add ___ by ___.”",
         "Professor de inglês ou espanhol por aqui: isso conta como aula? O que falta?",
         "Hoje às 19h: um chefe fofo, um sem paciência, e você escolhe.",
@@ -413,9 +416,11 @@
             {"tipo": "faixa", "y": 440, "h": 455, "cor": "linear-gradient(120deg,#1fae74,#0f7f63)"},
             {"tipo": "faixa", "y": 895, "h": 455, "cor": "linear-gradient(120deg,#4a2a86,#1d1140)"},
             {"tipo": "caramelo", "cara": "riso", "h": 390, "x": 40, "y": 476},
-            {"tipo": "balao", "lado": "esq", "t": "Nossa, cê tá indo muito bem!", "x": 466, "y": 560, "w": 540, "corpo": 54},
+            {"tipo": "balao", "lado": "esq", "t": "Nossa, cê tá indo muito bem!", "x": 466, "y": 572, "w": 540, "corpo": 54},
             {"tipo": "caramelo", "cara": "deboche", "h": 400, "dir": 40, "y": 930},
-            {"tipo": "balao", "lado": "dir", "t": "Acertou? Tá, não fez mais que a obrigação.", "x": 60, "y": 972, "w": 540, "corpo": 54}
+            {"tipo": "balao", "lado": "dir", "t": "Acertou? Tá, não fez mais que a obrigação.", "x": 60, "y": 1006, "w": 540, "corpo": 54},
+            {"tipo": "etiqueta", "t": "Doguinho do bem", "x": 466, "y": 474, "corpo": 42},
+            {"tipo": "etiqueta", "t": "Vira-lata malvadão", "x": 60, "y": 920, "corpo": 42}
           ],
           "xDica": 60
         },
@@ -438,7 +443,7 @@
           "tipo": "kit",
           "titulo": "Elogie|*alguém hoje.*",
           "max": 140,
-          "linhas": [{"pt": "Mandou bem!", "en": "Well done!", "es": "¡Bien hecho!"}, {"pt": "Foi quase!", "en": "So close!", "es": "¡Por poco!"}],
+          "linhas": [{"pt": "Mandou bem!", "en": "Well done!", "es": "¡Bien hecho!"}, {"pt": "Foi quase!", "en": "So close!", "es": "¡Casi!"}],
           "arte": [
             {"tipo": "caramelo", "cara": "riso", "h": 360, "dir": 16, "base": -30},
             {"tipo": "balao", "lado": "dir", "t": "Funciona com colega, filho e estagiário.", "x": 60, "y": 1086, "w": 600, "corpo": 46, "cauda": "50%"}
@@ -466,9 +471,9 @@
         "Dois chefes. O mesmo cachorro.",
         "Um diz “Nossa, cê tá indo muito bem!”. O outro, “Acertou? Tá, não fez mais que a obrigação.”",
         "No Caramelingo você escolhe quem corrige: o Doguinho do bem, que acolhe, ou o Vira-lata malvadão, que dá bronca, zoa o erro e solta palavrão. Dá para trocar no meio da lição.",
-        "De quebra, dois elogios para usar hoje: “Well done!” e “So close!”. Em espanhol, “¡Bien hecho!” e “¡Por poco!”.",
+        "De quebra, dois elogios para usar hoje: “Well done!” e “So close!”. Em espanhol, “¡Bien hecho!” e “¡Casi!”.",
         "1. Baixe grátis: https://links.caramelingo.com.br/links\n2. Faça uma lição com cada voz.\n3. Escreva a fala que falta: “The dog should say: ___”",
-        "Qual dos dois te faria estudar todo dia, e por quê?",
+        "Qual dos dois te faria estudar todo dia, e por quê? Se achou um bug ou teve uma ideia, conte também.",
         "Amanhã às 9h: como se diz “pagar o pato” em inglês?",
         "#ingles #lideranca #caramelingo"
       ],
@@ -494,28 +499,19 @@
           "titulo": "Não tem|*pato nenhum.*",
           "frase": "É levar a culpa pelo erro de outra pessoa.",
           "opcoes": [["To pay the duck", false], ["To take the fall", true]],
-          "arte": [{"tipo": "salta", "tela": "card-pato", "r": [60, 215, 1050, 1000], "raio": 50, "x": 180, "y": 930, "w": 720, "gira": -4}]
+          "arte": [{"tipo": "salta", "tela": "card-pato", "r": [60, 430, 1050, 650], "raio": 50, "x": 195, "y": 908, "w": 690, "gira": -3}]
         },
         {
           "tipo": "kit",
           "titulo": "Para usar|*na firma.*",
           "max": 146,
           "linhas": [
-            {"pt": "Descascar o abacaxi", "en": "To get stuck with the mess", "es": "Cargar con el muerto"},
+            {"pt": "Ficar com o abacaxi", "en": "To get stuck with the mess", "es": "Cargar con el muerto"},
             {"pt": "Fazer corpo mole", "en": "To slack off", "es": "Flojear"}
           ],
           "arte": [
             {"tipo": "caramelo", "cara": "espanto", "h": 360, "dir": 16, "base": -30},
-            {
-              "tipo": "balao",
-              "lado": "dir",
-              "t": "“Pagar o pato” em espanhol? Pagar los platos rotos.",
-              "x": 60,
-              "y": 1090,
-              "w": 640,
-              "corpo": 46,
-              "cauda": "50%"
-            }
+            {"tipo": "balao", "lado": "dir", "t": "Em espanhol o pato existe: pagar el pato.", "x": 60, "y": 1090, "w": 600, "corpo": 46, "cauda": "50%"}
           ]
         },
         {
@@ -539,7 +535,7 @@
       ],
       "legenda": [
         "Como se diz “pagar o pato” em inglês? Uma dica: não tem pato.",
-        "A resposta está no carrossel, com “descascar o abacaxi” e “fazer corpo mole” em inglês e em espanhol. Tudo pronto para a próxima reunião.",
+        "A resposta está no carrossel, com “ficar com o abacaxi” e “fazer corpo mole” em inglês e em espanhol. E em espanhol, veja só, o pato existe. Tudo pronto para a próxima reunião.",
         "No Caramelingo, elas estão no pack Expressões do Brasil: 30 cards, cada um com tradução, exemplo e áudio.",
         "1. Baixe grátis: https://links.caramelingo.com.br/links\n2. Na aba Revisar, abra o pack e adicione os cards.\n3. Sentiu falta de uma expressão? Pergunte aqui: “How do you say ___ in English?”",
         "Se você sabe a resposta de alguém, responda. Ensinar também é treino. Qual expressão da sua firma não tem tradução?",
@@ -558,9 +554,9 @@
           "max": 170,
           "opcoes": ["Não, é esquisito", "Sim, é delicioso"],
           "arte": [
-            {"tipo": "halo", "x": 806, "y": 716, "r": 240},
-            {"tipo": "caramelo", "cara": "espanto", "h": 470, "x": 590, "y": 482},
-            {"tipo": "balao", "lado": "dir", "t": "Disseram isso do seu jantar. Em espanhol.", "x": 60, "y": 590, "w": 490, "corpo": 50, "cauda": "46%"}
+            {"tipo": "halo", "x": 264, "y": 730, "r": 210},
+            {"tipo": "caramelo", "cara": "espanto", "h": 470, "x": 36, "y": 482},
+            {"tipo": "balao", "lado": "esq", "t": "Disseram isso do seu jantar. Em espanhol.", "x": 540, "y": 590, "w": 480, "corpo": 50, "cauda": "46%"}
           ]
         },
         {
@@ -568,7 +564,9 @@
           "titulo": "É *delicioso!*|Agradeça.",
           "frase": "“Esquisito”, em espanhol, é **raro**.",
           "opcoes": [["Não, é esquisito", false], ["Sim, é delicioso", true]],
-          "arte": [{"tipo": "halo", "x": 540, "y": 1200, "r": 290}, {"tipo": "caramelo", "cara": "riso", "h": 540, "x": 282, "y": 902}]
+          "arte": [{"tipo": "halo", "x": 330, "y": 1200, "r": 290}, {"tipo": "caramelo", "cara": "riso", "h": 540, "x": 60, "y": 902, "gira": -4}],
+          "y": 158,
+          "max": 150
         },
         {
           "tipo": "kit",
@@ -600,7 +598,7 @@
           "max": 138,
           "frase": "Confesse aqui. Todo mundo tem uma:",
           "en": "I thought “[]” meant [].",
-          "es": "Creí que “[]” era []."
+          "es": "Creí que “[]” significaba []."
         }
       ],
       "legenda": [
@@ -627,22 +625,25 @@
           "arte": [
             {"tipo": "halo", "x": 806, "y": 716, "r": 240},
             {"tipo": "caramelo", "cara": "bico", "h": 470, "x": 590, "y": 482},
-            {"tipo": "balao", "lado": "dir", "t": "Alguém precisa avisar. Como você diz?", "x": 60, "y": 590, "w": 490, "corpo": 50, "cauda": "46%"}
+            {"tipo": "balao", "lado": "dir", "t": "Alguém precisa avisar. Como você diz?", "x": 60, "y": 590, "w": 490, "corpo": 50, "cauda": "46%"},
+            {"tipo": "salta", "tela": "silencio-montou", "r": [1044, 20, 126, 126], "raio": 34, "x": 870, "y": 745, "w": 170, "gira": 8}
           ]
         },
         {
           "tipo": "resposta",
           "titulo": "É *on mute.*|Avise já.",
-          "frase": "Igual a **on hold** e **on time**.",
+          "frase": "Igual a **on hold** e **on speaker**.",
           "opcoes": [["You’re on mute.", true], ["You’re in mute.", false]],
-          "arte": [{"tipo": "halo", "x": 540, "y": 1200, "r": 290}, {"tipo": "caramelo", "cara": "riso", "h": 540, "x": 282, "y": 902}]
+          "arte": [{"tipo": "halo", "x": 540, "y": 1200, "r": 290}, {"tipo": "caramelo", "cara": "sorriso", "h": 540, "x": 282, "y": 902}],
+          "y": 158,
+          "max": 150
         },
         {
           "tipo": "kit",
           "titulo": "Salve para|*a reunião.*",
           "max": 146,
           "linhas": [
-            {"pt": "Você está no mudo.", "en": "You’re on mute.", "es": "Estás en silencio."},
+            {"pt": "Você está no mudo.", "en": "You’re on mute.", "es": "Tienes el micrófono apagado."},
             {"pt": "Pode repetir, por favor?", "en": "Can you say that again, please?", "es": "¿Puedes repetirlo, por favor?"}
           ],
           "arte": [
@@ -655,17 +656,17 @@
           "titulo": "Estude|*sem barulho.*",
           "frase": "No modo sem áudio, a correção vem por escrito.",
           "arte": [
-            {"tipo": "celular", "tela": "sem-audio", "x": -50, "y": 650, "w": 550, "gira": -8, "rola": 720},
+            {"tipo": "celular", "tela": "sem-audio", "x": -50, "y": 650, "w": 550, "gira": -8, "rola": 770},
             {"tipo": "celular", "tela": "silencio-montou", "x": 450, "y": 600, "w": 590, "gira": 5, "rola": 700},
-            {"tipo": "salta", "tela": "silencio-montou", "r": [1044, 20, 126, 126], "raio": 34, "x": 40, "y": 1050, "w": 250, "gira": -6}
+            {"tipo": "salta", "tela": "silencio-montou", "r": [0, 1804, 1170, 490], "raio": 60, "x": 90, "y": 900, "w": 900, "gira": -2}
           ]
         },
         {
           "tipo": "missao",
           "titulo": "Onde você|*vai testar?*",
           "max": 140,
-          "frase": "Ônibus, fila, reunião. Conte aqui:",
-          "en": "I studied English at [] and nobody noticed.",
+          "frase": "On the bus? In line? In a meeting?",
+          "en": "I studied English [] and nobody noticed.",
           "es": "Estudié inglés en [] y nadie se dio cuenta."
         }
       ],
@@ -673,7 +674,7 @@
         "O chefe está falando há dois minutos. Sem som. Como você avisa em inglês?",
         "“You’re on mute” ou “You’re in mute”? Uma letrinha separa você do constrangimento.",
         "E já que o assunto é silêncio: o Caramelingo tem um modo sem áudio. O Caramelo para de falar e corrige por escrito. Serve para ônibus, sala de espera e aquela reunião que podia ser um e-mail.",
-        "1. Baixe grátis: https://links.caramelingo.com.br/links\n2. Na lição, toque no ícone de voz e escolha “Sem áudio”.\n3. Conte onde você estudou: “I studied English at ___ and nobody noticed.”",
+        "1. Baixe grátis: https://links.caramelingo.com.br/links\n2. Na lição, toque no ícone de voz e escolha “Sem áudio”.\n3. Conte onde você estudou: “I studied English ___ and nobody noticed.” Vale on the bus, in line ou in a meeting.",
         "O que atrapalhou: letra pequena, botão longe do polegar, lição comprida?",
         "Hoje às 19h: janela ou corredor? A resposta tem uma letra que ninguém fala.",
         "#ingles #produtividade #caramelingo"
@@ -688,7 +689,10 @@
           "titulo": "Janela ou|*corredor?*",
           "max": 170,
           "opcoes": ["Aisle é a janela", "Aisle é o corredor"],
-          "arte": [{"tipo": "moldura", "cena": "aviao", "x": 60, "y": 500, "w": 960, "h": 400, "k": 5.4, "rx": 2, "ry": 8}]
+          "arte": [
+            {"tipo": "moldura", "cena": "aviao", "x": 60, "y": 500, "w": 960, "h": 400, "k": 5.4, "rx": 2, "ry": 8},
+            {"tipo": "caramelo", "cara": "bico", "h": 380, "x": 650, "y": 512}
+          ]
         },
         {
           "tipo": "resposta",
@@ -761,9 +765,9 @@
           "arte": [
             {"tipo": "cena", "cena": "bugs"},
             {"tipo": "aro", "x": 294, "y": 690, "r": 72},
-            {"tipo": "etiqueta", "t": "It’s upside down.", "x": 384, "y": 590},
+            {"tipo": "etiqueta", "t": "It’s upside down.", "x": 100, "y": 528},
             {"tipo": "aro", "x": 720, "y": 744, "r": 80},
-            {"tipo": "etiqueta", "t": "It’s cut in half.", "x": 620, "y": 838},
+            {"tipo": "etiqueta", "t": "It’s cut in half.", "x": 556, "y": 574},
             {"tipo": "aro", "x": 842, "y": 1050, "r": 176},
             {"tipo": "etiqueta", "t": "The texture is missing.", "dir": 60, "y": 1236}
           ]
@@ -833,7 +837,7 @@
           "titulo": "*Could you*|abre portas.",
           "frase": "**I want** manda. **Could you** pede.",
           "opcoes": [["I want more songs.", false], ["Could you add more songs?", true]],
-          "arte": [{"tipo": "halo", "x": 540, "y": 1200, "r": 290}, {"tipo": "caramelo", "cara": "riso", "h": 540, "x": 282, "y": 902}]
+          "arte": [{"tipo": "halo", "x": 540, "y": 1200, "r": 290}, {"tipo": "caramelo", "cara": "riso", "h": 540, "x": 282, "y": 902, "gira": 5}]
         },
         {
           "tipo": "kit",
@@ -855,7 +859,7 @@
           "arte": [
             {"tipo": "celular", "tela": "revisar", "x": -60, "y": 690, "w": 520, "gira": -8, "rola": 560},
             {"tipo": "celular", "tela": "karaoke-lista", "x": 610, "y": 680, "w": 520, "gira": 8, "rola": 60},
-            {"tipo": "celular", "tela": "trilha", "x": 270, "y": 610, "w": 540}
+            {"tipo": "celular", "tela": "play-atlas", "x": 270, "y": 610, "w": 540, "rola": 380}
           ]
         },
         {

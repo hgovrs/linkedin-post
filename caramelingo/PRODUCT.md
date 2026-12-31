@@ -42,7 +42,9 @@ Qualquer afirmação fora desta lista precisa de uma fonte nova antes de ir ao a
   mostra a resposta certa e explica. O que foi errado volta na aba Revisar.
 - **Vozes do Caramelo:** Doguinho do bem, Vira-lata malvadão (dá bronca e solta palavrão) e Sem áudio (só correção
   escrita). Troca-se no ícone de voz, a qualquer hora.
-- **Play:** jogo em pixel art com 11 mapas. O aeroporto vem primeiro e abre Rio e São Paulo ao mesmo tempo.
+- **Play:** jogo em pixel art com 11 mapas. O aeroporto vem primeiro e abre Rio e São Paulo ao mesmo tempo. Você
+  anda pelo mapa, conversa com os personagens e quebra peças; na última batida, vê e ouve o nome no idioma da trilha. A
+  mochila guarda as palavras e frases encontradas (README do app).
 - **Karaokê:** a letra acende junto com a voz do vídeo. Listas prontas "Clássicos em inglês" (7) e "Hits de 2026" (8).
   Precisa de internet. A busca livre exige conta.
 - **Cards:** pack Expressões do Brasil com 30 cards, cada um com versão em inglês, exemplo e áudio; pack Phrasal

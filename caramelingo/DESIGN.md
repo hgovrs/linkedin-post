@@ -23,7 +23,7 @@ colors:
   cards: "#ffcf4a"
   cards-deep: "#f8a51f"
   cards-accent: "#6a2fd0"
-  false-friends: "#ff6a8d"
+  false-friends: "#e23f6b"
   false-friends-deep: "#c92a63"
   mute: "#4a86ff"
   mute-deep: "#2a44b8"
@@ -78,7 +78,7 @@ pílulas da App Store. Verde e vermelho só aparecem em certo e errado, sempre c
 ## Typography
 
 Gabarito variável (OFL), hospedada em `assets/fontes/`: a voz arredondada e pesada das artes do app. O título usa o
-maior corpo que cabe em 960 px, até 176 px. Frases em inglês e espanhol têm pelo menos 46 px; rótulos, 34 px.
+maior corpo que cabe em 960 px, até 176 px. Frases em inglês e espanhol têm pelo menos 46 px; rótulos, 36 px.
 
 ## Layout
 
@@ -96,7 +96,7 @@ do polegar. O Caramelo ocupa entre um quarto e metade da página.
   nunca apresentada como captura de tela. O título vai em um painel de cantos em degrau.
 - **Celular e peça que salta:** telas reais inclinadas até 10 graus, com um recorte ampliado por cima.
 - **Comentário:** a missão escrita como um comentário em andamento, com lacuna à mão em inglês e em espanhol. Abaixo,
-  três convites: um bug, uma ideia, uma dúvida.
+  "Comente também" e três convites em creme: bug, ideia, dúvida.
 - **Caramelo:** só a arte oficial e as expressões capturadas do app (riso, sorriso, espanto, bico, fala, deboche).
 - **Confete:** só quando o leitor acerta, e nunca sobre texto.
 

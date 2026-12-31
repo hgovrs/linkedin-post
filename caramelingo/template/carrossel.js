@@ -78,7 +78,7 @@ window.CARROSSEL = (() => {
     tela() {},
     missao(s, p, cap) {
       s.append(el('div', 'comentario segue', `<p class="quem"><span class="avatar">${icone('pessoa')}</span>Você<small>comentando…</small></p>${falas(p)}`));
-      s.append(el('div', 'convites segue', [['bug', 'Um bug'], ['ideia', 'Uma ideia'], ['duvida', 'Uma dúvida']].map(([i, t]) => `<span>${icone(i)}${t}</span>`).join('')));
+      s.append(el('div', 'convites segue', '<b>Comente também:</b>' + [['bug', 'bug'], ['ideia', 'ideia'], ['duvida', 'dúvida']].map(([i, t]) => `<span>${icone(i)}${t}</span>`).join('')));
       const b = px(el('div', 'selos', `<img class="selo-apple" src="${ASSETS}selos/app-store-pt-br.svg" alt="Baixar na App Store"><img class="selo-google" src="${ASSETS}selos/google-play-pt-br.png" alt="Disponível no Google Play">`), { top: 1108 }); b.style.setProperty('--h', '104px');
       s.append(b, px(el('p', 'endereco', `${esc(cap.endereco)}<br>Link na legenda`), { top: 1228 }), ARTES.caramelo({ cara: p.cara || 'caramelo', h: 400, dir: 22, base: -4 }));
     },
@@ -101,7 +101,7 @@ window.CARROSSEL = (() => {
     TIPOS[p.tipo](s, p, cap);
     if (s.matches('.tem-cena')) s.append(el('i', 'veu'));
     s.append(el('div', 'barras', Array.from({ length: n }, (_, k) => `<i class="${k <= i ? 'feita' : ''}"></i>`).join('')));
-    s.append(el('p', 'rotulos', `<span>${icone(cap.turno === 'manha' ? 'sol' : 'lua')}${esc(cap.feature)}</span><span>${cap.cap} de ${cap.total}</span>`));
+    s.append(el('p', 'rotulos', `<span>${icone(cap.turno === 'manha' ? 'sol' : 'lua')}${esc(cap.feature)}</span><span>Cap. ${cap.cap} de ${cap.total}</span>`));
     return s;
   }
 
@@ -129,7 +129,7 @@ window.CARROSSEL = (() => {
       cx.forEach(({ e, c, f, t }) => {
         if (c.x < 40 || c.d > W - 40) erros.push(`página ${n}: "${t}" passa da margem lateral (${Math.round(c.x)}–${Math.round(c.d)})`);
         if (c.b > H - 24 || c.y < 100) erros.push(`página ${n}: "${t}" encosta na borda (${Math.round(c.y)}–${Math.round(c.b)})`);
-        const piso = e.matches('.l') ? 84 : e.matches('.pt, .dica, .endereco, .convites span') ? 34 : 42; if (f < piso) erros.push(`página ${n}: "${t}" tem ${Math.round(f)}px (mínimo ${piso})`);
+        const piso = e.matches('.l') ? 84 : e.matches('.pt, .dica, .endereco, .convites span') ? 36 : 42; if (f < piso) erros.push(`página ${n}: "${t}" tem ${Math.round(f)}px (mínimo ${piso})`);
       });
       const cruza = (a, b, mx, my) => Math.min(a.d, b.d) - Math.max(a.x, b.x) > mx && Math.min(a.b, b.b) - Math.max(a.y, b.y) > my;
       for (let i = 0; i < cx.length; i++) for (let j = i + 1; j < cx.length; j++) if (!(cx[i].e.matches('.l') && cx[j].e.matches('.l')) && cruza(cx[i].c, cx[j].c, 4, 8)) erros.push(`página ${n}: "${cx[i].t}" sobre "${cx[j].t}"`);
