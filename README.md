@@ -1,9 +1,9 @@
 # LinkedIn do Hugo: campanha do Caramelingo
 
 Dois carrosséis por dia, às **9h** e às **19h** de Brasília, em capítulos, para o
-[Caramelingo](https://links.caramelingo.com.br/links). Cada post é uma fase que se joga deslizando: um desafio, a
-resposta, frases úteis em inglês e espanhol, a parte do app que ensina aquilo e uma frase para completar nos
-comentários com um bug, uma ideia ou uma dúvida.
+[Caramelingo](https://links.caramelingo.com.br/links). Cada post chama gente para testar: mostra uma parte do
+app, conta como ela foi feita, ensina frases em inglês e espanhol, diz quem o autor procura e pede um bug, uma ideia ou uma
+dúvida nos comentários.
 
 Tudo roda no GitHub Actions (**Campanha Caramelingo**), sem depender de computador ligado. A série anterior, Agent
 Field Notes, está pausada; o código e a documentação dela seguem abaixo.

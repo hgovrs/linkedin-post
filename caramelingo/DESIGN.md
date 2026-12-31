@@ -57,9 +57,10 @@ components:
 
 ## Overview
 
-**Creative North Star: "Uma fase por post"**
+**Creative North Star: "Vem testar comigo"**
 
-O carrossel é jogado, não lido. Cinco telas: desafio, resposta, frases para levar, o app em ação e a missão. A
+O autor abre a oficina do app e chama para ajudar. Seis telas: a chamada, o app em ação, como eu fiz, frases para levar,
+quem eu procuro e a missão. A
 identidade é a das artes da App Store do Caramelingo no volume máximo: cor cheia, Caramelo grande, telas inclinadas
 com um pedaço saltando para fora e as cenas do jogo como imagem principal.
 
@@ -77,7 +78,8 @@ pílulas da App Store. Verde e vermelho só aparecem em certo e errado, sempre c
 
 ## Typography
 
-Gabarito variável (OFL), hospedada em `assets/fontes/`: a voz arredondada e pesada das artes do app. O título usa o
+Gabarito variável (OFL), hospedada em `assets/fontes/`: a voz arredondada e pesada das artes do app. DM Mono (OFL) só
+para código e dados reais. O título usa o
 maior corpo que cabe em 960 px, até 176 px. Frases em inglês e espanhol têm pelo menos 46 px; rótulos, 36 px.
 
 ## Layout
@@ -88,13 +90,19 @@ do polegar. O Caramelo ocupa entre um quarto e metade da página.
 
 ## Components
 
+- **Selo "Acabei de publicar":** etiqueta amarela inclinada com um foguete, em toda capa, sem cobrir texto.
+- **Prova de "como eu fiz":** painel escuro em DM Mono com código, planta do mapa ou arquivo real; tempos do karaokê em
+  barras, sem letra; janela do navegador; passos numerados quando a ordem importa. O título já diz do que se trata, sem
+  sobretítulo. Trecho cortado leva "…".
+- **Procuro:** três linhas com visto verde. A primeira é sempre "Quer aprender inglês ou espanhol", a segunda fala de quem
+  já usa apps e a terceira muda com a feature, com humor.
 - **Tecla:** resposta em creme com borda inferior sólida, como os botões do app. A letra vai em um quadrado da cor do
   campo. No resultado, vira verde com certo ou vermelha com xis.
 - **Par:** a frase em português pequena e, abaixo, EN e ES grandes. Com figura, vira cartão de vocabulário.
 - **Balão:** a fala do Caramelo, com cauda apontando para ele.
 - **Cena:** mapa e personagens originais do jogo, em escala inteira e pixels nítidos. É montagem com a arte do jogo,
   nunca apresentada como captura de tela. O título vai em um painel de cantos em degrau.
-- **Celular e peça que salta:** telas reais inclinadas até 10 graus, com um recorte ampliado por cima.
+- **Celular e peça que salta:** telas reais inclinadas até 12 graus, com um recorte ampliado por cima.
 - **Comentário:** a missão escrita como um comentário em andamento, com lacuna à mão em inglês e em espanhol. Abaixo,
   "Comente também" e três convites em creme: bug, ideia, dúvida.
 - **Caramelo:** só a arte oficial e as expressões capturadas do app (riso, sorriso, espanto, bico, fala, deboche).
@@ -102,7 +110,8 @@ do polegar. O Caramelo ocupa entre um quarto e metade da página.
 
 ## Do's and Don'ts
 
-- **Do** ensinar antes de mostrar o app, e mostrar o app antes de pedir o download.
+- **Do** mostrar o app na capa e pedir ajuda com todas as letras.
+- **Do** provar cada "como eu fiz" com material real do projeto.
 - **Do** conferir cada frase em inglês e espanhol: é um app de idiomas.
 - **Don't** abrir com frase solta sobre fundo chapado e tela escura embaixo. Foi o que o autor rejeitou.
 - **Don't** usar emoji, sobretítulo, arte do OpenMoji sem crédito, letra de música ou o Caramelo antigo em 3D.

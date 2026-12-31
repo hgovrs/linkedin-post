@@ -76,7 +76,7 @@ def legenda(cap):
 
 # ---------- conteúdo ----------
 def confere(temporada):
-    """Regras que todo capítulo cumpre: ensinar, dar uma missão, chamar para comentar e respeitar os limites do LinkedIn."""
+    """Regras de todo capítulo: chamar, mostrar o app, contar como foi feito, ensinar, dizer quem pode ajudar e pedir comentário."""
     problemas = []
     if len(temporada["capitulos"]) % 2:
         problemas.append("a temporada precisa de um número par de capítulos (manhã e noite)")
@@ -88,8 +88,11 @@ def confere(temporada):
         def falha(motivo):
             problemas.append(f"{cap['id']}: {motivo}")
         tipos, missao = [p["tipo"] for p in cap["paginas"]], cap["paginas"][-1]
-        if tipos[0] != "desafio" or not {"kit", "vocabulario"} & set(tipos) or "tela" not in tipos:
-            falha("o carrossel precisa abrir com um desafio, ensinar frases ou palavras e mostrar o app")
+        if tipos[0] != "chamada" or not {"tela", "bastidor", "procuro"} <= set(tipos) or not {"kit", "vocabulario"} & set(tipos):
+            falha("o carrossel precisa abrir com a chamada, mostrar o app, contar como foi feito, ensinar e dizer quem pode ajudar")
+        for trecho in ("acabei de publicar", "ajuda de vocês", "inglês", "espanhol", "já usa", "bug"):
+            if trecho not in texto.lower():
+                falha(f"a legenda precisa pedir ajuda a quem quer aprender (faltou “{trecho}”)")
         if tipos[-1] != "missao" or not all("[]" in missao.get(idioma, "") for idioma in ("en", "es")):
             falha("a última página precisa de uma frase para completar no comentário, em inglês e em espanhol")
         if texto.count(temporada["link"]) != 1:

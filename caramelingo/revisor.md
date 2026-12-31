@@ -12,9 +12,12 @@ Procure só defeitos concretos e visíveis, que atrapalhem quem lê:
 - resposta marcada como certa que não é a certa, ou desafio sem resposta;
 - afirmação sobre o app ou o autor que não está em "Fatos que podem ser afirmados" nem nos fatos confirmados do capítulo;
 - erro de português;
-- legenda sem link, sem missão clara ou sem um convite para comentar bug, ideia ou dúvida.
+- legenda sem link, sem missão clara ou sem um convite para comentar bug, ideia ou dúvida;
+- post que não mostra o app, não conta como algo foi feito ou não pede ajuda a quem quer aprender inglês ou espanhol e já
+  usa apps.
 
-Não são defeitos: telas inclinadas e cortadas pela borda, a repetição da última página, a letra desfocada no player do
+Não são defeitos: telas inclinadas e cortadas pela borda, o selo e a pílula "Veja como eu fiz" sobre um celular, as linhas
+repetidas da página "Procuro", o código com "…" onde foi cortado, a repetição da última página, a letra desfocada no player do
 karaokê, a lacuna para o leitor completar, a frase errada de propósito em um desafio, os defeitos da cena do capítulo 13, o texto pequeno de uma tela real quando o título já diz o que importa, e gosto pessoal.
 O carrossel é estático: não avalie movimento, estados de botão, links ou responsividade.
 

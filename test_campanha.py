@@ -52,10 +52,13 @@ class CampanhaTests(unittest.TestCase):
 
     def test_regras_pegam_carrossel_que_nao_ensina_ou_nao_pede_comentario(self):
         t = copy.deepcopy(self.temporada)
-        t["capitulos"][0]["paginas"][2]["tipo"] = "tela"
+        t["capitulos"][0]["paginas"] = [p for p in t["capitulos"][0]["paginas"] if p["tipo"] != "bastidor"]
         t["capitulos"][1]["paginas"][-1].pop("es")
         problemas = campanha.confere(t)
         self.assertTrue(any("s1-01" in p and "ensinar" in p for p in problemas))
+        t = copy.deepcopy(self.temporada)
+        t["capitulos"][0]["legenda"] = [p.replace("ajuda de vocês", "atenção") for p in t["capitulos"][0]["legenda"]]
+        self.assertTrue(any("s1-01" in p and "ajuda de vocês" in p for p in campanha.confere(t)))
         self.assertTrue(any("s1-02" in p and "comentário" in p for p in problemas))
 
     def test_capitulo_arquivado_nao_volta_para_a_fila(self):

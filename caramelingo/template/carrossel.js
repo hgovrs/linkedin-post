@@ -13,6 +13,7 @@ window.CARROSSEL = (() => {
     bug: 'M480-120q-65 0-120.500-32T272-240h-72q-17 0-28.500-11.500T160-280q0-17 11.500-28.500T200-320h44q-3-20-3.500-40t-.500-40h-40q-17 0-28.500-11.500T160-440q0-17 11.500-28.500T200-480h40q0-20 .500-40t3.500-40h-44q-17 0-28.500-11.500T160-600q0-17 11.500-28.500T200-640h72q14-23 31.500-43t40.500-35l-37-38q-11-11-11-27.500t12-28.500q11-11 28-11t28 11l58 58q28-9 57-9t57 9l60-59q11-11 27.500-11t28.500 12q11 11 11 28t-11 28l-38 38q23 15 41.500 34.500T688-640h72q17 0 28.500 11.500T800-600q0 17-11.500 28.500T760-560h-44q3 20 3.500 40t.500 40h40q17 0 28.500 11.500T800-440q0 17-11.500 28.500T760-400h-40q0 20-.500 40t-3.500 40h44q17 0 28.500 11.500T800-280q0 17-11.500 28.500T760-240h-72q-32 56-87.500 88T480-120Zm-40-200h80q17 0 28.500-11.500T560-360q0-17-11.500-28.500T520-400h-80q-17 0-28.500 11.500T400-360q0 17 11.500 28.500T440-320Zm0-160h80q17 0 28.500-11.500T560-520q0-17-11.500-28.500T520-560h-80q-17 0-28.500 11.500T400-520q0 17 11.500 28.500T440-480Z',
     ideia: 'M480-80q-33 0-56.500-23.500T400-160h160q0 33-23.500 56.500T480-80ZM360-200q-17 0-28.500-11.500T320-240q0-17 11.500-28.500T360-280h240q17 0 28.500 11.500T640-240q0 17-11.500 28.500T600-200H360Zm-30-120q-69-41-109.500-110T180-580q0-125 87.500-212.500T480-880q125 0 212.500 87.500T780-580q0 81-40.500 150T630-320H330Z',
     duvida: 'M478-240q21 0 35.500-14.500T528-290q0-21-14.500-35.500T478-340q-21 0-35.500 14.500T428-290q0 21 14.500 35.500T478-240Zm2 160q-83 0-156-31.500T197-197q-54-54-85.500-127T80-480q0-83 31.500-156T197-763q54-54 127-85.500T480-880q83 0 156 31.500T763-763q54 54 85.500 127T880-480q0 83-31.500 156T763-197q-54 54-127 85.500T480-80Zm4-572q25 0 43.500 16t18.500 40q0 22-13.500 39T502-525q-23 20-40.500 44T444-427q0 14 10.500 23.500T479-394q15 0 25.500-10t13.500-25q4-21 18-37.500t30-31.500q23-22 39.500-48t16.500-58q0-51-41.500-83.500T484-720q-38 0-72.500 16T359-655q-7 12-4.500 25.500T368-609q14 8 29 5t25-17q11-15 27.500-23t34.500-8Z',
+    foguete: 'M245-474q26-66 62.5-127T390-716l-52-11q-20-4-39 2t-33 20L140-579q-15 15-11.5 36t23.5 29l93 40Zm588-390q-106-5-201.5 41T461-702q-48 48-84.5 104T313-480q-5 13-5 26.5t10 23.5l125 125q10 10 23.5 10t26.5-5q62-27 118-63.5T715-448q75-75 121-170.5T877-820q0-8-4-16t-10-14q-6-6-14-10t-16-4ZM579-566q-23-23-23-56.5t23-56.5q23-23 56.5-23t56.5 23q23 23 23 56.5T692-566q-23 23-56.5 23T579-566Zm-92 334 40 93q8 20 29 24t36-11l126-126q14-14 20-33.5t2-39.5l-10-52q-55 46-115.5 82.5T487-232Zm-325-86q35-35 85-35.5t85 34.5q35 35 35 85t-35 85q-48 48-113.5 57T87-74q9-66 18.5-131.5T162-318Z',
     pessoa: 'M480-480q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 66-47 113t-113 47ZM160-240v-32q0-34 17.500-62.500T224-378q62-31 126-46.500T480-440q66 0 130 15.500T736-378q29 15 46.500 43.500T800-272v32q0 33-23.500 56.500T720-160H240q-33 0-56.500-23.500T160-240Z',
   };
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls.trim(); if (html != null) e.innerHTML = html; return e; };
@@ -56,6 +57,21 @@ window.CARROSSEL = (() => {
     etiqueta(a) { return px(el('p', 'etiqueta', rico(a.t)), { left: a.x, right: a.dir, top: a.y, fontSize: a.corpo }); },
     aro(a) { return px(el('i', 'pino', `<span class="aro" style="width:${2 * a.r}px;height:${2 * a.r}px"></span>`), { left: a.x - a.r, top: a.y - a.r }); },
     dica(a) { return px(el('p', 'dica', rico(a.t) + icone('seta')), { left: a.x, right: a.dir, top: a.y }); },
+    // provas de "como eu fiz": mapa em texto, código de verdade, tempos das palavras, navegador e personagens
+    adesivo(a) { return px(el('p', 'adesivo', icone('foguete') + (a.t || 'Acabei de publicar')), { left: a.x, right: a.dir, top: a.y, transform: gira(a.gira == null ? -4 : a.gira) }); },
+    figura(a) { const i = ARTES.cena(a); i.className = 'figura-pixel'; return i; },
+    cartaz(a) { return px(el('div', 'painel', `<p class="frase">${rico(a.t)}</p>`), { left: a.x, top: a.y, width: a.w }); },
+    ficha(a) { return px(el('div', 'par ficha', `<p class="pt">${rico(a.pt)}</p><p class="fala"><span class="t">${rico(a.t)}</span></p>`), { left: a.x, top: a.y, width: a.w }); },
+    mapa(a) {
+      const cel = a.w / a.linhas[0].length, d = px(el('div', 'terminal mapa'), { left: a.x, top: a.y, width: a.w, gridTemplateColumns: `repeat(${a.linhas[0].length}, ${cel}px)`, gridAutoRows: `${a.alt}px` });
+      d.innerHTML = [...a.linhas.join('')].map((c) => `<i class="${c === '#' ? 'muro' : c === '.' ? 'chao' : c === '@' ? 'heroi' : 'ponto'}">${c}</i>`).join(''); return d;
+    },
+    codigo(a) {
+      const html = esc(a.linhas.join('\n')).replace(/("[^"]*")|\b(def|for|in|if|not)\b|\b(\d+)\b/g, (m, t, p) => `<b class="${t ? 'txt' : p ? 'chave' : 'num'}">${m}</b>`);
+      return px(el('pre', 'terminal codigo', html), { left: a.x, top: a.y, width: a.w, fontSize: a.corpo || 36 });
+    },
+    tempos(a) { return px(el('div', 'terminal tempos', a.palavras.map(([w, t], i) => `<span class="${i === a.acesa ? 'acesa' : ''}" style="flex-grow:${w}"><i style="height:${a.alt || 62}px"></i>${t}</span>`).join('')), { left: a.x, top: a.y, width: a.w }); },
+    janela(a) { const k = a.w / LARG[a.tela], d = px(el('figure', 'janela', `<p>${esc(a.url)}</p>`), { left: a.x, top: a.y, width: a.w, zIndex: a.z }), v = px(el('div', 'vidro'), { height: a.h }); v.append(imagem(`telas/${a.tela}.webp`, k)); d.append(v); return d; },
     faixa(a) { return px(el('i', 'faixa'), { left: 0, top: a.y, width: W, height: a.h, background: a.cor }); },
     confete(a) {
       let s = 7; const r = () => ((s = (s * 16807) % 2147483647) / 2147483647), c = ['#ffd25e', '#6ce1ed', '#fe8abe', '#38d076', '#fff8ec', '#fc9a8a']; let g = '';
@@ -72,6 +88,13 @@ window.CARROSSEL = (() => {
       (p.opcoes || []).forEach((o, i) => ts.append(el('p', 'tecla', figuras ? `<img src="${ASSETS}cenas/${o.figura}.png" alt="${esc(o.alt)}"><b class="chip">${'ABC'[i]}</b>` : `<b class="chip">${'ABC'[i]}</b><span class="t">${rico(o)}</span>`)));
       if (p.opcoes) s.append(ts); s.append(ARTES.dica({ t: p.dica || 'Escolha e deslize', x: p.xDica, dir: p.xDica == null ? M : null, y: p.yDica || 1268 }));
     },
+    // capa: o app em cena, o selo "Acabei de publicar" e o convite para testar
+    chamada(s, p) { TIPOS.desafio(s, { ...p, dica: p.dica || 'Veja como eu fiz' }); s.append(ARTES.adesivo(p.selo)); },
+    bastidor(s, p) {
+      TIPOS.resposta(s, p); if (!p.passos) return;
+      const ts = el('div', 'teclas segue'); p.passos.forEach((t, i) => ts.append(el('p', 'tecla', `<b class="chip">${i + 1}</b><span class="t">${rico(t)}</span>`))); s.append(ts);
+    },
+    procuro(s, p) { const ts = el('div', 'teclas lista segue'); p.quem.forEach((t) => ts.append(el('p', 'tecla', `<b class="chip">${icone('certo')}</b><span class="t">${rico(t)}</span>`))); s.append(ts); },
     resposta(s, p) { if (!p.opcoes) return; const ts = el('div', 'teclas segue'); p.opcoes.forEach(([o, ok]) => ts.append(el('p', `tecla ${ok ? 'certa' : 'errada'}`, `<b class="chip">${icone(ok ? 'certo' : 'errado')}</b><span class="t">${rico(o)}</span>`))); s.append(ts); },
     kit(s, p) { const k = el('div', 'kit segue'); p.linhas.forEach((l) => k.append(el('div', 'par', `<p class="pt">${rico(l.pt)}</p>${falas(l)}`))); s.append(k); if (p.nota) s.append(el('p', 'nota segue', rico(p.nota))); },
     vocabulario(s, p) { const k = el('div', 'kit segue'); p.linhas.forEach((l) => k.append(el('div', 'par figura', `<img src="${ASSETS}cenas/${l.figura}.png" alt="${esc(l.pt)}"><div>${falas(l)}</div>`))); s.append(k); },
@@ -91,7 +114,7 @@ window.CARROSSEL = (() => {
   }
 
   function pagina(p, i, n, cap) {
-    const arte = p.arte || [], s = el('section', `pagina ${p.mundo || cap.mundo} ${arte.some((a) => a.tipo === 'cena') ? 'tem-cena' : ''}`);
+    const arte = p.arte || [], s = el('section', `pagina tipo-${p.tipo} ${p.mundo || cap.mundo} ${arte.some((a) => a.tipo === 'cena') ? 'tem-cena' : ''}`);
     s.dataset.pagina = i + 1;
     for (const a of arte) s.append(ARTES[a.tipo](a));
     if (p.titulo) {
@@ -108,17 +131,17 @@ window.CARROSSEL = (() => {
   async function monta(cap) {
     const telas = new Set(); cap.paginas.forEach((p) => (p.arte || []).forEach((a) => a.tela && telas.add(a.tela)));
     await Promise.all([...telas].map((n) => new Promise((ok, erro) => { const i = new Image(); i.onload = () => { LARG[n] = i.naturalWidth; ok(); }; i.onerror = () => erro(new Error(`tela não encontrada: ${n}`)); i.src = `${ASSETS}telas/${n}.webp`; })));
-    await document.fonts.load('900 100px "Gabarito"'); await document.fonts.ready;
+    await Promise.all([document.fonts.load('900 100px "Gabarito"'), document.fonts.load('500 40px "DM Mono"')]); await document.fonts.ready;
     document.querySelector('.baralho').replaceChildren(...cap.paginas.map((p, i) => pagina(p, i, cap.paginas.length, cap)));
     await Promise.all([...document.images].map((i) => i.complete ? null : new Promise((ok, erro) => { i.onload = ok; i.onerror = () => erro(new Error(`imagem não carregou: ${i.src}`)); })));
     document.querySelectorAll('.titulo').forEach(ajusta);
     // opções e falas em uma linha só sempre que couberem com letra grande
-    document.querySelectorAll('.tecla .t, .par .t, .comentario .t').forEach((t) => { const piso = t.closest('.tecla') ? 48 : 46; let f = parseFloat(getComputedStyle(t).fontSize); while (f > piso && t.getClientRects().length > 1 + t.querySelectorAll('br').length) t.style.fontSize = `${(f -= 1)}px`; });
+    document.querySelectorAll('.tecla .t, .par .t, .comentario .t').forEach((t) => { const piso = t.closest('.lista') ? 44 : t.closest('.tecla') ? 48 : 46; let f = parseFloat(getComputedStyle(t).fontSize); while (f > piso && t.getClientRects().length > 1 + t.querySelectorAll('br').length) t.style.fontSize = `${(f -= 1)}px`; });
     document.querySelectorAll('.pagina').forEach(empilha);
     return cap.paginas.length;
   }
 
-  const TEXTOS = '.titulo .l, .frase, .balao, .etiqueta, .tecla .t, .par .pt, .fala .t, .nota, .dica, .endereco, .convites span';
+  const TEXTOS = '.titulo .l, .frase, .balao, .etiqueta, .tecla .t, .par .pt, .fala .t, .nota, .dica, .endereco, .convites span, .adesivo, .codigo, .tempos span, .janela p';
   // Problemas que impedem a publicação: texto fora da margem, pequeno demais ou coberto
   function audita() {
     const erros = [];
@@ -129,14 +152,14 @@ window.CARROSSEL = (() => {
       cx.forEach(({ e, c, f, t }) => {
         if (c.x < 40 || c.d > W - 40) erros.push(`página ${n}: "${t}" passa da margem lateral (${Math.round(c.x)}–${Math.round(c.d)})`);
         if (c.b > H - 24 || c.y < 100) erros.push(`página ${n}: "${t}" encosta na borda (${Math.round(c.y)}–${Math.round(c.b)})`);
-        const piso = e.matches('.l') ? 84 : e.matches('.pt, .dica, .endereco, .convites span') ? 36 : 42; if (f < piso) erros.push(`página ${n}: "${t}" tem ${Math.round(f)}px (mínimo ${piso})`);
+        const piso = e.matches('.l') ? 84 : e.matches('.codigo, .janela p') ? 32 : e.matches('.pt, .dica, .endereco, .convites span, .tempos span') ? 36 : 42; if (f < piso) erros.push(`página ${n}: "${t}" tem ${Math.round(f)}px (mínimo ${piso})`);
       });
       const cruza = (a, b, mx, my) => Math.min(a.d, b.d) - Math.max(a.x, b.x) > mx && Math.min(a.b, b.b) - Math.max(a.y, b.y) > my;
       for (let i = 0; i < cx.length; i++) for (let j = i + 1; j < cx.length; j++) if (!(cx[i].e.matches('.l') && cx[j].e.matches('.l')) && cruza(cx[i].c, cx[j].c, 4, 8)) erros.push(`página ${n}: "${cx[i].t}" sobre "${cx[j].t}"`);
-      s.querySelectorAll('.celular, .salta, .cao, .selos, .moldura, .tecla, .par, .comentario, .painel, .balao').forEach((k) => { const q = rel(k.getBoundingClientRect()); cx.forEach(({ e, c, t }) => { if (!k.contains(e) && !(e.matches('.balao') && k.matches('.cao, .celular, .moldura')) && cruza(c, q, 10, 10)) erros.push(`página ${n}: "${t}" encosta em ${k.className.split(' ')[0]}`); }); });
+      s.querySelectorAll('.celular, .salta, .cao, .selos, .moldura, .tecla, .par, .comentario, .painel, .balao').forEach((k) => { const q = rel(k.getBoundingClientRect()); cx.forEach(({ e, c, t }) => { if (!k.contains(e) && !(e.matches('.adesivo, .tipo-chamada .dica') && k.matches('.cao, .celular, .moldura, .salta, .painel')) && !(e.matches('.etiqueta') && k.matches('.celular')) && !(e.matches('.balao') && k.matches('.cao, .celular, .moldura')) && cruza(c, q, 10, 10)) erros.push(`página ${n}: "${t}" encosta em ${k.className.split(' ')[0]}`); }); });
     });
     return erros;
   }
-  const texto = () => [...document.querySelectorAll('.pagina')].map((s) => [...s.querySelectorAll('.titulo, .frase, .balao, .etiqueta, .tecla, .par, .comentario, .convites, .nota, .endereco')].map((e) => { const c = e.cloneNode(true); c.querySelectorAll('.lacuna').forEach((l) => l.replaceWith('____')); c.querySelectorAll('.l, p, br').forEach((x) => x.after(' ')); return c.textContent.replace(/\s+/g, ' ').trim(); }).join('\n'));
+  const texto = () => [...document.querySelectorAll('.pagina')].map((s) => [...s.querySelectorAll('.adesivo, .titulo, .frase, .balao, .etiqueta, .codigo, .mapa, .tecla, .par, .comentario, .convites, .nota, .endereco')].map((e) => { const c = e.cloneNode(true); c.querySelectorAll('.lacuna').forEach((l) => l.replaceWith('____')); c.querySelectorAll('.l, p, br').forEach((x) => x.after(' ')); return c.textContent.replace(/\s+/g, ' ').trim(); }).join('\n'));
   return { monta, audita, texto };
 })();
