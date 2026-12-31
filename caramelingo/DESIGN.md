@@ -91,18 +91,20 @@ do polegar. O Caramelo ocupa entre um quarto e metade da página.
 ## Components
 
 - **Selo "Acabei de publicar":** etiqueta amarela inclinada com um foguete, em toda capa, sem cobrir texto.
-- **Prova de "como eu fiz":** painel escuro em DM Mono com código, planta do mapa ou arquivo real; tempos do karaokê em
-  barras, sem letra; janela do navegador; passos numerados quando a ordem importa. O título já diz do que se trata, sem
-  sobretítulo. Trecho cortado leva "…".
-- **Procuro:** três linhas com visto verde. A primeira é sempre "Quer aprender inglês ou espanhol", a segunda fala de quem
-  já usa apps e a terceira muda com a feature, com humor.
+- **Prova de "como eu fiz":** painel escuro em DM Mono com código, planta do mapa, receita, commits, pull requests ou
+  arquivo real; tempos do karaokê em barras, sem letra; a mesma tela no iPhone, no Android e no navegador. O trecho que
+  importa vai em amarelo. O título já diz do que se trata, sem sobretítulo. Trecho cortado leva "…".
+- **Procuro:** a frase diz a tarefa de poucos minutos ("para jogar a primeira fase") e três linhas com visto verde dizem
+  quem. A primeira é sempre "Quer aprender inglês ou espanhol", a segunda fala de quem já usa apps e a terceira muda com a
+  feature, com humor.
 - **Tecla:** resposta em creme com borda inferior sólida, como os botões do app. A letra vai em um quadrado da cor do
   campo. No resultado, vira verde com certo ou vermelha com xis.
 - **Par:** a frase em português pequena e, abaixo, EN e ES grandes. Com figura, vira cartão de vocabulário.
 - **Balão:** a fala do Caramelo, com cauda apontando para ele.
 - **Cena:** mapa e personagens originais do jogo, em escala inteira e pixels nítidos. É montagem com a arte do jogo,
   nunca apresentada como captura de tela. O título vai em um painel de cantos em degrau.
-- **Celular e peça que salta:** telas reais inclinadas até 12 graus, com um recorte ampliado por cima.
+- **Celular e peça que salta:** telas reais inclinadas até 12 graus, com um recorte ampliado por cima. Etiqueta de
+  aparelho (iPhone, Android) só em captura feita naquele sistema.
 - **Comentário:** a missão escrita como um comentário em andamento, com lacuna à mão em inglês e em espanhol. Abaixo,
   "Comente também" e três convites em creme: bug, ideia, dúvida.
 - **Caramelo:** só a arte oficial e as expressões capturadas do app (riso, sorriso, espanto, bico, fala, deboche).

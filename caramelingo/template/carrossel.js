@@ -67,7 +67,8 @@ window.CARROSSEL = (() => {
       d.innerHTML = [...a.linhas.join('')].map((c) => `<i class="${c === '#' ? 'muro' : c === '.' ? 'chao' : c === '@' ? 'heroi' : 'ponto'}">${c}</i>`).join(''); return d;
     },
     codigo(a) {
-      const html = esc(a.linhas.join('\n')).replace(/("[^"]*")|\b(def|for|in|if|not)\b|\b(\d+)\b/g, (m, t, p) => `<b class="${t ? 'txt' : p ? 'chave' : 'num'}">${m}</b>`);
+      let html = esc(a.linhas.join('\n')); if (a.marca) html = html.split(esc(a.marca)).join('\u0001'); // trecho que a página quer mostrar
+      html = html.replace(/("[^"]*")|\b(def|for|in|if|not)\b|\b(\d+)\b/g, (m, t, p) => `<b class="${t ? 'txt' : p ? 'chave' : 'num'}">${m}</b>`).replaceAll('\u0001', `<b class="txt">${esc(a.marca || '')}</b>`);
       return px(el('pre', 'terminal codigo', html), { left: a.x, top: a.y, width: a.w, fontSize: a.corpo || 36 });
     },
     tempos(a) { return px(el('div', 'terminal tempos', a.palavras.map(([w, t], i) => `<span class="${i === a.acesa ? 'acesa' : ''}" style="flex-grow:${w}"><i style="height:${a.alt || 62}px"></i>${t}</span>`).join('')), { left: a.x, top: a.y, width: a.w }); },

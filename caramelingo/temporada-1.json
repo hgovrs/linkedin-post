@@ -57,7 +57,7 @@
         {
           "tipo": "tela",
           "titulo": "Errar não|tira *vida.*",
-          "frase": "O Caramelo mostra a certa e explica.",
+          "frase": "O app mostra a resposta certa e explica.",
           "arte": [
             {"tipo": "celular", "tela": "licao-pergunta", "x": -50, "y": 650, "w": 520, "gira": -8, "rola": 330},
             {"tipo": "celular", "tela": "licao-errou", "x": 440, "y": 590, "w": 600, "gira": 6, "rola": 700},
@@ -68,21 +68,12 @@
           "tipo": "bastidor",
           "titulo": "Comecei|*pelo celular.*",
           "max": 156,
-          "frase": "O Copilot voltou com 12 lições em 13 minutos.",
+          "frase": "O Copilot voltou com 12 lições|em 13 minutos.",
           "arte": [
             {"tipo": "celular", "tela": "sessao-agente", "x": 250, "y": 650, "w": 580, "gira": -4, "rola": 60},
             {"tipo": "salta", "tela": "sessao-agente", "r": [90, 207, 900, 122], "raio": 36, "x": 50, "y": 810, "w": 980, "gira": -2},
             {"tipo": "caramelo", "cara": "riso", "h": 360, "dir": 16, "base": -30},
-            {
-              "tipo": "balao",
-              "lado": "dir",
-              "t": "Mais de 100 pull requests depois, cheguei às lojas.",
-              "x": 60,
-              "y": 1086,
-              "w": 640,
-              "corpo": 46,
-              "cauda": "50%"
-            }
+            {"tipo": "balao", "lado": "dir", "t": "Mais de 100 pull requests depois, estou nas lojas.", "x": 60, "y": 1086, "w": 640, "corpo": 46, "cauda": "50%"}
           ]
         },
         {
@@ -110,7 +101,7 @@
           "tipo": "procuro",
           "titulo": "Procuro|*quem erra.*",
           "max": 150,
-          "frase": "Acabei de publicar o app|e preciso da ajuda de vocês.",
+          "frase": "Acabei de publicar e preciso da ajuda|de vocês em uma lição de 5 exercícios.",
           "quem": ["Quer aprender inglês ou espanhol", "Já usa app para estudar", "Não tem vergonha de errar"],
           "arte": [
             {"tipo": "caramelo", "cara": "riso", "h": 360, "dir": 16, "base": -30},
@@ -141,14 +132,20 @@
     {
       "feature": "Inglês e espanhol",
       "mundo": "noite",
-      "fatos": ["O app é feito em Flutter, com o mesmo código para iPhone, Android e navegador. A janela da página 3 é uma captura real do app no navegador."],
+      "fatos": [
+        "O app é feito em Flutter, com o mesmo código para iPhone, Android e navegador. As três telas da página 3 são capturas reais do mesmo exercício: a versão 1.4.0 em um iPhone (simulador), em um Android (emulador) e no navegador. A tela da capa também é do iPhone."
+      ],
       "paginas": [
         {
           "tipo": "chamada",
           "titulo": "Inglês ou espanhol|*em 2027?*",
           "max": 150,
-          "selo": {"x": 560, "y": 930, "gira": -4},
-          "arte": [{"tipo": "cena", "cena": "reveillon"}, {"tipo": "cartaz", "t": "Fiz um app para isso.|Preciso de gente para testar.", "x": 60, "y": 1020, "w": 960}]
+          "selo": {"x": 60, "y": 944, "gira": -3},
+          "arte": [
+            {"tipo": "cena", "cena": "reveillon"},
+            {"tipo": "celular", "tela": "iphone-escolha", "x": 690, "y": 540, "w": 440, "gira": 5, "rola": 560},
+            {"tipo": "cartaz", "t": "Fiz um app para isso.|Preciso de gente|para testar.", "x": 60, "y": 1040, "w": 550}
+          ]
         },
         {
           "tipo": "tela",
@@ -167,8 +164,8 @@
           "frase": "Fiz em Flutter: iPhone, Android e navegador.",
           "arte": [
             {"tipo": "janela", "tela": "navegador", "url": "caramelingo.com.br", "x": 40, "y": 580, "w": 1000, "h": 640},
-            {"tipo": "celular", "tela": "licao-pergunta", "x": -50, "y": 840, "w": 330, "gira": -7, "rola": 330},
-            {"tipo": "celular", "tela": "espanhol-monta", "x": 800, "y": 840, "w": 330, "gira": 7, "rola": 150},
+            {"tipo": "celular", "tela": "iphone-espanhol", "x": -14, "y": 800, "w": 340, "gira": -6, "rola": 0},
+            {"tipo": "celular", "tela": "android-espanhol", "x": 754, "y": 800, "w": 340, "gira": 6, "rola": 0},
             {"tipo": "etiqueta", "t": "iPhone", "x": 60, "y": 1236},
             {"tipo": "etiqueta", "t": "Navegador", "x": 420, "y": 1236},
             {"tipo": "etiqueta", "t": "Android", "dir": 60, "y": 1236}
@@ -190,7 +187,7 @@
           "tipo": "procuro",
           "titulo": "Procuro quem|*começa hoje.*",
           "max": 150,
-          "frase": "Acabei de publicar o app|e preciso da ajuda de vocês.",
+          "frase": "Acabei de publicar e preciso da ajuda|de vocês para testar em outros aparelhos.",
           "quem": ["Quer aprender inglês ou espanhol", "Já usa app para estudar", "Prometeu estudar em 2027"],
           "arte": [
             {"tipo": "caramelo", "cara": "sorriso", "h": 360, "dir": 16, "base": -30},
@@ -286,11 +283,11 @@
           "tipo": "procuro",
           "titulo": "Procuro|*jogadores.*",
           "max": 150,
-          "frase": "Acabei de publicar o app|e preciso da ajuda de vocês.",
+          "frase": "Acabei de publicar e preciso da ajuda|de vocês para jogar a primeira fase.",
           "quem": ["Quer aprender inglês ou espanhol", "Já usa app ou joga no celular", "Fala quando a fase irrita"],
           "arte": [
             {"tipo": "caramelo", "cara": "riso", "h": 360, "dir": 16, "base": -30},
-            {"tipo": "balao", "lado": "dir", "t": "Eu já perdi a mala. Falta você.", "x": 60, "y": 1096, "w": 600, "corpo": 46, "cauda": "50%"}
+            {"tipo": "balao", "lado": "dir", "t": "Perdi a mala. Você me ajuda a achar?", "x": 60, "y": 1096, "w": 600, "corpo": 46, "cauda": "50%"}
           ]
         },
         {
@@ -324,10 +321,11 @@
         {
           "tipo": "chamada",
           "titulo": "Ache os 5 bichos.|*Depois, os bugs.*",
-          "painel": {"x": 60, "y": 1010, "w": 960},
-          "max": 106,
+          "painel": {"x": 60, "y": 944, "w": 960},
+          "max": 92,
+          "frase": "É do meu app de inglês. Me ajude a testar.",
           "dica": "Respostas",
-          "selo": {"dir": 60, "y": 920, "gira": 4},
+          "selo": {"x": 330, "y": 250, "gira": -4},
           "arte": [{"tipo": "cena", "cena": "bichos"}]
         },
         {
@@ -394,7 +392,7 @@
           "tipo": "procuro",
           "titulo": "Procuro|*curiosos.*",
           "max": 150,
-          "frase": "Acabei de publicar o app|e preciso da ajuda de vocês.",
+          "frase": "Acabei de publicar e preciso da ajuda|de vocês para revirar os mapas do jogo.",
           "quem": ["Quer aprender inglês ou espanhol", "Já usa app para estudar", "Clica em tudo que aparece"],
           "arte": [
             {"tipo": "caramelo", "cara": "espanto", "h": 360, "dir": 16, "base": -30},
@@ -405,7 +403,7 @@
           "tipo": "missao",
           "titulo": "Que lugar|*falta?*",
           "max": 140,
-          "frase": "Qual canto do Brasil merece um mapa?",
+          "frase": "Jogue o primeiro mapa e peça o próximo:",
           "en": "You should add [].",
           "es": "Deberías agregar []."
         }
@@ -456,7 +454,7 @@
           "tipo": "bastidor",
           "titulo": "Cortei|*19 músicas.*",
           "max": 164,
-          "frase": "Se faltava o tempo de uma palavra, a música saía.",
+          "frase": "Se faltava o tempo de uma palavra,|a música saía.",
           "arte": [
             {
               "tipo": "tempos",
@@ -468,7 +466,16 @@
               "palavras": [[2.4, "14,32"], [1, "15,12"], [3.2, "15,34"], [2, "17,30"], [2.6, "18,32"]]
             },
             {"tipo": "caramelo", "cara": "fala", "h": 360, "dir": 16, "base": -30},
-            {"tipo": "balao", "lado": "dir", "t": "Cada barra é uma palavra. O número é a hora dela.", "x": 60, "y": 1070, "w": 620, "corpo": 46, "cauda": "50%"}
+            {
+              "tipo": "balao",
+              "lado": "dir",
+              "t": "Cada barra é uma palavra. O número é o segundo em que ela acende.",
+              "x": 60,
+              "y": 1070,
+              "w": 620,
+              "corpo": 46,
+              "cauda": "50%"
+            }
           ]
         },
         {
@@ -484,7 +491,7 @@
           "tipo": "procuro",
           "titulo": "Procuro|*cantores ruins.*",
           "max": 150,
-          "frase": "Acabei de publicar o app|e preciso da ajuda de vocês.",
+          "frase": "Acabei de publicar e preciso da ajuda|de vocês para cantar uma música.",
           "quem": ["Quer aprender inglês ou espanhol", "Já usa app para estudar", "Canta “nanana” com confiança"],
           "arte": [
             {"tipo": "caramelo", "cara": "riso", "h": 360, "dir": 16, "base": -30},
@@ -516,14 +523,14 @@
       "mundo": "vozes",
       "fatos": [
         "As quatro falas dos chefes são textos reais das vozes Doguinho do bem e Vira-lata malvadão. O app tem 1.622 falas do Caramelo com boca e olhos sincronizados ao áudio.",
-        "As vozes dos personagens do jogo foram criadas a partir de uma descrição escrita. A da gata Nara pedia uma voz pequena, clara e viva, com um pouco de ronronar. As três primeiras opções foram recusadas."
+        "As vozes dos personagens do jogo foram criadas a partir de uma descrição escrita. A da gata Nara pedia uma voz pequena, clara e viva, com um pouco de ronronar. As três primeiras opções foram recusadas. O balão da página 3 é o começo do texto de teste que a voz escolhida leu: “Miau! Achei uma pista, Caramelo! Ih... é a minha cauda.”"
       ],
       "paginas": [
         {
           "tipo": "chamada",
-          "titulo": "Qual chefe|*corrige você?*",
+          "titulo": "Qual chefe corrige|*seu inglês?*",
           "max": 140,
-          "dica": "Me ajude a testar",
+          "dica": "Me ajude a testar o app",
           "arte": [
             {"tipo": "faixa", "y": 440, "h": 455, "cor": "linear-gradient(120deg,#1fae74,#0f7f63)"},
             {"tipo": "faixa", "y": 895, "h": 455, "cor": "linear-gradient(120deg,#4a2a86,#1d1140)"},
@@ -550,11 +557,21 @@
           "tipo": "bastidor",
           "titulo": "Eu descrevi|*a voz da gata.*",
           "max": 150,
-          "frase": "Recusei três até chegar na da Nara.",
+          "frase": "Recusei três vozes até achar a dela.",
           "arte": [
-            {"tipo": "figura", "cena": "nara", "k": 17, "x": 530, "y": 790},
+            {"tipo": "figura", "cena": "nara", "k": 16, "x": 556, "y": 824},
             {"tipo": "ficha", "pt": "O pedido, em resumo", "t": "Pequena, clara e com um pouco de ronronar.", "x": 60, "y": 570, "w": 640},
-            {"tipo": "balao", "lado": "dir", "t": "Miau! Achei uma pista, Caramelo!", "x": 60, "y": 960, "w": 400, "corpo": 48, "cauda": "40%"}
+            {
+              "tipo": "balao",
+              "lado": "dir",
+              "t": "Miau! Achei uma pista, Caramelo! Ih... é a minha cauda.",
+              "x": 60,
+              "y": 940,
+              "w": 446,
+              "corpo": 46,
+              "cauda": "40%"
+            },
+            {"tipo": "etiqueta", "t": "O teste", "x": 60, "y": 858, "corpo": 42}
           ]
         },
         {
@@ -571,7 +588,7 @@
           "tipo": "procuro",
           "titulo": "Procuro quem|*aguenta bronca.*",
           "max": 150,
-          "frase": "Acabei de publicar o app|e preciso da ajuda de vocês.",
+          "frase": "Acabei de publicar e preciso da ajuda|de vocês em uma lição com cada voz.",
           "quem": ["Quer aprender inglês ou espanhol", "Já usa app para estudar", "Já teve um chefe assim"],
           "arte": [
             {"tipo": "caramelo", "cara": "deboche", "h": 360, "dir": 16, "base": -30},
@@ -582,14 +599,14 @@
           "tipo": "missao",
           "titulo": "O que ele|*devia dizer?*",
           "max": 136,
-          "frase": "Falta uma fala no repertório. Escreva a sua:",
+          "frase": "Faça uma lição com cada voz e complete:",
           "en": "The dog should say: “[]”",
           "es": "El perro debería decir: “[]”"
         }
       ],
       "legenda": [
         "Eu tive que descrever a voz de uma gata.",
-        "No jogo do Caramelingo, os personagens falam, e cada voz nasceu de um texto. Para a Nara, o pedido era uma voz pequena, clara e com um pouco de ronronar. Recusei as três primeiras.",
+        "No jogo do Caramelingo, os personagens falam, e cada voz nasceu de um texto. Para a Nara, o pedido era uma voz pequena, clara e com um pouco de ronronar. Recusei as três primeiras. A escolhida fez o teste lendo isto: “Miau! Achei uma pista, Caramelo! Ih... é a minha cauda.”",
         "O Caramelo também muda de voz. O Doguinho do bem elogia. O Vira-lata malvadão dá bronca, zoa o erro e solta palavrão. São 1.622 falas dele, com boca e olhos no tempo do áudio.",
         "Acabei de publicar o app e preciso da ajuda de vocês. Procuro quem quer aprender inglês ou espanhol, já usa app e aguenta uma bronca.",
         "1. Baixe grátis: https://links.caramelingo.com.br/links\n2. Faça uma lição com cada voz.\n3. Comente a fala que falta: “The dog should say: ___”",
@@ -603,7 +620,7 @@
       "mundo": "cards",
       "fatos": [
         "O pack Expressões do Brasil fica na aba Revisar, tem 30 cards e o botão “Adicionar os 30 cards”. As traduções são as do próprio app.",
-        "O autor montou uma receita (skill) que o Copilot segue para criar um pack: tema, sentidos, traduções para inglês e espanhol e exemplos. O resultado é um rascunho, que o autor revisa antes de publicar."
+        "O autor montou uma receita (skill) que o Copilot segue para criar um pack: tema, sentidos, traduções para inglês e espanhol e exemplos. O resultado é um rascunho, que o autor revisa antes de publicar. As linhas da página 3 são o modelo de card que está escrito na própria receita; “…” marca o que foi omitido."
       ],
       "paginas": [
         {
@@ -636,8 +653,22 @@
           "tipo": "bastidor",
           "titulo": "Dei uma receita|*ao Copilot.*",
           "max": 150,
-          "passos": ["Eu escolho o tema", "Ele traduz e cria exemplos", "Eu reviso e publico"],
+          "frase": "Eu escolho o tema. Ele escreve. Eu reviso.",
           "arte": [
+            {
+              "tipo": "codigo",
+              "x": 60,
+              "y": 590,
+              "w": 960,
+              "corpo": 37,
+              "linhas": [
+                "**2. Mermão** · gíria",
+                "…",
+                "- EN: Bro / dude (from \"meu irmão\")",
+                "- ES: Carnal / hermano (de \"meu irmão\")",
+                "- Exemplo: *Mermão, que calor hoje!* …"
+              ]
+            },
             {"tipo": "caramelo", "cara": "sorriso", "h": 360, "dir": 16, "base": -30},
             {"tipo": "balao", "lado": "dir", "t": "Eu só provo. É a melhor parte.", "x": 60, "y": 1096, "w": 600, "corpo": 46, "cauda": "50%"}
           ]
@@ -657,9 +688,9 @@
         },
         {
           "tipo": "procuro",
-          "titulo": "Procuro quem|*fala por ditado.*",
+          "titulo": "Procuro quem|*fala em ditados.*",
           "max": 150,
-          "frase": "Acabei de publicar o app|e preciso da ajuda de vocês.",
+          "frase": "Acabei de publicar e preciso da ajuda|de vocês para conferir os 30 cards.",
           "quem": ["Quer aprender inglês ou espanhol", "Já usa app para estudar", "Sabe uma expressão que falta"],
           "arte": [
             {"tipo": "caramelo", "cara": "riso", "h": 360, "dir": 16, "base": -30},
@@ -668,9 +699,9 @@
         },
         {
           "tipo": "missao",
-          "titulo": "Qual falta|*no pack?*",
+          "titulo": "Qual expressão|*falta no app?*",
           "max": 140,
-          "frase": "Pergunte aqui. Quem souber responde:",
+          "frase": "Abra os 30 cards e pergunte a que falta:",
           "en": "How do you say “[]” in English?",
           "es": "¿Cómo se dice “[]” en español?"
         }
@@ -696,7 +727,7 @@
           "tipo": "chamada",
           "titulo": "“Exquisito”|é *elogio?*",
           "max": 164,
-          "frase": "Fiz um app que ajuda nessas. Falta testar.",
+          "frase": "Fiz um app para essas. Me ajude a testar.",
           "dica": "Veja a resposta",
           "selo": {"dir": 50, "y": 600, "gira": 4},
           "arte": [
@@ -744,18 +775,18 @@
           "tipo": "procuro",
           "titulo": "Procuro quem|*já se enganou.*",
           "max": 150,
-          "frase": "Acabei de publicar o app|e preciso da ajuda de vocês.",
+          "frase": "Acabei de publicar e preciso da ajuda|de vocês para criar o primeiro card.",
           "quem": ["Quer aprender inglês ou espanhol", "Já usa app para estudar", "Já trocou uma palavra pela outra"],
           "arte": [
             {"tipo": "caramelo", "cara": "espanto", "h": 360, "dir": 16, "base": -30},
-            {"tipo": "balao", "lado": "dir", "t": "Eu empurrei a porta escrita “pull”.", "x": 60, "y": 1096, "w": 600, "corpo": 46, "cauda": "50%"}
+            {"tipo": "balao", "lado": "dir", "t": "Eu empurrei a porta que dizia “pull”.", "x": 60, "y": 1096, "w": 600, "corpo": 46, "cauda": "50%"}
           ]
         },
         {
           "tipo": "missao",
           "titulo": "Qual palavra|*te enganou?*",
           "max": 138,
-          "frase": "Confesse aqui. Todo mundo tem uma:",
+          "frase": "Crie um card com ela e confesse aqui:",
           "en": "I thought “[]” meant [].",
           "es": "Creí que “[]”|significaba []."
         }
@@ -774,7 +805,7 @@
       "feature": "Modo sem áudio",
       "mundo": "mudo",
       "fatos": [
-        "O autor programou parte do app em trem, aeroporto e avião, com o Copilot, no celular e no notebook. A cena da página 3 é do jogo, não é foto nem captura da viagem."
+        "O autor programou parte do app em trem, aeroporto e avião, com o Copilot, no celular e no notebook. As linhas da página 3 são commits reais do repositório, feitos durante a viagem: +0100 é o fuso da Europa. Não se afirma que esses três foram feitos no trem."
       ],
       "paginas": [
         {
@@ -797,17 +828,35 @@
           "frase": "Sem voz e sem cenas. Só a explicação.",
           "arte": [
             {"tipo": "celular", "tela": "sem-audio", "x": -50, "y": 650, "w": 550, "gira": -8, "rola": 770},
-            {"tipo": "celular", "tela": "silencio-montou", "x": 450, "y": 600, "w": 590, "gira": 5, "rola": 700},
-            {"tipo": "salta", "tela": "silencio-montou", "r": [0, 1804, 1170, 490], "raio": 60, "x": 90, "y": 900, "w": 900, "gira": -2}
+            {"tipo": "celular", "tela": "silencio-corrige", "x": 450, "y": 600, "w": 590, "gira": 5, "rola": 690},
+            {"tipo": "salta", "tela": "silencio-corrige", "r": [0, 1728, 1206, 560], "raio": 60, "x": 80, "y": 880, "w": 920, "gira": -2}
           ]
         },
         {
           "tipo": "bastidor",
-          "titulo": "Escrevi parte|*no trem.*",
-          "painel": {"x": 60, "y": 964, "w": 820},
-          "max": 112,
+          "titulo": "Fiz parte do app|*no trem.*",
+          "max": 150,
           "frase": "Outra parte, em aeroporto e avião.",
-          "arte": [{"tipo": "cena", "cena": "metro"}]
+          "arte": [
+            {
+              "tipo": "codigo",
+              "x": 60,
+              "y": 560,
+              "w": 960,
+              "corpo": 37,
+              "marca": "+0100",
+              "linhas": [
+                "2026-11-03 01:02 +0100",
+                "  Adicionar os modos Doguinho do bem …",
+                "2026-11-03 09:43 +0100",
+                "  Dar voz ao Caramelo em todo o app …",
+                "2026-11-06 20:33 +0100",
+                "  feat: trilha cartoon com casinhas, …"
+              ]
+            },
+            {"tipo": "caramelo", "cara": "deboche", "h": 360, "dir": 16, "base": -30},
+            {"tipo": "balao", "lado": "dir", "t": "+0100 é o fuso da Europa. Isso são férias?", "x": 60, "y": 1070, "w": 600, "corpo": 46, "cauda": "50%"}
+          ]
         },
         {
           "tipo": "kit",
@@ -826,7 +875,7 @@
           "tipo": "procuro",
           "titulo": "Procuro quem|*estuda escondido.*",
           "max": 150,
-          "frase": "Acabei de publicar o app|e preciso da ajuda de vocês.",
+          "frase": "Acabei de publicar e preciso da ajuda|de vocês em uma lição sem áudio.",
           "quem": ["Quer aprender inglês ou espanhol", "Já usa app para estudar", "Tem cinco minutos no ônibus"],
           "arte": [
             {"tipo": "caramelo", "cara": "bico", "h": 360, "dir": 16, "base": -30},
@@ -843,7 +892,7 @@
         }
       ],
       "legenda": [
-        "Escrevi parte do meu app no trem. Outra parte, em aeroporto e avião, com o GitHub Copilot no celular e no notebook.",
+        "Fiz parte do meu app no trem. Outra parte, em aeroporto e avião, com o GitHub Copilot no celular e no notebook. O fuso dos commits me entrega: +0100, Europa.",
         "O Caramelingo ensina inglês e espanhol e tem um modo sem áudio: o Caramelo para de falar e corrige por escrito. Dá para estudar no ônibus, na sala de espera ou naquela reunião que podia ser um e-mail.",
         "Acabei de publicar e preciso da ajuda de vocês. Procuro quem quer aprender um dos dois idiomas, já usa app e estuda nos minutos que sobram.",
         "1. Baixe grátis: https://links.caramelingo.com.br/links\n2. Na lição, toque no ícone de voz e escolha “Sem áudio”.\n3. Comente onde testou: “I studied English ___ and nobody noticed.” Vale on the bus, in line ou in a meeting.",
@@ -856,7 +905,7 @@
       "feature": "Sem internet",
       "mundo": "aviao",
       "fatos": [
-        "No app instalado, as lições são arquivos JSON que vêm dentro do app e abrem sem internet. As linhas da página 3 são de um exercício real da primeira lição, o mesmo que aparece na tela. O karaokê precisa de internet.",
+        "No app instalado, as lições são arquivos JSON que vêm dentro do app e abrem sem internet. As linhas da página 3 são de um exercício real da primeira lição, o mesmo que aparece na tela. A tela da página 2 é uma captura real da versão 1.4.0 em um Android (emulador) em modo avião, sem internet: a lição abriu e a correção apareceu. O karaokê precisa de internet.",
         "Parte do app foi programada em um avião."
       ],
       "paginas": [
@@ -867,7 +916,7 @@
           "frase": "As lições abrem sem internet.",
           "selo": {"dir": 50, "y": 560, "gira": 4},
           "arte": [
-            {"tipo": "moldura", "cena": "aviao", "x": 60, "y": 620, "w": 960, "h": 440, "k": 5.4, "rx": 2, "ry": 22},
+            {"tipo": "moldura", "cena": "aviao", "x": 60, "y": 620, "w": 960, "h": 356, "k": 5.4, "rx": 2, "ry": 22},
             {"tipo": "celular", "tela": "licao-pergunta", "x": 50, "y": 890, "w": 390, "gira": -6, "rola": 330},
             {"tipo": "caramelo", "cara": "sorriso", "h": 450, "x": 590, "y": 910}
           ]
@@ -875,10 +924,11 @@
         {
           "tipo": "tela",
           "titulo": "Funciona|*sem internet.*",
-          "frase": "No app instalado, as lições já estão no aparelho.",
+          "frase": "A lição abre e corrige em modo avião.",
           "arte": [
-            {"tipo": "moldura", "cena": "aviao", "x": 30, "y": 700, "w": 560, "h": 440, "k": 5, "rx": 14, "ry": 0, "gira": -7},
-            {"tipo": "celular", "tela": "licao-pergunta", "x": 440, "y": 640, "w": 600, "gira": 5, "rola": 330}
+            {"tipo": "celular", "tela": "android-aviao", "x": 420, "y": 560, "w": 600, "gira": 4, "rola": 0},
+            {"tipo": "salta", "tela": "android-aviao", "r": [904, 32, 120, 72], "raio": 30, "x": 96, "y": 640, "w": 280, "gira": -5},
+            {"tipo": "salta", "tela": "android-aviao", "r": [0, 1645, 1080, 490], "raio": 60, "x": 60, "y": 900, "w": 900, "gira": -2}
           ]
         },
         {
@@ -901,7 +951,7 @@
                 "    \"Good morning\", \"Goodbye\"]"
               ]
             },
-            {"tipo": "celular", "tela": "licao-pergunta", "x": 220, "y": 900, "w": 640, "gira": 0, "rola": 560}
+            {"tipo": "celular", "tela": "licao-pergunta", "x": 260, "y": 900, "w": 560, "gira": 0, "rola": 840}
           ]
         },
         {
@@ -921,7 +971,7 @@
           "tipo": "procuro",
           "titulo": "Procuro quem|*vive sem sinal.*",
           "max": 150,
-          "frase": "Acabei de publicar o app|e preciso da ajuda de vocês.",
+          "frase": "Acabei de publicar e preciso da ajuda|de vocês para testar em modo avião.",
           "quem": ["Quer aprender inglês ou espanhol", "Já usa app para estudar", "Pega metrô, estrada ou avião"],
           "arte": [
             {"tipo": "caramelo", "cara": "riso", "h": 360, "dir": 16, "base": -30},
@@ -940,7 +990,7 @@
       "legenda": [
         "Desligue a internet e abra meu app. Quero saber o que quebra.",
         "No Caramelingo, cada lição é um arquivo de texto que já vem dentro do app: pergunta, opções, resposta e explicação. Por isso as lições abrem no avião, no metrô e na estrada. O karaokê, sim, precisa de internet.",
-        "Parte dele eu programei em um avião. Acabei de publicar e agora preciso da ajuda de vocês. Procuro quem quer aprender inglês ou espanhol, já usa app e vive ficando sem sinal.",
+        "Parte do app eu programei em um avião. Acabei de publicar e agora preciso da ajuda de vocês. Procuro quem quer aprender inglês ou espanhol, já usa app e vive ficando sem sinal.",
         "1. Baixe grátis: https://links.caramelingo.com.br/links\n2. Abra o app uma vez, ligue o modo avião e faça uma lição.\n3. Comente o que aconteceu: “It worked offline, but ___.”",
         "Achou algum bug? Áudio, imagem, progresso?",
         "E, já que o assunto é avião: corredor é “aisle”. O S é mudo.",
@@ -1007,7 +1057,7 @@
           "tipo": "procuro",
           "titulo": "Procuro quem|*quebra tudo.*",
           "max": 150,
-          "frase": "Acabei de publicar o app|e preciso da ajuda de vocês.",
+          "frase": "Acabei de publicar e preciso da ajuda|de vocês para usar por dez minutos.",
           "quem": ["Quer aprender inglês ou espanhol", "Já usa app para estudar", "Acha bug sem querer"],
           "arte": [
             {"tipo": "caramelo", "cara": "deboche", "h": 360, "dir": 16, "base": -30},
@@ -1037,7 +1087,10 @@
     {
       "feature": "Próxima versão",
       "mundo": "licoes",
-      "fatos": ["O app é feito por pedidos: o autor escreve o que quer, o Copilot programa e abre o pull request, e o autor testa e publica."],
+      "fatos": [
+        "O app é feito por pedidos: o autor escreve o que quer, o Copilot programa e abre o pull request, e o autor testa e publica. As linhas da página 3 são títulos reais de pull requests do repositório do app; a última é um convite.",
+        "O que a legenda lembra vem dos capítulos 5 a 13: mapa escrito em texto, sapo desenhado por código Python, 19 músicas cortadas, voz da gata Nara criada por descrição e o bug da revisão que foi para a loja."
+      ],
       "paginas": [
         {
           "tipo": "chamada",
@@ -1066,10 +1119,27 @@
           "tipo": "bastidor",
           "titulo": "Do comentário|*ao código.*",
           "max": 150,
-          "passos": ["Você comenta", "Eu peço ao Copilot", "Testo e publico"],
+          "frase": "Você comenta, eu peço ao Copilot e testo.",
           "arte": [
+            {
+              "tipo": "codigo",
+              "x": 60,
+              "y": 560,
+              "w": 960,
+              "corpo": 37,
+              "marca": "sua ideia aqui",
+              "linhas": [
+                "#49  Vozes do Caramelo: Doguinho do",
+                "     bem e Vira-lata malvadão …",
+                "#78  Aventuras do Caramelo:",
+                "     aeroporto, Rio e São Paulo",
+                "#117 Deixa escolher o que revisar,",
+                "     um baralho por vez",
+                "#??? sua ideia aqui"
+              ]
+            },
             {"tipo": "caramelo", "cara": "riso", "h": 360, "dir": 16, "base": -30},
-            {"tipo": "balao", "lado": "dir", "t": "Foi assim com o app inteiro.", "x": 60, "y": 1096, "w": 600, "corpo": 46, "cauda": "50%"}
+            {"tipo": "balao", "lado": "dir", "t": "Até hoje, só o Hugo pedia. Agora é a sua vez.", "x": 60, "y": 1090, "w": 620, "corpo": 46, "cauda": "50%"}
           ]
         },
         {
@@ -1089,11 +1159,11 @@
           "tipo": "procuro",
           "titulo": "Procuro|*palpiteiros.*",
           "max": 150,
-          "frase": "Acabei de publicar o app|e preciso da ajuda de vocês.",
+          "frase": "Acabei de publicar e preciso da ajuda|de vocês para dizer o que falta.",
           "quem": ["Quer aprender inglês ou espanhol", "Já usa app para estudar", "Sempre pensa “faltou isso”"],
           "arte": [
             {"tipo": "caramelo", "cara": "sorriso", "h": 360, "dir": 16, "base": -30},
-            {"tipo": "balao", "lado": "dir", "t": "Palpite aqui vira tarefa.", "x": 60, "y": 1096, "w": 600, "corpo": 46, "cauda": "50%"}
+            {"tipo": "balao", "lado": "dir", "t": "Palpite aqui pode virar tarefa.", "x": 60, "y": 1096, "w": 600, "corpo": 46, "cauda": "50%"}
           ]
         },
         {
@@ -1107,7 +1177,7 @@
       ],
       "legenda": [
         "Seu comentário pode virar código.",
-        "O caminho é curto: você comenta, eu levo o pedido ao GitHub Copilot, testo e publico. O app inteiro foi feito assim, pedido por pedido.",
+        "O caminho é curto: você comenta, eu levo o pedido ao GitHub Copilot, testo e publico. O app inteiro foi feito assim, pedido por pedido. Até hoje, quem pedia era eu.",
         "Em sete dias, mostrei um mapa escrito em texto, um sapo feito de código, 19 músicas cortadas, a voz de uma gata e um bug que foi parar na loja. Tudo isso é o Caramelingo, que ensina inglês e espanhol e que eu acabei de publicar.",
         "A próxima versão precisa da ajuda de vocês. Procuro quem quer aprender um dos dois idiomas, já usa app e sempre pensa “faltou isso”.",
         "1. Baixe grátis: https://links.caramelingo.com.br/links\n2. Use a parte que mais combina com você.\n3. Peça nos comentários: “Could you add ___?” ou “¿Podrías agregar ___?”",
