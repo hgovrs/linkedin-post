@@ -6,6 +6,13 @@
   font-display: block;
 }
 
+@font-face {
+  font-family: "DM Mono";
+  src: url("../assets/fontes/DMMono-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-display: block;
+}
+
 :root {
   --creme: #fff8ec;
   --tinta: #1c1440;
@@ -64,6 +71,9 @@ body { width: 1080px; background: #141137; font-family: "Gabarito", system-ui, s
 .dica { position: absolute; z-index: 6; display: inline-flex; align-items: center; gap: 14px; font-size: 38px; font-weight: 700; }
 
 .tem-cena .dica { padding: 12px 24px 14px 28px; border-radius: 30px; background: rgba(20, 17, 55, 0.86); color: #fff; }
+.tipo-chamada .dica { padding: 12px 24px 14px 28px; border-radius: 30px; background: rgba(20, 17, 55, 0.9); color: #fff; }
+.adesivo { position: absolute; z-index: 8; display: inline-flex; align-items: center; gap: 12px; padding: 14px 28px 17px 22px; border-radius: 24px; background: #ffd25e; color: var(--tinta); font-size: 44px; font-weight: 800; letter-spacing: -0.018em; line-height: 1; white-space: nowrap; box-shadow: 0 8px 0 rgba(28, 20, 64, 0.85), 0 26px 36px rgba(var(--sombra), 0.45); }
+.cards .adesivo { background: #6a2fd0; color: #fff; }
 .faixa { position: absolute; z-index: 0; display: block; }
 
 /* Painel do jogo: cantos em degrau, na mesma escala dos pixels da cena */
@@ -85,6 +95,36 @@ body { width: 1080px; background: #141137; font-family: "Gabarito", system-ui, s
 .figuras .tecla { flex: 1; position: relative; justify-content: center; min-height: 268px; padding: 20px; }
 .figuras .tecla img { width: 180px; image-rendering: pixelated; }
 .figuras .tecla .chip { position: absolute; left: 18px; top: 18px; width: 66px; height: 66px; border-radius: 20px; font-size: 40px; }
+
+/* ---------- Procuro: quem pode ajudar ---------- */
+.lista { gap: 22px; }
+.lista .tecla { min-height: 112px; padding: 14px 26px 14px 20px; gap: 22px; font-size: 54px; border-radius: 32px; }
+.lista .tecla .chip { width: 72px; height: 72px; border-radius: 22px; font-size: 42px; background: #1f9d5a; }
+
+/* ---------- Como eu fiz: as provas ---------- */
+.terminal { position: absolute; z-index: 3; margin: 0; border-radius: 30px; background: #15112e; color: #cfc8ee; font-family: "DM Mono", ui-monospace, monospace; font-weight: 500; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.16), 0 30px 46px rgba(var(--sombra), 0.5); }
+.codigo { padding: 30px 38px 34px; line-height: 1.42; white-space: pre; letter-spacing: -0.01em; }
+.codigo b { font-weight: 500; }
+.codigo .txt { color: #ffd25e; }
+.codigo .chave { color: #fe8abe; }
+.codigo .num { color: #6ce1ed; }
+.mapa { display: grid; padding: 18px 0; font-size: 52px; }
+.mapa i { display: grid; place-items: center; font-style: normal; line-height: 1; }
+.mapa .muro { color: #6ce1ed; }
+.mapa .chao { color: #5b5288; }
+.mapa .ponto { color: #fe8abe; }
+.mapa .heroi { color: var(--tinta); background: #ffa53d; border-radius: 14px; }
+.tempos { display: flex; gap: 18px; padding: 54px 40px 40px; font-size: 40px; text-align: center; }
+.tempos span { flex: 1 1 0; min-width: 118px; }
+.tempos i { display: block; margin-bottom: 26px; border-radius: 18px; background: #4a4180; }
+.tempos .acesa { color: #ff8b7b; }
+.tempos .acesa i { background: #ff6f5e; box-shadow: 0 10px 30px rgba(255, 111, 94, 0.5); }
+.janela { position: absolute; z-index: 2; overflow: hidden; border-radius: 26px; background: #2a2540; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.18), 0 40px 60px rgba(var(--sombra), 0.55); }
+.janela p { margin: 14px auto; width: max-content; padding: 6px 34px 9px; border-radius: 18px; background: #15112e; color: #d8d2f2; font-size: 34px; font-weight: 600; }
+.vidro { position: relative; overflow: hidden; }
+.vidro img { position: absolute; display: block; max-width: none; }
+.figura-pixel { position: absolute; z-index: 4; image-rendering: pixelated; display: block; filter: drop-shadow(0 18px 0 rgba(var(--sombra), 0.3)); }
+.ficha { position: absolute; z-index: 5; }
 
 /* ---------- Kit: frases para levar embora ---------- */
 .kit { position: absolute; left: var(--m); width: 960px; z-index: 6; display: flex; flex-direction: column; gap: 24px; }
