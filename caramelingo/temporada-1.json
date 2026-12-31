@@ -220,7 +220,8 @@
       "mundo": "jogo",
       "fatos": [
         "Cada um dos 11 mapas tem uma planta em texto (.txt) que guia o desenho, a colisão e o caminho do personagem. Na página 3, o texto e o desenho mostram o mesmo pedaço do Terminal Ipê, célula por célula: # é obstáculo e @ é onde o Caramelo começa.",
-        "O autor programou parte do app em aeroporto. “Blue bag with a star” é texto do próprio jogo."
+        "O autor programou parte do app em aeroporto. “Blue bag with a star” é texto do próprio jogo.",
+        "A legenda anuncia o capítulo 6: o jogo tem um sapo, e ele é desenhado por uma função em Python, como os outros personagens."
       ],
       "paginas": [
         {
