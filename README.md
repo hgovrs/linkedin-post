@@ -1,9 +1,9 @@
 # LinkedIn do Hugo: campanha do Caramelingo
 
-Dois carrosséis por dia, às **9h** e às **19h** de Brasília, contando em capítulos a história real do
-[Caramelingo](https://links.caramelingo.com.br/links): do primeiro prompt, escrito no celular, até o próximo prompt,
-que é de quem lê. Cada capítulo mostra uma parte do app com telas reais, dá uma missão curta e pede uma
-resposta específica nos comentários.
+Dois carrosséis por dia, às **9h** e às **19h** de Brasília, em capítulos, para o
+[Caramelingo](https://links.caramelingo.com.br/links). Cada post é uma fase que se joga deslizando: um desafio, a
+resposta, frases úteis em inglês e espanhol, a parte do app que ensina aquilo e uma frase para completar nos
+comentários com um bug, uma ideia ou uma dúvida.
 
 Tudo roda no GitHub Actions (**Campanha Caramelingo**), sem depender de computador ligado. A série anterior, Agent
 Field Notes, está pausada; o código e a documentação dela seguem abaixo.
@@ -37,7 +37,7 @@ A temporada inteira vai para o Zernio de uma vez, porque o cron do GitHub atrasa
 - **Próxima temporada:** crie `temporada-2.json`. Dois dias antes do fim, a execução avisa se ela não existe.
 
 ```bash
-python3 caramelingo/render.py s1-01        # desenha um capítulo em caramelingo/dist/
+python3 caramelingo/render.py s1-05        # desenha um capítulo em caramelingo/dist/
 python3 -m unittest test_campanha
 ```
 
@@ -46,7 +46,7 @@ python3 -m unittest test_campanha
 | `caramelingo/temporada-1.json` | A história: 14 capítulos, com páginas e legendas |
 | `caramelingo/campanha.py`, `caramelingo/render.py` | Orquestração e desenho |
 | `caramelingo/template/` | Modelo das páginas e auditoria de layout |
-| `caramelingo/assets/` | Telas reais do app, Caramelo oficial, selos das lojas e Mona Sans (OFL) |
+| `caramelingo/assets/` | Telas reais, cenas com a arte do jogo, Caramelo oficial, selos das lojas e Gabarito (OFL) |
 | `caramelingo/PRODUCT.md`, `caramelingo/DESIGN.md`, `caramelingo/revisor.md` | Fatos permitidos, sistema visual e instruções da revisão |
 | `caramelingo/estado.json` | O que está agendado, publicado e aprovado (a execução escreve) |
 

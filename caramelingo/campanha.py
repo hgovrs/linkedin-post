@@ -76,15 +76,22 @@ def legenda(cap):
 
 # ---------- conteúdo ----------
 def confere(temporada):
-    """Regras que todo capítulo cumpre: link, missão com pergunta, gancho do próximo e limites do LinkedIn."""
+    """Regras que todo capítulo cumpre: ensinar, dar uma missão, chamar para comentar e respeitar os limites do LinkedIn."""
     problemas = []
     if len(temporada["capitulos"]) % 2:
         problemas.append("a temporada precisa de um número par de capítulos (manhã e noite)")
     for cap in temporada["capitulos"]:
-        texto, paginas = legenda(cap), json.dumps([cap["paginas"], cap["fecho"]], ensure_ascii=False)
+        if cap.get("arquivado"):  # já publicado, no modelo antigo
+            continue
+        texto, paginas = legenda(cap), json.dumps(cap["paginas"], ensure_ascii=False)
 
         def falha(motivo):
             problemas.append(f"{cap['id']}: {motivo}")
+        tipos, missao = [p["tipo"] for p in cap["paginas"]], cap["paginas"][-1]
+        if tipos[0] != "desafio" or not {"kit", "vocabulario"} & set(tipos) or "tela" not in tipos:
+            falha("o carrossel precisa abrir com um desafio, ensinar frases ou palavras e mostrar o app")
+        if tipos[-1] != "missao" or not all("[]" in missao.get(idioma, "") for idioma in ("en", "es")):
+            falha("a última página precisa de uma frase para completar no comentário, em inglês e em espanhol")
         if texto.count(temporada["link"]) != 1:
             falha("a legenda precisa do link de download uma vez")
         if len(texto) > LIMITE_LEGENDA:
@@ -101,15 +108,21 @@ def confere(temporada):
     return problemas
 
 
-def telas(cap):
-    return sorted({a["tela"] for p in cap["paginas"] for a in p.get("arte", []) if "tela" in a})
+def imagens(cap):
+    """Telas e cenas que o capítulo usa, inclusive as figuras das opções e do vocabulário."""
+    usadas = set()
+    for p in cap["paginas"]:
+        for a in p.get("arte", []):
+            usadas |= {f"telas/{a['tela']}.webp"} if "tela" in a else {f"cenas/{a['cena']}.png"} if "cena" in a else set()
+        usadas |= {f"cenas/{o['figura']}.png" for o in p.get("opcoes", []) + p.get("linhas", []) if isinstance(o, dict) and "figura" in o}
+    return sorted(usadas)
 
 
 def impressao(cap):
     """Digital do que vai ao ar: modelo, fontes, imagens usadas e o texto do capítulo."""
     arquivos = [AQUI / "render.py"] + [a for pasta in ("template", "assets/fontes", "assets/marca", "assets/selos")
                                        for a in sorted((AQUI / pasta).iterdir()) if a.is_file()]
-    arquivos += [AQUI / "assets/telas" / f"{t}.webp" for t in telas(cap)]
+    arquivos += [AQUI / "assets" / i for i in imagens(cap)]
     h = hashlib.sha256(json.dumps(cap, sort_keys=True, ensure_ascii=False).encode())
     for a in arquivos:
         h.update(a.relative_to(AQUI).as_posix().encode() + b"\0" + a.read_bytes())
@@ -180,6 +193,8 @@ def planeja(temporadas, estado, t, avisos):
             continue
         inicio = comeco(temporada, estado, t)
         for cap in temporada["capitulos"]:
+            if cap.get("arquivado"):
+                continue
             e, hora = estado["capitulos"].get(cap["id"]), quando(cap, inicio)
             recusado = estado["recusados"].get(cap["id"]) == chave_revisao(cap)  # espera uma correção no repositório
             if e is None:
@@ -223,7 +238,7 @@ def plano():
 def previa():
     temporadas = render.temporadas()
     confere_tudo(temporadas)
-    fila({"itens": [{"id": c["id"], "acao": "previa"} for t in temporadas for c in t["capitulos"]]})
+    fila({"itens": [{"id": cid, "acao": "previa"} for cid in render.capitulos()]})
 
 
 # ---------- desenho ----------
@@ -247,7 +262,7 @@ def folha(cap):
     from PIL import Image
 
     paginas = sorted((render.DIST / cap["id"]).glob("pagina-*.jpg"))
-    if len(paginas) != len(cap["paginas"]) + 1:
+    if len(paginas) != len(cap["paginas"]):
         raise RuntimeError(f"{cap['id']}: desenhe o capítulo antes de revisar")
     w, h, vao = 648, 810, 12
     imagem = Image.new("RGB", (3 * w + 2 * vao, ((len(paginas) + 2) // 3) * (h + vao) - vao), (120, 120, 120))

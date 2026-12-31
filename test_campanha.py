@@ -20,6 +20,9 @@ class CampanhaTests(unittest.TestCase):
     def setUp(self):
         self.temporada = render.temporadas()[0]
         self.temporada["inicio"] = "2027-01-04"
+        modelo = self.temporada["capitulos"][2]  # a temporada de teste não tem capítulos arquivados
+        self.temporada["capitulos"] = [{**copy.deepcopy(modelo if c.get("arquivado") else c), **{k: c[k] for k in ("id", "cap", "dia", "turno", "total")}}
+                                       for c in self.temporada["capitulos"]]
         self.estado = {"inicio": {}, "aprovados": {}, "recusados": {}, "capitulos": {}}
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
@@ -46,6 +49,19 @@ class CampanhaTests(unittest.TestCase):
             t = copy.deepcopy(self.temporada)
             t["capitulos"][0]["legenda"] = [p.replace(*troca) for p in t["capitulos"][0]["legenda"]]
             self.assertTrue(any(motivo in p for p in campanha.confere(t)), motivo)
+
+    def test_regras_pegam_carrossel_que_nao_ensina_ou_nao_pede_comentario(self):
+        t = copy.deepcopy(self.temporada)
+        t["capitulos"][0]["paginas"][2]["tipo"] = "tela"
+        t["capitulos"][1]["paginas"][-1].pop("es")
+        problemas = campanha.confere(t)
+        self.assertTrue(any("s1-01" in p and "ensinar" in p for p in problemas))
+        self.assertTrue(any("s1-02" in p and "comentário" in p for p in problemas))
+
+    def test_capitulo_arquivado_nao_volta_para_a_fila(self):
+        self.temporada["capitulos"][0]["arquivado"] = True
+        self.assertNotIn("s1-01", [i["id"] for i in self.planeja("2027-01-03T12:00")])
+        self.assertNotIn("s1-01", render.capitulos())
 
     # ---------- horários ----------
     def test_dois_posts_por_dia_na_ordem_da_historia(self):
@@ -98,9 +114,9 @@ class CampanhaTests(unittest.TestCase):
         self.assertEqual(ids("2027-01-03T12:00"), [])
 
     def agenda(self, zernio, aprovado):
-        cap = render.capitulos()["s1-01"]
-        campanha.fila({"itens": [{"id": "s1-01", "acao": "agendar", "quando": "2027-01-04T09:00:00-03:00"}]})
-        campanha.salva_estado({"aprovados": {"s1-01": campanha.chave_revisao(cap)} if aprovado else {}})
+        cap = render.capitulos()["s1-05"]
+        campanha.fila({"itens": [{"id": "s1-05", "acao": "agendar", "quando": "2027-01-04T09:00:00-03:00"}]})
+        campanha.salva_estado({"aprovados": {"s1-05": campanha.chave_revisao(cap)} if aprovado else {}})
         zernio.ZernioError = RuntimeError
         with patch.dict(sys.modules, {"zernio": zernio}):
             campanha.agenda()
@@ -110,16 +126,16 @@ class CampanhaTests(unittest.TestCase):
         self.agenda(zernio, aprovado=False)
         zernio.upload.assert_not_called()
         zernio.api.assert_not_called()
-        with self.assertRaisesRegex(SystemExit, "s1-01: sem aprovação"):
+        with self.assertRaisesRegex(SystemExit, "s1-05: sem aprovação"):
             campanha.avisos()
 
     def test_capitulo_recusado_sai_da_fila_e_os_outros_seguem(self):
-        campanha.fila({"itens": [{"id": "s1-01", "acao": "agendar"}, {"id": "s1-02", "acao": "agendar"}]})
+        campanha.fila({"itens": [{"id": "s1-03", "acao": "agendar"}, {"id": "s1-04", "acao": "agendar"}]})
         vereditos = [{"modelo": "m", "problemas": ["página 1: ilegível"], "conselhos": []}, {"modelo": "m", "problemas": [], "conselhos": []}]
         with patch.object(campanha, "revisa", side_effect=vereditos), patch("builtins.print"):
             campanha.revisao()
-        self.assertEqual([i["id"] for i in campanha.fila()["itens"]], ["s1-02"])
-        self.assertEqual(list(campanha.le_estado()["aprovados"]), ["s1-02"])
+        self.assertEqual([i["id"] for i in campanha.fila()["itens"]], ["s1-04"])
+        self.assertEqual(list(campanha.le_estado()["aprovados"]), ["s1-04"])
         with self.assertRaisesRegex(SystemExit, "ilegível"):
             campanha.avisos()
 
@@ -141,15 +157,15 @@ class CampanhaTests(unittest.TestCase):
         self.agenda(zernio, aprovado=True)
         metodo, rota, corpo = zernio.api.call_args.args
         self.assertEqual((metodo, rota, corpo["scheduledFor"], corpo["timezone"]), ("POST", "/posts", "2027-01-04 09:00", "America/Sao_Paulo"))
-        self.assertEqual((corpo["mediaItems"][0]["type"], corpo["externalId"]), ("document", "caramelingo-s1-01"))
-        self.assertEqual(campanha.le_estado()["capitulos"]["s1-01"]["post_id"], "p1")
+        self.assertEqual((corpo["mediaItems"][0]["type"], corpo["externalId"]), ("document", "caramelingo-s1-05"))
+        self.assertEqual(campanha.le_estado()["capitulos"]["s1-05"]["post_id"], "p1")
 
     def test_post_que_sai_na_hora_fica_registrado_como_publicado(self):
         zernio = Mock()
         zernio.find_post.return_value, zernio.upload.return_value = [], "https://midia/x.pdf"
         zernio.api.return_value = {"post": {"_id": "p1", "status": "published", "platforms": [{"platformPostUrl": "https://linkedin/x"}]}}
         self.agenda(zernio, aprovado=True)
-        salvo = campanha.le_estado()["capitulos"]["s1-01"]
+        salvo = campanha.le_estado()["capitulos"]["s1-05"]
         self.assertEqual((salvo["situacao"], salvo["url"]), ("publicado", "https://linkedin/x"))
 
     def test_post_que_ja_existe_e_atualizado_e_nunca_duplicado(self):
