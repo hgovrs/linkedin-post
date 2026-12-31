@@ -536,7 +536,7 @@
       "legenda": [
         "Como se diz “pagar o pato” em inglês? Uma dica: não tem pato.",
         "A resposta está no carrossel, com “ficar com o abacaxi” e “fazer corpo mole” em inglês e em espanhol. E em espanhol, veja só, o pato existe. Tudo pronto para a próxima reunião.",
-        "No Caramelingo, elas estão no pack Expressões do Brasil: 30 cards, cada um com tradução, exemplo e áudio.",
+        "No Caramelingo, o pack Expressões do Brasil tem 30 cards, cada um com tradução, exemplo e áudio.",
         "1. Baixe grátis: https://links.caramelingo.com.br/links\n2. Na aba Revisar, abra o pack e adicione os cards.\n3. Sentiu falta de uma expressão? Pergunte aqui: “How do you say ___ in English?”",
         "Se você sabe a resposta de alguém, responda. Ensinar também é treino. Qual expressão da sua firma não tem tradução?",
         "Hoje às 19h: elogiaram o seu jantar em espanhol e você se ofendeu.",
@@ -598,7 +598,7 @@
           "max": 138,
           "frase": "Confesse aqui. Todo mundo tem uma:",
           "en": "I thought “[]” meant [].",
-          "es": "Creí que “[]” significaba []."
+          "es": "Creí que “[]”|significaba []."
         }
       ],
       "legenda": [
@@ -854,7 +854,7 @@
         },
         {
           "tipo": "tela",
-          "titulo": "E o que vem|*em janeiro?*",
+          "titulo": "E o que vem|*agora?*",
           "frase": "Dezembro trouxe packs, lembretes e listas de karaokê.",
           "arte": [
             {"tipo": "celular", "tela": "revisar", "x": -60, "y": 690, "w": 520, "gira": -8, "rola": 560},
